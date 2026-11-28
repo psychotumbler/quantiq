@@ -28,7 +28,7 @@ def yahoo(pdir):
 def main(pdir, bdir):
     Y = yahoo(pdir)
     diffs, big, miss, matched, nse_rows = [], [], 0, 0, 0
-    for f in sorted(glob.glob(os.path.join(bdir, "*.csv.gz"))):
+    for f in sorted(glob.glob(os.path.join(bdir, "2*.csv.gz"))):
         day = dt.datetime.strptime(os.path.basename(f)[:8], "%Y%m%d").date()
         for row in csv.DictReader(io.StringIO(gzip.open(f, "rt").read())):
             if row.get("SctySrs") != "EQ":
@@ -70,7 +70,7 @@ def main(pdir, bdir):
             y = by[b][1] / by[a][1] - 1
             if abs(y - n) > 0.05:
                 jumps.append((sym, str(b), f"yahoo {100*y:+.1f}%", f"nse {100*n:+.1f}%"))
-    print(f"bhav files: {len(glob.glob(os.path.join(bdir, '*.csv.gz')))}  yahoo symbols: {len(Y)}")
+    print(f"bhav files: {len(glob.glob(os.path.join(bdir, '2*.csv.gz')))}  yahoo symbols: {len(Y)}")
     print(f"NSE EQ rows for universe symbols: {nse_rows}")
     print(f"  Yahoo bar present: {matched} ({100*matched/max(1,nse_rows):.1f}%), missing: {miss}")
     if diffs:
