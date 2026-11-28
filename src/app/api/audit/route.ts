@@ -11,6 +11,10 @@
  *                              scheduled archive. History is what lets us later
  *                              ask whether materiality predicted anything.
  *
+ *   ?kind=prices&symbols=A.NS,B.NS   the daily bars the app itself shows
+ *                              (getPriceHistory), so they can be checked
+ *                              against NSE's official closes.
+ *
  * Read-only, and serves nothing that is not already on the public feeds.
  */
 
@@ -18,7 +22,7 @@ import { connection } from "next/server";
 import { ALIASES_FOR_NLP } from "@/analysis/themes";
 import { gatherInputs } from "@/nlp/inputs";
 import { sweep, dedupKey } from "@/nlp/pipeline";
-import { getMarketCapsUsdMillions } from "@/services/yahooFinance";
+import { getMarketCapsUsdMillions, getPriceHistory } from "@/services/yahooFinance";
 import type { ArticleInput, ArticleUnderstanding } from "@/nlp/understand";
 
 export const maxDuration = 60;
@@ -78,6 +82,14 @@ export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const kind = url.searchParams.get("kind") ?? "collect";
   const engineVersion = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
+
+  if (kind === "prices") {
+    const symbols = (url.searchParams.get("symbols") ?? "").split(",").filter(Boolean).slice(0, 25);
+    const range = url.searchParams.get("range") ?? "1y";
+    const out: Record<string, unknown> = {};
+    await Promise.all(symbols.map(async (s) => { out[s] = await getPriceHistory(s, range); }));
+    return Response.json({ success: true, data: { kind, range, bars: out } });
+  }
 
   try {
     const { universe, extra } = await gatherInputs();

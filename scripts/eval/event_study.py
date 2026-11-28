@@ -3,16 +3,21 @@
 Event study: did the stocks the engine flagged move, after the headline,
 more than the market and more than on random days?
 
-  python3 scripts/eval/event_study.py events.json prices_dir/ [report.json]
+  python3 scripts/eval/event_study.py events.json bhav_dir/ [report.json]
 
 events.json  output of src/nlp/eval/backtest.test.ts
-prices_dir   Yahoo daily files from scripts/backfill.py (PART=prices)
+bhav_dir     NSE bhavcopies + index closes from scripts/backfill.py (PART=bhav).
+             Daily return = close / NSE's previous close, which NSE adjusts on
+             split and bonus ex-dates, so no separate adjustment is needed.
+             Benchmark = Nifty 500.
 
 Timing rule (no look-ahead): an event "enters" at the close of the first NSE
 session that ends (15:30 IST) at least 15 minutes after the headline's
 timestamp. Everything measured from that close is something you could have
-traded. The move from the previous close into that session is reported
-separately as the "reaction" - visible, but not capturable.
+traded. The move from the last close before the story into that entry
+close is reported separately as the "reaction" - visible, not capturable.
+When the source only gives a date (most of Google's backfill), the entry is
+the next session's close and the reaction spans the news day plus one.
 """
 import bisect, datetime as dt, json, math, os, random, statistics as st, sys
 from collections import defaultdict
@@ -60,17 +65,50 @@ def summarise(xs, sign=None, boot=1000, seed=7):
     return out
 
 
-def main(ev_path, pdir, out_path=None):
-    data = json.load(open(ev_path))
+def load_bhav(bdir):
+    import csv, glob, gzip, io
+    rets = defaultdict(dict)   # symbol -> {day: daily return}
+    days_all = []
+    for f in sorted(glob.glob(os.path.join(bdir, "2*.csv.gz"))):
+        day = dt.datetime.strptime(os.path.basename(f)[:8], "%Y%m%d").date()
+        days_all.append(day)
+        for row in csv.DictReader(io.StringIO(gzip.open(f, "rt").read())):
+            if row.get("SctySrs") not in ("EQ", "BE", "BZ", "SM", "ST"):
+                continue
+            try:
+                c, pc = float(row["ClsPric"]), float(row["PrvsClsgPric"])
+            except (ValueError, KeyError):
+                continue
+            if c > 0 and pc > 0:
+                rets[row["TckrSymb"] + ".NS"][day] = c / pc - 1
+    idx = {}
+    for f in sorted(glob.glob(os.path.join(bdir, "idx_*.csv.gz"))):
+        for row in csv.DictReader(io.StringIO(gzip.open(f, "rt").read())):
+            if row.get("Index Name", "").strip().lower() == "nifty 500":
+                try:
+                    d = dt.datetime.strptime(row["Index Date"].strip(), "%d-%m-%Y").date()
+                    idx[d] = float(row["Closing Index Value"])
+                except (ValueError, KeyError):
+                    pass
+    # turn returns into a price path on the common trading calendar
     series = {}
-    def S(sym):
-        if sym not in series:
-            p = os.path.join(pdir, sym.replace("^", "_") + ".json")
-            series[sym] = load_series(p) if os.path.exists(p) else ([], [])
-        return series[sym]
+    for sym, r in rets.items():
+        days, px, p = [], [], 1.0
+        for d in days_all:
+            if d in r:
+                p *= 1 + r[d]
+                days.append(d); px.append(p)
+        series[sym] = (days, px)
+    bd = sorted(idx)
+    series["^CRSLDX"] = (bd, [idx[d] for d in bd])
+    return series
+
+
+def main(ev_path, bdir, out_path=None):
+    data = json.load(open(ev_path))
+    series = load_bhav(bdir)
+    S = lambda sym: series.get(sym, ([], []))
     bdays, bpx = S("^CRSLDX")
-    if len(bdays) < 50:
-        bdays, bpx = S("^NSEI")
     bidx = {d: i for i, d in enumerate(bdays)}
 
     def bench(d0, d1):
@@ -88,12 +126,21 @@ def main(ev_path, pdir, out_path=None):
             skipped["no prices"] += 1; continue
         t = dt.datetime.fromisoformat(e["t"].replace("Z", "+00:00"))
         ist = t.astimezone(IST)
-        cut = (ist + dt.timedelta(minutes=15))
-        # first session whose 15:30 close is after the cut
-        i = bisect.bisect_left(days, cut.date())
-        if i < len(days) and days[i] == cut.date() and (cut.hour, cut.minute) > (15, 30):
-            i += 1
-        if i < 6 or i + max(HORIZONS) >= len(days):
+        # Google News gives most backfilled stories a date-only stamp
+        # (07:00 or 08:00 GMT). Then we only know the day, so the first close
+        # we can be sure came after the story is the NEXT session's.
+        date_only = t.minute == 0 and t.second == 0 and t.hour in (7, 8)
+        if date_only:
+            i = bisect.bisect_right(days, ist.date())
+            r0 = bisect.bisect_left(days, ist.date()) - 1   # last close before the news day
+        else:
+            cut = (ist + dt.timedelta(minutes=15))
+            # first session whose 15:30 close is after the cut
+            i = bisect.bisect_left(days, cut.date())
+            if i < len(days) and days[i] == cut.date() and (cut.hour, cut.minute) > (15, 30):
+                i += 1
+            r0 = i - 1
+        if r0 < 6 or i + max(HORIZONS) >= len(days):
             skipped["outside price window"] += 1; continue
         k = (e["symbol"], e["event"])
         if k in last and i - last[k] <= 5:
@@ -103,8 +150,9 @@ def main(ev_path, pdir, out_path=None):
         def ar(a, b):
             br = bench(days[a], days[b])
             return None if br is None else (px[b] / px[a] - 1) - br
-        r["pre5"] = ar(i - 6, i - 1)
-        r["reaction"] = ar(i - 1, i)
+        r["dateOnly"] = date_only
+        r["pre5"] = ar(r0 - 5, r0)
+        r["reaction"] = ar(r0, i)
         for h in HORIZONS:
             r[f"post{h}"] = ar(i, i + h)
         # same stock, random day: the baseline the event has to beat

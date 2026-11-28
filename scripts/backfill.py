@@ -174,6 +174,32 @@ def bhav(out, dates):
         time.sleep(0.5)
 
 
+def yahoo_audit(out, n=200, seed=20261128):
+    """The bars the app shows, fetched through the app itself (Vercel can reach
+    Yahoo; GitHub runners can't), for a seeded random sample of stocks."""
+    import random
+    rows = json.load(open("src/nlp/eval/fixtures/universe.json"))
+    ind = sorted(r[0] for r in rows if r[3] == "IN")
+    core = [r[0] for r in rows if r[3] == "IN" and r[4]]
+    pick = sorted(set(random.Random(seed).sample(ind, n - 40) + core[:40]))
+    base = os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app").rstrip("/")
+    root = os.path.join(out, "data", "backfill", "yahoo")
+    os.makedirs(root, exist_ok=True)
+    got = 0
+    for i in range(0, len(pick), 20):
+        batch = pick[i:i + 20]
+        body = get(f"{base}/api/audit?kind=prices&range=1y&symbols={','.join(batch)}")
+        if not body:
+            continue
+        bars = json.loads(body)["data"]["bars"]
+        for s, b in bars.items():
+            if b:
+                json.dump(b, open(os.path.join(root, s + ".json"), "w"), separators=(",", ":"))
+                got += 1
+        time.sleep(2)
+    print(f"yahoo audit: {got}/{len(pick)} symbols")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -186,6 +212,8 @@ if __name__ == "__main__":
         news(a.out, a.weeks, today - dt.timedelta(days=today.weekday()))  # weeks end on Mondays
     elif part == "prices":
         prices(a.out, a.range)
+    elif part == "yahoo":
+        yahoo_audit(a.out)
     elif part == "bhav":
         # Every weekday since the news backfill starts, plus a margin for the
         # pre-event window. Official NSE closes: Yahoo rate-limits GitHub runners.

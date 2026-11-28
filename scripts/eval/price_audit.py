@@ -2,7 +2,7 @@
 """
 Price-data audit: Yahoo (what QuantIQ uses) vs NSE's official bhavcopy.
 
-  python3 scripts/eval/price_audit.py prices_dir/ bhav_dir/
+  python3 scripts/eval/price_audit.py yahoo_dir/ bhav_dir/   (PART=yahoo and PART=bhav)
 
 Checks
   1. Close match     Yahoo unadjusted close vs NSE ClsPric, same symbol, same day.
@@ -16,16 +16,12 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
 def yahoo(pdir):
+    """Bars as the app serves them: [{date, close, adjClose, ...}]."""
     out = {}
     for p in glob.glob(os.path.join(pdir, "*.NS.json")):
-        d = json.load(open(p))
-        sym = d["symbol"][:-3]
-        by = {}
-        for i, ts in enumerate(d.get("t") or []):
-            c = (d.get("c") or [None])[i] if i < len(d.get("c") or []) else None
-            a = (d.get("adj") or [None])[i] if d.get("adj") and i < len(d["adj"]) else None
-            by[dt.datetime.fromtimestamp(ts, IST).date()] = (c, a)
-        out[sym] = (by, d.get("events") or {})
+        sym = os.path.basename(p)[:-8]
+        by = {dt.date.fromisoformat(b["date"]): (b.get("close"), b.get("adjClose")) for b in json.load(open(p))}
+        out[sym] = (by, {})
     return out
 
 
@@ -51,16 +47,29 @@ def main(pdir, bdir):
             if d > 0.005:
                 big.append((str(day), sym, nse, round(bar[0], 2), f"{100*d:.2f}%"))
 
-    # unexplained jumps in the adjusted series
-    jumps = []
-    for sym, (by, ev) in Y.items():
+    # Adjusted-series check: on each NSE day, Yahoo's adjusted return should
+    # match NSE's close/prev-close return (NSE adjusts prev close on split and
+    # bonus ex-dates). A big gap means a corporate action Yahoo handled wrong.
+    nse_ret = {}
+    for f in sorted(glob.glob(os.path.join(bdir, "2*.csv.gz"))):
+        day = dt.datetime.strptime(os.path.basename(f)[:8], "%Y%m%d").date()
+        for row in csv.DictReader(io.StringIO(gzip.open(f, "rt").read())):
+            if row.get("SctySrs") == "EQ" and row["TckrSymb"] in Y:
+                try:
+                    nse_ret[(row["TckrSymb"], day)] = float(row["ClsPric"]) / float(row["PrvsClsgPric"]) - 1
+                except (ValueError, ZeroDivisionError):
+                    pass
+    jumps, compared = [], 0
+    for sym, (by, _) in Y.items():
         days = sorted(k for k, v in by.items() if v[1])
-        split_days = {dt.datetime.fromtimestamp(int(k), IST).date() for k in (ev.get("splits") or {})}
         for a, b in zip(days, days[1:]):
-            r = by[b][1] / by[a][1] - 1
-            if abs(r) > 0.35 and b not in split_days:
-                jumps.append((sym, str(b), f"{100*r:+.0f}%"))
-
+            n = nse_ret.get((sym, b))
+            if n is None:
+                continue
+            compared += 1
+            y = by[b][1] / by[a][1] - 1
+            if abs(y - n) > 0.05:
+                jumps.append((sym, str(b), f"yahoo {100*y:+.1f}%", f"nse {100*n:+.1f}%"))
     print(f"bhav files: {len(glob.glob(os.path.join(bdir, '*.csv.gz')))}  yahoo symbols: {len(Y)}")
     print(f"NSE EQ rows for universe symbols: {nse_rows}")
     print(f"  Yahoo bar present: {matched} ({100*matched/max(1,nse_rows):.1f}%), missing: {miss}")
@@ -70,7 +79,7 @@ def main(pdir, bdir):
               f">0.5%: {len(big)} ({100*len(big)/len(s):.2f}%)  >5%: {sum(d>0.05 for d in s)}")
     for b in big[:15]:
         print("   ", b)
-    print(f"adjusted-series jumps >35% with no recorded split: {len(jumps)} across {len({j[0] for j in jumps})} symbols")
+    print(f"daily adjusted returns compared with NSE: {compared}; off by >5 points: {len(jumps)} across {len({j[0] for j in jumps})} symbols")
     for j in jumps[:15]:
         print("   ", j)
     return {"rows": nse_rows, "matched": matched, "missing": miss, "big": big, "jumps": jumps}
