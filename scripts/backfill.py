@@ -9,8 +9,10 @@ sandbox and Vercel can't do long scrapes; GitHub runners can reach the sources).
   PART=prices  Yahoo daily OHLC + adjusted close for every Indian company in
                the universe, plus Nifty 50 / Nifty 500.
                -> data/backfill/prices/<SYMBOL>.json
-  PART=bhav    Official NSE end-of-day bhavcopy for a set of dates, used only to
-               audit the Yahoo prices.  -> data/backfill/bhav/<YYYYMMDD>.csv.gz
+  PART=bhav    Official NSE end-of-day bhavcopy for every weekday since BHAV_FROM,
+               plus NSE index closes. Used as the price source for the event
+               study (Yahoo answers GitHub runners with 429) and to audit Yahoo.
+               -> data/backfill/bhav/<YYYYMMDD>.csv.gz, idx_<YYYYMMDD>.csv.gz
 
 Look-ahead caveat, written down on purpose: headlines found today for a past
 week are the ones Google still indexes now. Stories that were deleted or
@@ -143,6 +145,8 @@ def bhav(out, dates):
     h = {"Referer": "https://www.nseindia.com/", "Accept": "*/*"}
     for d in dates:
         ymd = d.strftime("%Y%m%d")
+        if os.path.exists(os.path.join(root, ymd + ".csv.gz")):
+            continue
         url = f"https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip"
         body = get(url, headers=h)
         if not body:
@@ -158,6 +162,16 @@ def bhav(out, dates):
             f.write(csv)
         print(f"{ymd}: {len(csv)} bytes")
         time.sleep(1)
+    # NSE index closes (Nifty 50, Nifty 500...) for the benchmark
+    for d in dates:
+        path = os.path.join(root, "idx_" + d.strftime("%Y%m%d") + ".csv.gz")
+        if os.path.exists(path):
+            continue
+        body = get(f"https://nsearchives.nseindia.com/content/indices/ind_close_all_{d.strftime('%d%m%Y')}.csv", headers=h)
+        if body:
+            with gzip.open(path, "wb") as f:
+                f.write(body)
+        time.sleep(0.5)
 
 
 if __name__ == "__main__":
@@ -173,5 +187,8 @@ if __name__ == "__main__":
     elif part == "prices":
         prices(a.out, a.range)
     elif part == "bhav":
-        days = [today - dt.timedelta(days=k) for k in range(1, 400, 9)]
+        # Every weekday since the news backfill starts, plus a margin for the
+        # pre-event window. Official NSE closes: Yahoo rate-limits GitHub runners.
+        start = dt.date.fromisoformat(os.environ.get("BHAV_FROM", "2026-05-01"))
+        days = [start + dt.timedelta(days=k) for k in range((today - start).days + 1)]
         bhav(a.out, [d for d in days if d.weekday() < 5])
