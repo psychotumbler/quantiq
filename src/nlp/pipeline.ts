@@ -43,6 +43,8 @@ export interface SweepStats {
   staleDropped: number;
   /** Stories re-scored once the subject's market cap was known. */
   rescoredWithMarketCap: number;
+  /** Top stories given a "has the market already moved?" check (intel route only). */
+  pricedChecked?: number;
   elapsedMs: number;
   failures: { source: string; reason: string }[];
 }

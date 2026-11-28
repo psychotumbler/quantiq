@@ -14,7 +14,8 @@
 import { connection } from "next/server";
 import type { APIResponse } from "@/types/stock";
 import { getProvider, isSampleData } from "@/services";
-import { getMarketCapsUsdMillions } from "@/services/yahooFinance";
+import { getMarketCapsUsdMillions, getPriceHistory } from "@/services/yahooFinance";
+import { attachPriceChecks } from "@/nlp/priced";
 import { ALIASES_FOR_NLP } from "@/analysis/themes";
 import { gatherInputs } from "@/nlp/inputs";
 import { sweep, rollupByCompany, rollupBySector, type SweepStats } from "@/nlp/pipeline";
@@ -51,11 +52,17 @@ async function run(depth: "core" | "full"): Promise<IntelRouteData> {
     rescoreTop: 40,
   });
 
+  // Has the market already reacted? Only for the stories people will read;
+  // a failure here must never cost the sweep.
+  const articles = result.articles.slice(0, 300);
+  const priced = await attachPriceChecks(articles, (s) => getPriceHistory(s, "3mo"), { top: 80, maxSymbols: 50 })
+    .catch(() => 0);
+
   return {
-    articles: result.articles.slice(0, 300),
+    articles,
     companies: rollupByCompany(result.articles),
     sectors: rollupBySector(result.articles),
-    stats: result.stats,
+    stats: { ...result.stats, pricedChecked: priced },
     feeds: feedStats(),
     generatedAt: result.generatedAt,
     sampleData: false,

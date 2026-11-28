@@ -17,6 +17,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { APIResponse } from "@/types/stock";
 import type { IntelRouteData } from "@/app/api/intel/route";
 import type { ArticleUnderstanding } from "@/nlp/understand";
+import type { MoveVerdict, PriceCheck } from "@/nlp/priced";
 import { Panel, SampleBadge, Tile, toneClass } from "@/components/ui/primitives";
 
 const EVENT_COLORS: Record<string, string> = {
@@ -48,6 +49,24 @@ function ScoreDot({ score }: { score: number }) {
         <span className="font-mono text-sm font-bold text-gray-100">{score}</span>
       </div>
     </div>
+  );
+}
+
+const MOVE_STYLE: Record<MoveVerdict, { label: string; cls: string }> = {
+  "already": { label: "already moved", cls: "border-amber-500/40 bg-amber-500/10 text-amber-300" },
+  "partly": { label: "partly priced in", cls: "border-yellow-600/30 bg-yellow-600/10 text-yellow-200/80" },
+  "not-yet": { label: "not moved yet", cls: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" },
+  "against": { label: "moved against", cls: "border-rose-500/40 bg-rose-500/10 text-rose-300" },
+  "no-trading-yet": { label: "no trading yet", cls: "border-gray-600/40 bg-gray-700/30 text-gray-400" },
+};
+
+function MoveBadge({ c }: { c: PriceCheck }) {
+  const st = MOVE_STYLE[c.verdict];
+  const amt = c.verdict === "no-trading-yet" ? "" : ` ${c.abnormalPct >= 0 ? "+" : ""}${c.abnormalPct.toFixed(1)}%`;
+  return (
+    <span title={c.note} className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${st.cls}`}>
+      {c.symbol.replace(/\.(NS|BO)$/, "")}: {st.label}{amt}
+    </span>
   );
 }
 
@@ -85,6 +104,12 @@ function StoryCard({ a, onAnalyze }: { a: ArticleUnderstanding; onAnalyze: (s: s
 
           <p className="mt-1.5 text-xs leading-relaxed text-gray-400">{a.summary}</p>
 
+          {a.priced && a.priced.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {a.priced.map((c) => <MoveBadge key={c.symbol} c={c} />)}
+            </div>
+          )}
+
           {(subjects.length > 0 || peers.length > 0) && (
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {subjects.map((i) => (
@@ -120,6 +145,20 @@ function StoryCard({ a, onAnalyze }: { a: ArticleUnderstanding; onAnalyze: (s: s
                   ))}
                 </ul>
               </div>
+              {a.priced && a.priced.length > 0 && (
+                <div>
+                  <span className="text-gray-500">Market reaction (vs index, from the last close before the story)</span>
+                  <ul className="mt-1 space-y-0.5">
+                    {a.priced.map((c) => (
+                      <li key={c.symbol} className="text-gray-300">
+                        · <span className="font-mono">{c.symbol}</span>: {c.note}{" "}
+                        <span className="text-gray-500">(stock {c.movePct.toFixed(1)}%, index {c.marketPct.toFixed(1)}%,
+                        a normal move ≈ ±{c.typicalPct.toFixed(1)}%)</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {a.event && (
                 <div>
                   <span className="text-gray-500">Classified by</span>
@@ -154,6 +193,7 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
   const [loading, setLoading] = useState(true);
   const [eventFilter, setEventFilter] = useState<string>("all");
   const [minScore, setMinScore] = useState(0);
+  const [hideMoved, setHideMoved] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -182,8 +222,9 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
     let list = data?.articles ?? [];
     if (eventFilter !== "all") list = list.filter((a) => a.event?.type === eventFilter);
     if (minScore > 0) list = list.filter((a) => a.materiality.score >= minScore);
+    if (hideMoved) list = list.filter((a) => !a.priced?.some((c) => c.verdict === "already"));
     return list.slice(0, 60);
-  }, [data, eventFilter, minScore]);
+  }, [data, eventFilter, minScore, hideMoved]);
 
   const s = data?.stats;
 
@@ -256,6 +297,12 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
                 <input type="range" min={0} max={80} step={10} value={minScore}
                   onChange={(e) => setMinScore(Number(e.target.value))} className="w-24 accent-emerald-500" />
                 <span className="w-6 font-mono text-gray-300">{minScore}</span>
+              </label>
+              <label className="flex items-center gap-1.5 text-xs text-gray-500"
+                     title="Hide stories whose stock has already moved well beyond a normal day since the news">
+                <input type="checkbox" checked={hideMoved} onChange={(e) => setHideMoved(e.target.checked)}
+                       className="accent-emerald-500" />
+                hide already-moved
               </label>
             </div>
 

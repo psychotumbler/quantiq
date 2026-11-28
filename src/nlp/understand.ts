@@ -14,6 +14,7 @@
  * labels the difference rather than blurring it.
  */
 
+import type { PriceCheck } from "@/nlp/priced";
 import type { ResolvedEntity, EntityIndex } from "@/nlp/entities";
 import { resolveEntities } from "@/nlp/entities";
 import type { DetectedEvent, Direction, EventType, Amount } from "@/nlp/events";
@@ -58,6 +59,8 @@ export interface ArticleUnderstanding {
   materiality: Materiality;
   /** One line a human can read without decoding anything. */
   summary: string;
+  /** Has the market already moved on it? Filled in by the intel route for top stories. */
+  priced?: PriceCheck[];
 }
 
 export interface ArticleInput {
