@@ -37,3 +37,20 @@ across the market.
 
 **Selection rule:** the highest t-stat of the mean monthly 1-month rank IC in the design
 period. If two are within 0.3 of each other, the simpler one wins.
+
+## Result (added after running)
+
+- **Selected on the design period:** C1 within sector (value, ranked inside each
+  industry). Design t = 3.32, ahead of C3 at 2.95, more than the 0.3 margin. Full table
+  in `score-redesign-design.txt`.
+- **Test period, run once:**
+
+| | IC 1m | t | Months IC > 0 | Top fifth vs average |
+|---|---|---|---|---|
+| **C1 within sector (chosen)** | +0.029 | +2.21 | 68% | +0.33%/month (t 1.29) |
+| C0 current score | +0.045 | +1.63 | 79% | +0.20%/month (t 0.41) |
+
+The chosen design held up out of sample with similar strength (design IC 0.044, test
+0.029). It is steadier than the current score but has a lower average IC. Neither
+shows a statistically reliable top-minus-bottom spread over 19 test months. Full table
+in `score-redesign-test.txt`.

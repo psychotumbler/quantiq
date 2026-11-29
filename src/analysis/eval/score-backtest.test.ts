@@ -77,6 +77,7 @@ describe.skipIf(!IN)("score backtest replay", () => {
         // --- Fundamentals as they were knowable on asOf
         let F: ReturnType<typeof scoreFundamentals> = null;
         let fDetail: Record<string, number> = {};
+        let raw: Record<string, number | null> = {};
         if (h.series && statementCurrency === "INR") {
           const series = new Map<string, TypeSeries>();
           for (const [name, pts] of Object.entries(h.series)) {
@@ -101,6 +102,14 @@ describe.skipIf(!IN)("score backtest replay", () => {
             if (latest && latest.revenue !== null && latest.grossProfit === null && latest.operatingIncome === null) {
               fundamentals = { ...fundamentals, fcfYield: null, fcfPerShare: null };
             }
+            raw = {
+              pe: fundamentals.peRatio, fcfy: fundamentals.fcfYield, nm: fundamentals.netMargin,
+              roe: fundamentals.roe, roic: fundamentals.roic, de: fundamentals.debtToEquity,
+              cr: fundamentals.currentRatio, ic: fundamentals.interestCoverage, z: fundamentals.altmanZScore,
+              pb: fundamentals.priceToBook, mcap: company.marketCap,
+            };
+            const ni2 = [...(series.get("annualNetIncome") ?? new Map()).entries()].sort();
+            raw.eg = ni2.length >= 2 && ni2[ni2.length - 2][1] > 0 ? ni2[ni2.length - 1][1] / ni2[ni2.length - 2][1] - 1 : null;
             F = scoreFundamentals(fundamentals);
             fDetail = Object.fromEntries((F?.signals ?? []).map((s) => [s.indicator, s.strength]));
           }
@@ -108,7 +117,12 @@ describe.skipIf(!IN)("score backtest replay", () => {
 
         // --- Technicals and risk from the trailing year
         const T = scoreTechnicals(interpretTechnicals(window, computeTechnicalIndicators(window)));
-        const R = scoreRisk(computeRiskMetrics(window, { riskFreeRate: RF }));
+        const risk = computeRiskMetrics(window, { riskFreeRate: RF });
+        const R = scoreRisk(risk);
+        raw.vol = risk.volatility; raw.dd = risk.maxDrawdown; raw.sharpe = risk.sharpeRatio;
+        raw.mom12 = adj[i - 21] / adj[i - 252] - 1;   // 12-1 month momentum
+        raw.mom6 = adj[i - 21] / adj[i - 126] - 1;
+        raw.rev1 = adj[i] / adj[i - 21] - 1;          // last month (short-term reversal)
 
         // Liquidity: median daily traded value over the last 63 sessions, in crore.
         const tv = window.slice(-63).map((b) => ((b.close ?? 0) * (b.volume ?? 0)) / 1e7).sort((a, b) => a - b);
@@ -117,7 +131,7 @@ describe.skipIf(!IN)("score backtest replay", () => {
           d: asOf, s: symbol, ind: industry.get(symbol) ?? null,
           liq: tv[Math.floor(tv.length / 2)],
           F: F?.score ?? null, T: T?.score ?? null, R: R?.score ?? null,
-          fd: fDetail,
+          fd: fDetail, x: raw,
           r1: adj[i + 21] / adj[i] - 1,
           r3: adj[i + 63] / adj[i] - 1,
         });
