@@ -19,6 +19,7 @@
  *   that justify it.
  */
 
+import { clusterStories, applyCoverage } from "@/nlp/cluster";
 import { pooled } from "@/services/market";
 import { fetchFeedRich, type RichHeadline } from "@/services/news";
 import { ALL_FEEDS, type FeedSource } from "@/nlp/sources";
@@ -43,6 +44,8 @@ export interface SweepStats {
   staleDropped: number;
   /** Stories re-scored once the subject's market cap was known. */
   rescoredWithMarketCap: number;
+  /** Headlines folded into another article's story (same event, other outlet). */
+  storiesMerged?: number;
   /** Top stories given a "has the market already moved?" check (intel route only). */
   pricedChecked?: number;
   elapsedMs: number;
@@ -178,8 +181,10 @@ export async function sweep(opts: SweepOptions): Promise<SweepResult> {
     sector: q.sector,
     trust: q.trust,
   }));
-  const articles = inputs.map((input) => understand(input, ctx));
-
+  const understood = inputs.map((input) => understand(input, ctx));
+  understood.sort((a, b) => b.materiality.score - a.materiality.score);
+  // Same event, many outlets -> one story with its coverage.
+  const { stories: articles, merged } = clusterStories(understood);
   articles.sort((a, b) => b.materiality.score - a.materiality.score);
 
   let rescored = 0;
@@ -197,7 +202,9 @@ export async function sweep(opts: SweepOptions): Promise<SweepResult> {
           if (!a.primary.length || !caps.has(a.primary[0].symbol)) continue;
           const input = inputs[Number(a.id.slice(1))];
           if (!input) continue;
+          const coverage = a.coverage;
           articles[i] = understand(input, withCaps);
+          if (coverage) { articles[i].coverage = coverage; applyCoverage(articles[i]); }
           rescored += 1;
         }
         articles.sort((x, y) => y.materiality.score - x.materiality.score);
@@ -211,7 +218,8 @@ export async function sweep(opts: SweepOptions): Promise<SweepResult> {
     feedsFailed: failures.length,
     rawHeadlines: raw,
     uniqueHeadlines: queue.length,
-    understood: articles.length,
+    understood: understood.length,
+    storiesMerged: merged,
     withEvent: articles.filter((a) => a.event).length,
     withCompany: articles.filter((a) => a.primary.length > 0).length,
     highMateriality: articles.filter((a) => a.materiality.band === "high").length,

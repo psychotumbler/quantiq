@@ -95,6 +95,13 @@ function StoryCard({ a, onAnalyze }: { a: ArticleUnderstanding; onAnalyze: (s: s
               <span className="rounded border border-gray-600/40 px-1.5 py-0.5 text-[10px] text-gray-500">round-up</span>
             )}
             <span className="text-[10px] text-gray-500">{a.source}</span>
+            {a.coverage && (
+              <button type="button" onClick={() => setOpen(true)}
+                title={a.coverage.sources.join(", ")}
+                className="rounded border border-sky-500/30 bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-medium text-sky-300 hover:border-sky-400">
+                {a.coverage.sources.length} sources
+              </button>
+            )}
           </div>
 
           <a href={a.url} target="_blank" rel="noopener noreferrer"
@@ -145,6 +152,22 @@ function StoryCard({ a, onAnalyze }: { a: ArticleUnderstanding; onAnalyze: (s: s
                   ))}
                 </ul>
               </div>
+              {a.coverage && (
+                <div>
+                  <span className="text-gray-500">
+                    Same story, {a.coverage.count - 1} other headline{a.coverage.count > 2 ? "s" : ""}
+                    {a.coverage.firstSeen && <> · first seen {new Date(a.coverage.firstSeen).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</>}
+                  </span>
+                  <ul className="mt-1 space-y-0.5">
+                    {a.coverage.others.map((o, i) => (
+                      <li key={i} className="text-gray-400">
+                        · <a href={o.url} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300">{o.title}</a>{" "}
+                        <span className="text-gray-600">{o.source}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {a.priced && a.priced.length > 0 && (
                 <div>
                   <span className="text-gray-500">Market reaction (vs index, from the last close before the story)</span>
@@ -242,7 +265,7 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
         {data?.sampleData && <div className="mt-3"><SampleBadge /></div>}
         {s && (
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            <Tile label="Headlines scanned" value={s.rawHeadlines.toLocaleString()} sub={`${s.uniqueHeadlines.toLocaleString()} unique`} />
+            <Tile label="Headlines scanned" value={s.rawHeadlines.toLocaleString()} sub={`${s.uniqueHeadlines.toLocaleString()} unique · ${(s.uniqueHeadlines - (s.storiesMerged ?? 0)).toLocaleString()} stories`} />
             <Tile label="Events found" value={s.withEvent.toLocaleString()} />
             <Tile label="Linked to companies" value={s.withCompany.toLocaleString()} />
             <Tile label="High materiality" value={s.highMateriality.toLocaleString()} tone={1} />

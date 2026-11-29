@@ -15,6 +15,7 @@
  */
 
 import type { PriceCheck } from "@/nlp/priced";
+import type { Coverage } from "@/nlp/cluster";
 import type { ResolvedEntity, EntityIndex } from "@/nlp/entities";
 import { resolveEntities } from "@/nlp/entities";
 import type { DetectedEvent, Direction, EventType, Amount } from "@/nlp/events";
@@ -61,6 +62,8 @@ export interface ArticleUnderstanding {
   summary: string;
   /** Has the market already moved on it? Filled in by the intel route for top stories. */
   priced?: PriceCheck[];
+  /** Other headlines about the same story, merged by the pipeline. */
+  coverage?: Coverage;
 }
 
 export interface ArticleInput {
