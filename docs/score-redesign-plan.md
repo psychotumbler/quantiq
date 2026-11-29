@@ -54,3 +54,20 @@ The chosen design held up out of sample with similar strength (design IC 0.044, 
 0.029). It is steadier than the current score but has a lower average IC. Neither
 shows a statistically reliable top-minus-bottom spread over 19 test months. Full table
 in `score-redesign-test.txt`.
+
+## Algo portfolio strategy: plan fixed before running (2026-11-29)
+
+**Strategy:** each month-end, take NSE stocks trading at least Rs 5 crore a day, rank
+them, hold the top 20 at equal weight for the next month, then rebalance.
+
+**Costs:** 0.40% on the value traded at each rebalance. That allows for brokerage, STT,
+stamp duty and slippage on a round trip.
+
+**Candidates** (built from the factors with evidence in the profile):
+- **A:** Value within sector
+- **B:** average of Value within sector and Momentum
+
+**Benchmark:** equal-weight average of all eligible stocks in the same months.
+
+**Selection rule:** the higher design-period Sharpe ratio of excess monthly return over
+the benchmark. The test period is reported once for both candidates.
