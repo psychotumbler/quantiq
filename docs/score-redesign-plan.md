@@ -71,3 +71,17 @@ stamp duty and slippage on a round trip.
 
 **Selection rule:** the higher design-period Sharpe ratio of excess monthly return over
 the benchmark. The test period is reported once for both candidates.
+
+### Result
+
+- **Selected on the design period:** B, value plus momentum (IR 1.17 vs 0.98 for A).
+- **Test period, run once (Jan 2025 to Jul 2026, 19 months):**
+
+| | Total return | Benchmark | Excess per month | Months ahead |
+|---|---|---|---|---|
+| **B (chosen)** | +23.0% | +20.0% | +0.09% (t 0.08) | 53% |
+| A | +13.4% | +20.0% | −0.31% (t −0.52) | 42% |
+
+After costs, the chosen portfolio roughly matched the equal-weight universe. It did not
+beat it in any reliable way. In the design period it was well ahead (+1.33% a month, t
+1.48), so the edge did not carry over.
