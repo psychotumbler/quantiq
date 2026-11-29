@@ -208,7 +208,8 @@ def history(out, per_call=10):
     base = os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app").rstrip("/")
     root = os.path.join(out, "data", "backfill", "history")
     os.makedirs(root, exist_ok=True)
-    todo = [s for s in syms if not os.path.exists(os.path.join(root, s + ".json.gz"))]
+    refresh = os.environ.get("HISTORY_REFRESH") == "1"   # monthly run: fetch everything again
+    todo = syms if refresh else [s for s in syms if not os.path.exists(os.path.join(root, s + ".json.gz"))]
     print(f"history: {len(todo)} of {len(syms)} to fetch", flush=True)
     got = empty = 0
     started = time.time()

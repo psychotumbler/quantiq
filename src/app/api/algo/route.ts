@@ -11,10 +11,14 @@ import type { APIResponse, PriceData } from "@/types/stock";
 import { getProvider, isSampleData } from "@/services";
 import { getChart, pooled } from "@/services/market";
 import { runPaperBot, type BotConfig, type BotResult } from "@/algo/engine";
+import { runPortfolioBot, type Schedule } from "@/algo/portfolio";
+import { getPublished } from "@/services/published";
+import fallbackSchedule from "@/algo/schedule-fallback.json";
 
 const MAX_BOTS = 12;
 const MAX_SYMBOLS = 20;
-const STRATEGIES = new Set(["sma-cross", "rsi-reversion", "macd-cross"]);
+const STRATEGIES = new Set(["sma-cross", "rsi-reversion", "macd-cross", "factor-vm"]);
+const BENCHMARK_IN = "^CRSLDX"; // Nifty 500
 
 export interface AlgoRouteData {
   results: BotResult[];
@@ -35,7 +39,7 @@ function parseBots(body: unknown): BotConfig[] | null {
       typeof b.id !== "string" ||
       typeof b.name !== "string" ||
       !STRATEGIES.has(String(b.strategy)) ||
-      symbols.length === 0 ||
+      (symbols.length === 0 && b.strategy !== "factor-vm") ||
       !(Number(b.startingCapital) > 0) ||
       !/^\d{4}-\d{2}-\d{2}$/.test(String(b.startDate))
     ) {
@@ -70,8 +74,17 @@ export async function POST(request: Request): Promise<Response> {
     const provider = getProvider();
     const sample = isSampleData(provider.id);
 
+    // The factor portfolio trades whatever the monthly pipeline published.
+    const factorBots = bots.filter((b) => b.strategy === "factor-vm");
+    const schedule: Schedule | null = factorBots.length
+      ? (await getPublished<Schedule>("schedule.json")) ?? (fallbackSchedule as unknown as Schedule)
+      : null;
+    const factorSymbols = schedule
+      ? [...new Set(schedule.forward.flatMap((m) => m.picks.map((p) => p.s))), BENCHMARK_IN]
+      : [];
+
     // One price download per unique symbol, shared across bots.
-    const symbols = [...new Set(bots.flatMap((b) => b.symbols))];
+    const symbols = [...new Set([...bots.filter((b) => b.strategy !== "factor-vm").flatMap((b) => b.symbols), ...factorSymbols])];
     const bars = new Map<string, PriceData[]>();
     const currency = new Map<string, string>();
 
@@ -95,6 +108,10 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     const results = bots.map((bot) => {
+      if (bot.strategy === "factor-vm" && schedule) {
+        const held = factorSymbols.filter((s) => s !== BENCHMARK_IN);
+        return runPortfolioBot(bot, schedule, Object.fromEntries(held.map((s) => [s, bars.get(s) ?? []])), bars.get(BENCHMARK_IN) ?? []);
+      }
       const barsBySymbol = Object.fromEntries(bot.symbols.map((s) => [s, bars.get(s) ?? []]));
       const result = runPaperBot(bot, barsBySymbol);
       const priced = bot.symbols.find((s) => !result.skipped.includes(s));

@@ -1,0 +1,61 @@
+name: monthly-factors
+
+# Month-end publication for the Algo factor portfolio and the Stock Analysis
+# factor profile: refresh every NSE stock's prices and statements, replay the
+# scores point-in-time with the app's own code, and publish the new picks and
+# percentile reference to the `data` branch. Runs on the 1st-4th so that a
+# weekend or holiday 1st still gets picked up; a month is published only once.
+on:
+  schedule:
+    - cron: "40 11 1-4 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-factors
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Prepare data branch
+        run: |
+          git config --global user.name "quantiq-collector"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin data
+          git worktree add databranch origin/data
+          cd databranch && git checkout -q -B data
+      - name: Refresh history (all NSE stocks)
+        env:
+          PART: history
+          HISTORY_REFRESH: "1"
+        # Into a scratch folder, not the data branch: re-committing ~60 MB of
+        # history every month would bloat the repository.
+        run: python3 scripts/backfill.py --out work
+      - name: Replay scores point-in-time
+        env:
+          SB_ALL: "1"
+          SB_IN: work/data/backfill/history
+          SB_OUT: rows_all.json
+        run: npx vitest run src/analysis/eval/score-backtest
+      - name: Publish picks and reference
+        run: python3 scripts/eval/monthly_portfolio.py rows_all.json databranch
+      - name: Commit
+        run: |
+          cd databranch
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "data: monthly factors $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin data && git push -q origin data && break; sleep 5; done

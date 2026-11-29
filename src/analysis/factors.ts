@@ -54,7 +54,8 @@ type Ref = typeof reference & {
   market: Record<string, number[] | null>;
   evidence: Record<FactorKey, { level: EvidenceLevel; design: PeriodRecord; test: PeriodRecord }>;
 };
-const REF = reference as unknown as Ref;
+const BUNDLED = reference as unknown as Ref;
+export type FactorReference = Ref;
 
 /** Percentile of `x` within breakpoints taken every 5th percentile. */
 export function percentileOf(x: number | null, breaks: number[] | null | undefined): number | null {
@@ -87,7 +88,10 @@ export function computeFactorProfile(input: {
   volatility: number | null;
   /** Banks and insurers: FCF yield is not meaningful. */
   financialSector: boolean;
-}): FactorProfile {
+}, published?: unknown): FactorProfile {
+  // The monthly pipeline's fresher copy, when it parses; else the bundled one.
+  const pub = published as Partial<Ref> | null | undefined;
+  const REF: Ref = pub && pub.market && pub.industry && pub.symbolIndustry && pub.evidence && pub.asOf ? (pub as Ref) : BUNDLED;
   const base = {
     referenceDate: REF.asOf,
     periods: REF.periods as FactorProfile["periods"],

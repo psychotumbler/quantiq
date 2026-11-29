@@ -8,6 +8,7 @@
  * whole request.
  */
 
+import { getPublished } from "@/services/published";
 import { computeFactorProfile, type FactorProfile } from "@/analysis/factors";
 import type {
   AnalystConsensus,
@@ -289,13 +290,14 @@ export async function GET(
       now: timestamp,
     });
 
+    const factorReference = indianListing ? await getPublished("factor-reference.json") : null;
     const factorProfile = computeFactorProfile({
       symbol,
       fundamentals: currencyMismatch ? { ...fundamentals, fcfYield: null } : fundamentals,
       closes: longHistory.map((b) => b.adjClose ?? b.close).filter((x): x is number => x !== null && x > 0),
       volatility: risk?.volatility ?? null,
       financialSector,
-    });
+    }, factorReference);
 
     const assumptions = financialSector || currencyMismatch ? null : defaultDcfAssumptions({
       financials,

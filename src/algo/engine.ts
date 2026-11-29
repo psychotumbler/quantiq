@@ -32,11 +32,13 @@
 
 import type { PriceData } from "@/types/stock";
 import { positions, type StrategyId } from "@/analysis/backtest";
+import type { PortfolioInfo } from "@/algo/portfolio";
 
 export interface BotConfig {
   id: string;
   name: string;
-  strategy: StrategyId;
+  /** A per-symbol timing rule, or "factor-vm": the monthly top-20 factor portfolio (src/algo/portfolio.ts). */
+  strategy: StrategyId | "factor-vm";
   symbols: string[];
   startingCapital: number;
   /** ISO date the bot began paper trading. Signals before it are ignored. */
@@ -119,6 +121,8 @@ export interface BotResult {
   currency: string;
   /** Non-fatal caveat for the UI (e.g. symbols span more than one currency). */
   warning?: string;
+  /** Factor portfolio bots only: schedule state and the replay record. */
+  portfolio?: PortfolioInfo;
 }
 
 interface CleanBars {
@@ -260,6 +264,7 @@ export function runPaperBot(
       continue;
     }
     prepared.set(symbol, bars);
+    if (config.strategy === "factor-vm") continue; // handled by runPortfolioBot
     for (const e of signalEvents(config.strategy, symbol, bars, config.startDate)) events.push(e);
   }
 

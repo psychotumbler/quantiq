@@ -23,6 +23,7 @@ import {
 import type { APIResponse } from "@/types/stock";
 import type { AlgoRouteData } from "@/app/api/algo/route";
 import type { BotConfig, BotResult } from "@/algo/engine";
+import type { PortfolioInfo } from "@/algo/portfolio";
 import { STRATEGIES, type StrategyId } from "@/analysis/backtest";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { TickerSearch } from "@/components/TickerSearch";
@@ -48,6 +49,19 @@ const DEFAULT_BOTS: BotConfig[] = [
 ];
 
 const STRATEGY_IDS = Object.keys(STRATEGIES) as StrategyId[];
+type BotStrategy = StrategyId | "factor-vm";
+
+/** First month-end of the factor portfolio's live forward test. */
+const FACTOR_FORWARD_START = "2026-11-30";
+
+const FACTOR = {
+  label: "Factor portfolio — value + momentum",
+  rule: "Holds the 20 NSE stocks ranking highest on value-within-sector and 12-month momentum, published at each month-end; rebalances at the next close. Picks the stocks itself.",
+};
+
+function strategyMeta(id: BotStrategy) {
+  return id === "factor-vm" ? FACTOR : STRATEGIES[id];
+}
 
 function pct(v: number | null): string {
   return v === null ? "—" : `${(v * 100).toFixed(1)}%`;
@@ -59,7 +73,8 @@ function pct(v: number | null): string {
 
 function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
   const [name, setName] = useState("");
-  const [strategy, setStrategy] = useState<StrategyId>("sma-cross");
+  const [strategy, setStrategy] = useState<BotStrategy>("sma-cross");
+  const isFactor = strategy === "factor-vm";
   const [symbols, setSymbols] = useState<string[]>([]);
   const [draft, setDraft] = useState("");
   const [capital, setCapital] = useState(100000);
@@ -68,7 +83,7 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
 
   // Default the currency from the tickers (.NS/.BO → ₹), but let the user pick.
   const inferredCurrency = symbols.some((s) => /\.(NS|BO)$/.test(s)) ? "INR" : "USD";
-  const currency = currencyOverride ?? inferredCurrency;
+  const currency = isFactor ? "INR" : currencyOverride ?? inferredCurrency;
 
   const addSymbolValue = (raw: string) => {
     const s = raw.trim().toUpperCase();
@@ -80,14 +95,15 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
   const addSymbol = () => addSymbolValue(draft);
 
   const create = () => {
-    if (symbols.length === 0) return;
+    if (symbols.length === 0 && !isFactor) return;
     onCreate({
       id: `bot-${Date.now()}`,
-      name: name.trim() || `${STRATEGIES[strategy].label} bot`,
+      name: name.trim() || (isFactor ? "Factor portfolio" : `${STRATEGIES[strategy as StrategyId].label} bot`),
       strategy,
-      symbols,
+      symbols: isFactor ? [] : symbols,
       startingCapital: Math.max(1000, capital),
-      startDate,
+      // A forward test cannot start before its first published month.
+      startDate: isFactor && startDate < FACTOR_FORWARD_START ? FACTOR_FORWARD_START : startDate,
       costBps: 20,
       currency,
     });
@@ -129,11 +145,30 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
                   <span className="block text-xs text-gray-500">{STRATEGIES[id].rule}</span>
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setStrategy("factor-vm")}
+                className={`block w-full rounded-md border px-3 py-2 text-left text-sm ${
+                  isFactor ? "border-emerald-500 bg-emerald-500/10" : "border-gray-700 hover:border-gray-500"
+                }`}
+              >
+                <span className="font-medium text-gray-100">{FACTOR.label}</span>
+                <span className="ml-2 rounded border border-sky-500/30 px-1 text-[10px] text-sky-300">forward test</span>
+                <span className="block text-xs text-gray-500">{FACTOR.rule}</span>
+              </button>
             </div>
           </div>
         </div>
 
         <div className="space-y-3">
+          {isFactor ? (
+            <div className="rounded-md border border-gray-800 bg-gray-950 p-3 text-xs text-gray-400">
+              This bot chooses its own stocks from the NSE universe each month, so there is nothing to
+              add. It trades only picks published after its start, which makes its record a genuine
+              out-of-sample test. In backtesting it roughly matched the market in 2025–26 (+23% vs
+              +20%), after beating it in 2023–24, so treat it as an experiment.
+            </div>
+          ) : (
           <div>
             <span className="text-xs text-gray-400">Stocks</span>
             <div className="mt-1 flex gap-2">
@@ -166,6 +201,7 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
               </p>
             )}
           </div>
+          )}
 
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
@@ -205,7 +241,7 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
           <button
             type="button"
             onClick={create}
-            disabled={symbols.length === 0}
+            disabled={symbols.length === 0 && !isFactor}
             className="w-full rounded-md bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-gray-950 hover:bg-emerald-400 disabled:opacity-40"
           >
             Launch paper bot
@@ -217,6 +253,58 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
         </div>
       </div>
     </Panel>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Factor portfolio panel                                              */
+/* ------------------------------------------------------------------ */
+
+function PortfolioPanel({ info, started, onAnalyze }: { info: PortfolioInfo; started: boolean; onAnalyze: (s: string) => void }) {
+  const r = info.replay;
+  const sign = (v: number) => `${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)}%`;
+  const picks = info.latest?.picks ?? info.previewPicks;
+  const picksAsOf = info.latest?.asOf ?? info.previewAsOf;
+  return (
+    <div className="mb-4 space-y-3">
+      {!started && (
+        <p className="rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-200">
+          {info.forwardMonths === 0
+            ? `Waiting for the first live picks. They are ranked on the ${info.forwardStart} month-end close, published the next trading day after the market shuts, and bought at the following close.`
+            : "Waiting for the next published month: this bot only trades picks published after its start date."}
+        </p>
+      )}
+      {r && (
+        <div className="rounded-md border border-gray-800 bg-gray-950 p-3 text-xs text-gray-400">
+          <p className="font-medium text-gray-300">Backtest record (replayed, not live)</p>
+          <div className="mt-1.5 grid gap-1 sm:grid-cols-2">
+            <p>Design period (to Dec 2024): <span className="font-mono text-gray-200">{sign(r.designTotal)}</span> vs market {sign(r.designBench)}</p>
+            <p>Test period (2025–26): <span className="font-mono text-gray-200">{sign(r.testTotal)}</span> vs market {sign(r.testBench)}</p>
+          </div>
+          <p className="mt-1.5 text-gray-500">
+            After 0.4% round-trip costs; market = equal-weight average of the eligible NSE stocks. The edge
+            in the design period did not carry into the test period, which is why this runs as a forward
+            test rather than a recommendation.
+          </p>
+        </div>
+      )}
+      {picks.length > 0 && (
+        <div>
+          <p className="text-xs text-gray-500">
+            {info.latest ? `Current picks (ranked ${picksAsOf}, published ${info.latest.published.slice(0, 10)})` : `Latest ranking, ${picksAsOf} (preview: not traded)`}
+          </p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {picks.map((p) => (
+              <button key={p.s} type="button" onClick={() => onAnalyze(p.s)}
+                title={p.score ? `score ${p.score} · value ${p.value} · momentum ${p.momentum}${p.ind ? ` · ${p.ind}` : ""}` : undefined}
+                className="rounded-full border border-gray-700 bg-gray-950 px-2 py-0.5 font-mono text-xs text-gray-200 hover:border-emerald-500">
+                {p.s.replace(/\.NS$/, "")}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -237,16 +325,19 @@ function BotCard({
   const { config, stats, currency } = result;
   const money = (v: number | null | undefined, digits = 0) => formatMoney(v, currency || "USD", digits);
   const beat = result.totalReturn - result.benchmarkReturn;
+  const benchLabel = result.portfolio ? "Nifty 500" : "Buy & hold";
 
   const curve = useMemo(
-    () => result.equityCurve.map((p) => ({ date: p.date, Bot: Math.round(p.equity), "Buy & hold": Math.round(p.benchmark) })),
-    [result.equityCurve],
+    () => result.equityCurve.map((p) => ({ date: p.date, Bot: Math.round(p.equity), [benchLabel]: Math.round(p.benchmark) })),
+    [result.equityCurve, benchLabel],
   );
 
   return (
     <Panel
       title={config.name}
-      subtitle={`${STRATEGIES[config.strategy].label} · ${config.symbols.join(", ")} · since ${result.from}`}
+      subtitle={result.portfolio
+        ? `${FACTOR.label} · top 20 NSE · ${result.trades.length ? `trading since ${result.from}` : `starts ${config.startDate}`}`
+        : `${strategyMeta(config.strategy).label} · ${config.symbols.join(", ")} · since ${result.from}`}
       action={
         <button type="button" onClick={onRemove} className="rounded-md border border-gray-700 px-2.5 py-1 text-xs text-gray-400 hover:border-red-500 hover:text-red-300">
           Delete
@@ -258,7 +349,8 @@ function BotCard({
           {result.warning}
         </p>
       )}
-      {result.equityCurve.length === 0 ? (
+      {result.portfolio && <PortfolioPanel info={result.portfolio} started={result.equityCurve.length > 0} onAnalyze={onAnalyze} />}
+      {result.equityCurve.length === 0 && result.portfolio ? null : result.equityCurve.length === 0 ? (
         <p className="text-sm text-amber-300">
           Not enough price history to run this bot
           {result.skipped.length > 0 ? ` (no usable data for ${result.skipped.join(", ")})` : ""}.
@@ -268,7 +360,7 @@ function BotCard({
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Tile label="Equity" value={money(result.equity)} sub={`from ${money(config.startingCapital)}`} />
             <Tile label="Total return" value={pct(result.totalReturn)} tone={result.totalReturn} />
-            <Tile label="vs buy & hold" value={`${beat >= 0 ? "+" : ""}${(beat * 100).toFixed(1)} pts`} tone={beat} />
+            <Tile label={result.portfolio ? "vs Nifty 500" : "vs buy & hold"} value={`${beat >= 0 ? "+" : ""}${(beat * 100).toFixed(1)} pts`} tone={beat} />
             <Tile label="Day change" value={formatChange(result.dayChange)} tone={result.dayChange} />
           </div>
 
@@ -296,7 +388,7 @@ function BotCard({
                     <XAxis dataKey="date" tick={{ fill: "#6b7280", fontSize: 11 }} tickFormatter={(d: string) => d.slice(0, 7)} minTickGap={70} tickLine={false} axisLine={{ stroke: "#374151" }} />
                     <YAxis domain={["auto", "auto"]} tick={{ fill: "#6b7280", fontSize: 11 }} tickFormatter={(v: number) => money(v)} width={70} tickLine={false} axisLine={false} />
                     <Tooltip contentStyle={{ background: "#030712", border: "1px solid #374151", borderRadius: 8, fontSize: 12 }} labelStyle={{ color: "#9ca3af" }} formatter={(v) => money(Number(v))} />
-                    <Line type="monotone" dataKey="Buy & hold" stroke="#6b7280" strokeWidth={1.5} dot={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey={benchLabel} stroke="#6b7280" strokeWidth={1.5} dot={false} isAnimationActive={false} />
                     <Line type="monotone" dataKey="Bot" stroke="#34d399" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -310,7 +402,7 @@ function BotCard({
               </div>
               <p className="mt-2 text-xs text-gray-500">
                 <span className="text-emerald-400">━</span> Bot ·{" "}
-                <span className="text-gray-400">━</span> Buy &amp; hold of the same stocks ·{" "}
+                <span className="text-gray-400">━</span> {result.portfolio ? "Nifty 500 index" : "Buy & hold of the same stocks"} ·{" "}
                 {stats.tradeCount} completed trades. Each fill costs {(config.costBps ?? 20) / 100}%.
               </p>
             </div>
