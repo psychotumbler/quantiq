@@ -165,8 +165,8 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
             <div className="rounded-md border border-gray-800 bg-gray-950 p-3 text-xs text-gray-400">
               This bot chooses its own stocks from the NSE universe each month, so there is nothing to
               add. It trades only picks published after its start, which makes its record a genuine
-              out-of-sample test. In backtesting it roughly matched the market in 2025–26 (+23% vs
-              +20%), after beating it in 2023–24, so treat it as an experiment.
+              out-of-sample test. In backtesting it beat the market in 2023–24 but only roughly
+              matched it in the 2025–26 test period, so treat it as an experiment.
             </div>
           ) : (
           <div>
