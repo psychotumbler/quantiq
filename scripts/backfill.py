@@ -254,7 +254,20 @@ def nse_probe(out):
             return getattr(e, "code", str(e)), b""
     print("home", fetch("https://www.nseindia.com/")[0])
     print("page", fetch("https://www.nseindia.com/companies-listing/corporate-filings-financial-results")[0])
-    for sym in ["HDFCBANK", "TCS", "KEC"]:
+    # Integrated filings (2025 onward): try likely endpoints, report sizes.
+    for u in ["https://www.nseindia.com/api/integrated-filing-results?index=equities&symbol=HDFCBANK",
+              "https://www.nseindia.com/api/integrated-filing-results?symbol=HDFCBANK&type=Integrated%20Filing-%20Financials",
+              "https://www.nseindia.com/api/integrated-filing-results?index=equities&symbol=HDFCBANK&type=Integrated%20Filing-%20Financials&period=Quarterly",
+              "https://www.nseindia.com/api/corporates-integrated-filing?index=equities&symbol=HDFCBANK",
+              "https://www.nseindia.com/api/integrated-filing?index=equities&symbol=HDFCBANK",
+              "https://www.nseindia.com/api/corporates-financial-results?index=equities&symbol=HDFCBANK&period=Annual&from_date=01-01-2025&to_date=29-11-2026",
+              "https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=HDFCBANK&subject=Integrated%20Filing"]:
+        st_, body = fetch(u)
+        print("IF", st_, len(body), u[30:], body[:400])
+        if body and st_ == 200:
+            open(os.path.join(root, "if_" + str(abs(hash(u)) % 10**6) + ".json"), "wb").write(body)
+        time.sleep(1)
+    for sym in []:
         for period in ["Annual", "Quarterly"]:
             st_, body = fetch(f"https://www.nseindia.com/api/corporates-financial-results?index=equities&symbol={sym}&period={period}")
             print(sym, period, st_, len(body), body[:300])
