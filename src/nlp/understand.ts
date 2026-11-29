@@ -277,7 +277,9 @@ export function understand(article: ArticleInput, ctx: UnderstandContext): Artic
   const sized = ["order-win", "fundraise", "m&a", "stake-change", "expansion", "order-cancel"];
   const amountless = event && ["earnings", "approval", "management", "guidance"].includes(event.type)
     && !events.some((e) => sized.includes(e.type));
-  const amount = isRoundup || amountless ? null : extractAmount(text);
+  // The headline's figure is the story's; a body often adds year-to-date
+  // totals or order books that are bigger but not this event.
+  const amount = isRoundup || amountless ? null : (extractAmount(article.title) ?? extractAmount(text));
   const counterparty = event ? extractCounterparty(text, event.trigger) : null;
 
   // Size relative to the company is the difference between "big number" and

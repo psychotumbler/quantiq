@@ -90,25 +90,25 @@ export function clusterStories(articles: ArticleUnderstanding[]): {
 } {
   const stories: ArticleUnderstanding[] = [];
   const members = new Map<ArticleUnderstanding, ArticleUnderstanding[]>();
-  const bySymbol = new Map<string, ArticleUnderstanding[]>();
+  // symbol -> every article already placed, with the story it sits in. An
+  // article joins a story if it matches ANY member, so "parent launches $251m
+  // block deal" and "LG plans to sell 2% stake" meet through a third headline.
+  const bySymbol = new Map<string, { m: ArticleUnderstanding; home: ArticleUnderstanding }[]>();
 
   for (const a of articles) {
     let home: ArticleUnderstanding | undefined;
     if (!a.isRoundup) {
-      const candidates = new Set(a.primary.flatMap((p) => bySymbol.get(p.symbol) ?? []));
-      for (const s of candidates) {
-        if (sameStory(s, a)) { home = s; break; }
+      outer: for (const p of a.primary) {
+        for (const c of bySymbol.get(p.symbol) ?? []) {
+          if (sameStory(c.m, a)) { home = c.home; break outer; }
+        }
       }
     }
-    if (home) {
-      members.get(home)!.push(a);
-      continue;
-    }
-    stories.push(a);
-    members.set(a, [a]);
+    if (home) members.get(home)!.push(a);
+    else { home = a; stories.push(a); members.set(a, [a]); }
     for (const p of a.primary) {
       const list = bySymbol.get(p.symbol) ?? [];
-      list.push(a);
+      list.push({ m: a, home });
       bySymbol.set(p.symbol, list);
     }
   }
