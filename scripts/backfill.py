@@ -237,6 +237,44 @@ def history(out, per_call=10):
     print(f"history: saved {got}, empty {empty}")
 
 
+def nse_probe(out):
+    """Can a runner reach NSE's financial-results index and the XBRL files?"""
+    import http.cookiejar
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    hdr = {"User-Agent": UA, "Accept": "application/json,text/html,*/*", "Accept-Language": "en-US,en;q=0.9",
+           "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}
+    root = os.path.join(out, "data", "backfill", "nseprobe")
+    os.makedirs(root, exist_ok=True)
+    def fetch(url):
+        try:
+            with op.open(urllib.request.Request(url, headers=hdr), timeout=40) as r:
+                return r.status, r.read()
+        except Exception as e:
+            return getattr(e, "code", str(e)), b""
+    print("home", fetch("https://www.nseindia.com/")[0])
+    print("page", fetch("https://www.nseindia.com/companies-listing/corporate-filings-financial-results")[0])
+    for sym in ["HDFCBANK", "TCS", "KEC"]:
+        for period in ["Annual", "Quarterly"]:
+            st_, body = fetch(f"https://www.nseindia.com/api/corporates-financial-results?index=equities&symbol={sym}&period={period}")
+            print(sym, period, st_, len(body), body[:300])
+            if body:
+                open(os.path.join(root, f"{sym}_{period}.json"), "wb").write(body)
+                try:
+                    items = json.loads(body)
+                    for it in (items if isinstance(items, list) else items.get("data", []))[:2]:
+                        x = it.get("xbrl") or it.get("xbrlFile") or ""
+                        print("  item", {k: it.get(k) for k in list(it)[:14]})
+                        if x and x.startswith("http"):
+                            s2, b2 = fetch(x)
+                            print("  xbrl", s2, len(b2), b2[:200])
+                            if b2:
+                                open(os.path.join(root, os.path.basename(x)), "wb").write(b2)
+                except Exception as e:
+                    print("  parse", e)
+        time.sleep(1)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -249,6 +287,8 @@ if __name__ == "__main__":
         news(a.out, a.weeks, today - dt.timedelta(days=today.weekday()))  # weeks end on Mondays
     elif part == "prices":
         prices(a.out, a.range)
+    elif part == "nseprobe":
+        nse_probe(a.out)
     elif part == "history":
         history(a.out)
     elif part == "yahoo":
