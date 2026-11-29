@@ -424,7 +424,10 @@ def nsefin(out):
         done += 1
         if done % 25 == 0:
             print(f"{done} symbols, {files} filings, {int(time.time() - started)}s", flush=True)
-    print(f"nsefin: {done} symbols, {files} filings")
+    remaining = [s for s in syms if not os.path.exists(os.path.join(root, s + ".json.gz"))]
+    print(f"nsefin: {done} symbols, {files} filings; {len(remaining)} still to fetch")
+    if remaining and not only:
+        open("NSEFIN_CONTINUE", "w").write(str(len(remaining)))
 
 
 if __name__ == "__main__":

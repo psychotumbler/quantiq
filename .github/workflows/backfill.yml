@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # nsefin re-dispatches itself until the universe is done
 
 concurrency:
   group: backfill-${{ github.event.inputs.part }}
@@ -52,3 +53,10 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "data: backfill $PART $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase origin data && git push -q origin data && break; sleep 5; done
+      - name: Continue nsefin in a new run
+        if: env.PART == 'nsefin' && hashFiles('NSEFIN_CONTINUE') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$(cat NSEFIN_CONTINUE) symbols left; starting another run"
+          gh workflow run backfill.yml --ref main -f part=nsefin -f weeks=1
