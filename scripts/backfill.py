@@ -288,6 +288,145 @@ def nse_probe(out):
         time.sleep(1)
 
 
+# --------------------------------------------------------------------------
+# NSE official financial results (XBRL), the second source for fundamentals.
+
+def _nse_session():
+    import http.cookiejar
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    hdr = {"User-Agent": UA, "Accept": "application/json,text/html,*/*", "Accept-Language": "en-US,en;q=0.9",
+           "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}
+
+    def fetch(url, tries=3):
+        for i in range(tries):
+            try:
+                with op.open(urllib.request.Request(url, headers=hdr), timeout=40) as r:
+                    return r.read()
+            except Exception as e:
+                code = getattr(e, "code", None)
+                if code == 404:
+                    return None
+                if code in (401, 403):   # cookie expired: refresh from the listing page
+                    try:
+                        op.open(urllib.request.Request(hdr["Referer"], headers=hdr), timeout=40).read()
+                    except Exception:
+                        pass
+                time.sleep(3 * (i + 1))
+        return None
+
+    fetch(hdr["Referer"])
+    return fetch
+
+
+def parse_xbrl(body):
+    """Numeric facts in a results XBRL for contexts without dimensions (the
+    company-level figures), keyed by tag then by context id, plus each
+    context's period. Context ids matter: filers often give the quarter
+    ("OneD") and the year-to-date ("FourD") the same dates, and only the id
+    tells them apart (One = this quarter, Two = previous quarter, Three = same
+    quarter last year, Four = this year to date, Five = last year to date;
+    ...I = balance-sheet instants)."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(body)
+    ns_x = "{http://www.xbrl.org/2003/instance}"
+    ctx = {}
+    for c in root.iter(ns_x + "context"):
+        if c.find(f"{ns_x}entity/{ns_x}segment") is not None or c.find(f"{ns_x}scenario") is not None:
+            continue
+        per = c.find(ns_x + "period")
+        inst = per.find(ns_x + "instant")
+        if inst is not None:
+            ctx[c.get("id")] = inst.text.strip()
+        else:
+            ctx[c.get("id")] = per.find(ns_x + "startDate").text.strip() + ":" + per.find(ns_x + "endDate").text.strip()
+    facts = {}
+    for el in root:
+        cref = el.get("contextRef")
+        if cref not in ctx or el.text is None:
+            continue
+        try:
+            v = float(el.text.strip())
+        except ValueError:
+            continue
+        facts.setdefault(el.tag.split("}")[-1], {})[cref] = v
+    return {"ctx": ctx, "facts": facts}
+
+
+def nsefin(out):
+    """For every NSE stock in the universe: the annual results (FY2014 on, one
+    per year, consolidated if filed, else standalone) and every integrated
+    financial filing since 2025, parsed to facts. Keeps the exact broadcast
+    time of each filing, which is what point-in-time tests need.
+    Resumable; NSEFIN_LIMIT=n restricts to the first n symbols (testing)."""
+    rows = json.load(open("src/nlp/eval/fixtures/universe.json"))
+    syms = sorted(r[0][:-3] for r in rows if r[3] == "IN" and r[0].endswith(".NS"))
+    lim = int(os.environ.get("NSEFIN_LIMIT", "0") or 0)
+    only = os.environ.get("NSEFIN_SYMBOLS")
+    if only:
+        syms = [s for s in only.split(",") if s]
+    elif lim:
+        syms = syms[:lim]
+    root = os.path.join(out, "data", "backfill", "nsefin")
+    os.makedirs(root, exist_ok=True)
+    fetch = _nse_session()
+    started, done, files = time.time(), 0, 0
+    today = dt.date.today().strftime("%d-%m-%Y")
+    for sym in syms:
+        path = os.path.join(root, sym + ".json.gz")
+        if os.path.exists(path) and not only:
+            continue
+        if time.time() - started > 150 * 60:
+            print("time budget reached; rerun to resume"); break
+        q = urllib.parse.quote(sym)
+        legacy = fetch(f"https://www.nseindia.com/api/corporates-financial-results?index=equities&symbol={q}&period=Annual") or b"[]"
+        integ = fetch(f"https://www.nseindia.com/api/integrated-filing-results?index=equities&symbol={q}"
+                      f"&type=Integrated%20Filing-%20Financials&from_date=01-01-2025&to_date={today}") or b"{}"
+        time.sleep(0.6)
+        try:
+            legacy = json.loads(legacy)
+            integ = json.loads(integ)
+            integ = integ.get("data", []) if isinstance(integ, dict) else integ
+        except Exception:
+            continue
+        picks = {}
+        for it in legacy if isinstance(legacy, list) else []:
+            to = it.get("toDate") or ""
+            if not it.get("xbrl", "").startswith("http") or len(to) < 11 or int(to[-4:]) < 2014:
+                continue
+            key = ("legacy", to)
+            cons = it.get("consolidated") == "Consolidated"
+            if key not in picks or (cons and not picks[key]["consolidated"]):
+                picks[key] = {"source": "legacy", "periodEnd": to, "from": it.get("fromDate"), "consolidated": cons,
+                              "audited": it.get("audited"), "broadcast": it.get("broadCastDate"), "url": it["xbrl"], "indAs": it.get("indAs")}
+        for it in integ:
+            if not (it.get("xbrl") or "").startswith("http"):
+                continue
+            key = ("integrated", it.get("qe_Date"))
+            cons = it.get("consolidated") == "Consolidated"
+            if key not in picks or (cons and not picks[key]["consolidated"]):
+                picks[key] = {"source": "integrated", "periodEnd": it.get("qe_Date"), "from": None, "consolidated": cons,
+                              "audited": it.get("audited"), "broadcast": it.get("broadcast_Date"), "url": it["xbrl"]}
+        filings = []
+        for f in picks.values():
+            body = fetch(f["url"])
+            time.sleep(0.35)
+            if not body:
+                continue
+            try:
+                f["facts"] = parse_xbrl(body)
+            except Exception as e:
+                f["error"] = str(e)[:120]
+            filings.append(f)
+            files += 1
+        with gzip.open(path, "wt", encoding="utf-8") as fh:
+            json.dump({"symbol": sym, "fetched": today, "filings": filings}, fh, separators=(",", ":"))
+        done += 1
+        if done % 25 == 0:
+            print(f"{done} symbols, {files} filings, {int(time.time() - started)}s", flush=True)
+    print(f"nsefin: {done} symbols, {files} filings")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -300,6 +439,8 @@ if __name__ == "__main__":
         news(a.out, a.weeks, today - dt.timedelta(days=today.weekday()))  # weeks end on Mondays
     elif part == "prices":
         prices(a.out, a.range)
+    elif part == "nsefin":
+        nsefin(a.out)
     elif part == "nseprobe":
         nse_probe(a.out)
     elif part == "history":

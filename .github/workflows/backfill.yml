@@ -12,6 +12,10 @@ on:
         description: "weeks of news to pull (news only)"
         required: false
         default: "26"
+      symbols:
+        description: "nsefin only: comma-separated NSE symbols to (re)fetch; empty = whole universe"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,6 +30,7 @@ jobs:
     timeout-minutes: 180
     env:
       PART: ${{ github.event.inputs.part }}
+      NSEFIN_SYMBOLS: ${{ github.event.inputs.symbols }}
     steps:
       - uses: actions/checkout@v4
         with:
