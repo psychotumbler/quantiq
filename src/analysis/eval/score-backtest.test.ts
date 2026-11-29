@@ -69,7 +69,9 @@ describe.skipIf(!IN)("score backtest replay", () => {
       const statementCurrency = h.currencies?.annualTotalRevenue ?? null;
 
       for (const i of monthEnds(dates)) {
-        if (i < 252 || i + 63 >= bars.length) continue;
+        // SB_ALL=1 also keeps recent months with no forward return yet: they
+        // are what the app's percentile reference is built from.
+        if (i < 252 || (i + 63 >= bars.length && !process.env.SB_ALL)) continue;
         const asOf = dates[i];
         const t = Date.parse(asOf);
         const window = bars.slice(i - 251, i + 1);
@@ -132,8 +134,8 @@ describe.skipIf(!IN)("score backtest replay", () => {
           liq: tv[Math.floor(tv.length / 2)],
           F: F?.score ?? null, T: T?.score ?? null, R: R?.score ?? null,
           fd: fDetail, x: raw,
-          r1: adj[i + 21] / adj[i] - 1,
-          r3: adj[i + 63] / adj[i] - 1,
+          r1: i + 21 < adj.length ? adj[i + 21] / adj[i] - 1 : null,
+          r3: i + 63 < adj.length ? adj[i + 63] / adj[i] - 1 : null,
         });
       }
     }

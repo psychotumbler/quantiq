@@ -8,6 +8,7 @@
  * whole request.
  */
 
+import { computeFactorProfile, type FactorProfile } from "@/analysis/factors";
 import type {
   AnalystConsensus,
   APIResponse,
@@ -72,8 +73,10 @@ export interface StockRouteData {
   analysts: AnalystConsensus | null;
   /** Recent open-market insider trades, when the provider has them. */
   insiderTransactions: InsiderTransaction[];
-  /** Weighted score across the layers that had data. Not investment advice. */
+  /** Weighted score across the layers that had data. Not investment advice. Superseded in the UI by `factorProfile`. */
   composite: CompositeScore | null;
+  /** Percentile ranks on the four backtested factors, with their records and red flags. */
+  factorProfile: FactorProfile | null;
   /** Recent headlines with word-list tone scores. */
   news: SentimentData | null;
   /** Starting DCF assumptions and the value they imply; `null` without positive FCF. */
@@ -139,7 +142,7 @@ export async function GET(
 
     const [
       rawQuote,
-      priceHistory,
+      longHistory,
       financials,
       rawFundamentals,
       analysts,
@@ -147,13 +150,16 @@ export async function GET(
       statementCurrency,
     ] = await Promise.all([
       provider.getQuote(symbol),
-      provider.getPriceHistory(symbol, "1y", "1d"),
+      // Two years: momentum needs 12 months back from a month ago. Everything
+      // else still uses the last year, as before.
+      provider.getPriceHistory(symbol, "2y", "1d"),
       provider.getFinancials(symbol),
       provider.getFundamentalMetrics(symbol),
       provider.getAnalystConsensus?.(symbol) ?? Promise.resolve(null),
       provider.getInsiderTransactions?.(symbol) ?? Promise.resolve([]),
       provider.getStatementCurrency?.(symbol) ?? Promise.resolve(null),
     ]);
+    const priceHistory = longHistory.slice(-252);
 
     // Second wave: needs the company name, and must not delay a 404.
     const found = rawQuote !== null || priceHistory.length > 0;
@@ -283,6 +289,14 @@ export async function GET(
       now: timestamp,
     });
 
+    const factorProfile = computeFactorProfile({
+      symbol,
+      fundamentals: currencyMismatch ? { ...fundamentals, fcfYield: null } : fundamentals,
+      closes: longHistory.map((b) => b.adjClose ?? b.close).filter((x): x is number => x !== null && x > 0),
+      volatility: risk?.volatility ?? null,
+      financialSector,
+    });
+
     const assumptions = financialSector || currencyMismatch ? null : defaultDcfAssumptions({
       financials,
       marketCap: quote?.marketCap ?? null,
@@ -309,6 +323,7 @@ export async function GET(
           analysts,
           insiderTransactions,
           composite,
+          factorProfile,
           news,
           dcf: assumptions && dcfResult ? { assumptions, result: dcfResult } : null,
           riskFreeRate,

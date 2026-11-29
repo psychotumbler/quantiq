@@ -27,7 +27,6 @@ import {
 } from "@/lib/format";
 import {
   AnalystCard,
-  CompositeCard,
   InsiderCard,
   PriceChart,
   RiskCard,
@@ -44,6 +43,8 @@ import {
 import type { Filing, HoldingQuarter } from "@/services/nse";
 import type { DcfAssumptions } from "@/analysis/dcf";
 import { useLocalStorage } from "@/lib/useLocalStorage";
+import { FactorProfileCard } from "@/components/FactorProfileCard";
+import type { FactorProfile } from "@/analysis/factors";
 import { DEFAULT_WATCHLIST } from "@/components/DashboardView";
 
 interface StockBundle {
@@ -57,6 +58,7 @@ interface StockBundle {
   analysts?: AnalystConsensus | null;
   insiderTransactions?: InsiderTransaction[];
   composite?: CompositeScore | null;
+  factorProfile?: FactorProfile | null;
   news?: SentimentData | null;
   dcf?: { assumptions: DcfAssumptions; result: DCFResult } | null;
   riskFreeRate?: { value: number; source: string };
@@ -301,7 +303,7 @@ export function StockView({ initialSymbol = "" }: { initialSymbol?: string }) {
 
             <NotesCard notes={data.notes ?? []} />
 
-            <CompositeCard composite={data.composite ?? null} />
+            <FactorProfileCard profile={data.factorProfile} />
 
             <PriceChart
               history={data.priceHistory}
