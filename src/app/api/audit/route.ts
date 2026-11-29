@@ -15,6 +15,10 @@
  *                              (getPriceHistory), so they can be checked
  *                              against NSE's official closes.
  *
+ *   ?kind=history&symbols=A.NS,...  5y of daily bars plus every dated
+ *                              statement/valuation series, raw, for the
+ *                              point-in-time score backtest.
+ *
  * Read-only, and serves nothing that is not already on the public feeds.
  */
 
@@ -22,7 +26,7 @@ import { connection } from "next/server";
 import { ALIASES_FOR_NLP } from "@/analysis/themes";
 import { gatherInputs } from "@/nlp/inputs";
 import { sweep, dedupKey } from "@/nlp/pipeline";
-import { getMarketCapsUsdMillions, getPriceHistory } from "@/services/yahooFinance";
+import { getMarketCapsUsdMillions, getPriceHistory, getRawCompanySeries } from "@/services/yahooFinance";
 import type { ArticleInput, ArticleUnderstanding } from "@/nlp/understand";
 
 export const maxDuration = 60;
@@ -82,6 +86,20 @@ export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const kind = url.searchParams.get("kind") ?? "collect";
   const engineVersion = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
+
+  if (kind === "history") {
+    const symbols = (url.searchParams.get("symbols") ?? "").split(",").filter(Boolean).slice(0, 12);
+    const out: Record<string, unknown> = {};
+    await Promise.all(symbols.map(async (sym) => {
+      const [bars, raw] = await Promise.all([getPriceHistory(sym, "5y"), getRawCompanySeries(sym)]);
+      out[sym] = {
+        bars: bars.map((b) => [b.date, b.close, b.adjClose, b.volume, b.high, b.low]),
+        series: raw ? Object.fromEntries([...raw.series].map(([k, v]) => [k, [...v.entries()]])) : null,
+        currencies: raw ? Object.fromEntries(raw.currencies) : null,
+      };
+    }));
+    return Response.json({ success: true, data: { kind, history: out } });
+  }
 
   if (kind === "prices") {
     const symbols = (url.searchParams.get("symbols") ?? "").split(",").filter(Boolean).slice(0, 25);

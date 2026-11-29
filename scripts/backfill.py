@@ -200,6 +200,42 @@ def yahoo_audit(out, n=200, seed=20261128):
     print(f"yahoo audit: {got}/{len(pick)} symbols")
 
 
+def history(out, per_call=10):
+    """5y daily bars + raw dated fundamentals for every Indian company, through
+    the app (Vercel reaches Yahoo, runners don't). Resumable: existing files skip."""
+    rows = json.load(open("src/nlp/eval/fixtures/universe.json"))
+    syms = sorted(r[0] for r in rows if r[3] == "IN" and r[0].endswith(".NS"))
+    base = os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app").rstrip("/")
+    root = os.path.join(out, "data", "backfill", "history")
+    os.makedirs(root, exist_ok=True)
+    todo = [s for s in syms if not os.path.exists(os.path.join(root, s + ".json.gz"))]
+    print(f"history: {len(todo)} of {len(syms)} to fetch", flush=True)
+    got = empty = 0
+    started = time.time()
+    for i in range(0, len(todo), per_call):
+        if time.time() - started > 150 * 60:      # leave time to commit
+            print("time budget reached; rerun to resume"); break
+        batch = todo[i:i + per_call]
+        body = get(f"{base}/api/audit?kind=history&symbols={','.join(batch)}")
+        time.sleep(2.5)
+        if not body:
+            continue
+        try:
+            hist = json.loads(body)["data"]["history"]
+        except Exception:
+            continue
+        for s, h in hist.items():
+            if not h.get("bars"):
+                empty += 1
+                continue
+            with gzip.open(os.path.join(root, s + ".json.gz"), "wt") as f:
+                json.dump(h, f, separators=(",", ":"))
+            got += 1
+        if (i // per_call) % 20 == 0:
+            print(f"{i + len(batch)}/{len(todo)} fetched={got} empty={empty}", flush=True)
+    print(f"history: saved {got}, empty {empty}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -212,6 +248,8 @@ if __name__ == "__main__":
         news(a.out, a.weeks, today - dt.timedelta(days=today.weekday()))  # weeks end on Mondays
     elif part == "prices":
         prices(a.out, a.range)
+    elif part == "history":
+        history(a.out)
     elif part == "yahoo":
         yahoo_audit(a.out)
     elif part == "bhav":

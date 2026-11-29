@@ -275,7 +275,7 @@ function logFailure(fn: string, symbol: string, error: unknown): void {
 /* ------------------------------------------------------------------ */
 
 /** One type's values, keyed by fiscal period end date (`asOfDate`). */
-type TypeSeries = Map<string, number>;
+export type TypeSeries = Map<string, number>;
 
 interface TimeseriesResult {
   /** Yahoo type name -> (asOfDate -> value). */
@@ -952,6 +952,37 @@ const companyCache = new Map<string, { at: number; value: Promise<YahooCompany |
  * and BSE were all confirmed. Two upstream calls, cached for 30 minutes.
  * Returns `null` when Yahoo has no fundamentals (indices, futures, crypto).
  */
+/**
+ * Every statement, ratio and valuation series for a symbol, undigested, with
+ * the dates Yahoo attaches. The point-in-time score backtest replays these.
+ */
+export async function getRawCompanySeries(symbol: string): Promise<{
+  series: Map<string, TypeSeries>;
+  currencies: Map<string, string>;
+} | null> {
+  const types = Array.from(
+    new Set([...STATEMENT_TYPES, ...RATIO_TYPES, ...Object.values(VALUATION_TS), EPS_TYPE]),
+  );
+  const series = new Map<string, TypeSeries>();
+  const currencies = new Map<string, string>();
+  const period2 = Math.floor(Date.now() / 1000);
+  const period1 = period2 - 10 * 365 * 24 * 60 * 60;
+  try {
+    for (let i = 0; i < types.length; i += BATCH_SIZE) {
+      const { data } = await client.get(
+        `${QUERY1}/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(symbol)}`,
+        { params: { symbol, type: types.slice(i, i + BATCH_SIZE).join(","), period1, period2, merge: false } },
+      );
+      parseTimeseriesPayload(data, series);
+      currenciesByType(data, currencies);
+    }
+    return { series, currencies };
+  } catch (error) {
+    logFailure("getRawCompanySeries", symbol, error);
+    return null;
+  }
+}
+
 export function getYahooCompany(symbol: string): Promise<YahooCompany | null> {
   const hit = companyCache.get(symbol);
   if (hit && Date.now() - hit.at < COMPANY_TTL_MS) return hit.value;
