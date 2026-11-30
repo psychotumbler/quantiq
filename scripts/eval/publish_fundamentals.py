@@ -67,8 +67,10 @@ def main(std_path, ydir, out_path):
             if ok_n: put("netIncome", n, "nse"); stats["ni_nse_won"] += 1
             elif ok_y: put("netIncome", yv, "yahoo"); stats["ni_yahoo_won"] += 1
             else: stats["ni_unresolved"] += 1
-            rec["flags"].append(f"Net profit: the company's filing says Rs {n/1e7:,.0f} cr, Yahoo says Rs {yv/1e7:,.0f} cr"
-                                + ("" if (ok_n or ok_y) else "; neither matches EPS x shares, so it is not used") + ".")
+            rec["flags"].append(f"Net profit: the company's filing says Rs {n/1e7:,.0f} cr, Yahoo says Rs {yv/1e7:,.0f} cr; "
+                                + ("the filing is used (it matches EPS x shares)" if ok_n else
+                                   "Yahoo's figure is used (it matches the filing's EPS x shares)" if ok_y else
+                                   "neither matches EPS x shares, so neither is used") + ".")
         elif n is not None:
             put("netIncome", n, "nse"); stats["ni_nse"] += 1
         elif yv is not None:
