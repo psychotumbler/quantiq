@@ -446,6 +446,22 @@ def nsefin(out):
         open("NSEFIN_CONTINUE", "w").write(str(len(remaining)))
 
 
+def apicheck():
+    """Print key fields from the live stock API for a few symbols (deploy check)."""
+    base = os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app").rstrip("/")
+    for sym in (os.environ.get("NSEFIN_SYMBOLS") or "HDFCBANK.NS,TCS.NS,KEC.NS,ADANIPORTS.NS").split(","):
+        body = get(f"{base}/api/stock/{sym}")
+        if not body:
+            print(sym, "no response"); continue
+        d = json.loads(body).get("data") or {}
+        f = d.get("fundamentals") or {}
+        fp = d.get("factorProfile") or {}
+        print(sym, {k: (round(f[k], 4) if isinstance(f.get(k), float) else f.get(k)) for k in ("roe", "peRatio", "priceToBook", "fcfYield", "debtToEquity", "netMargin")})
+        print("   provenance:", json.dumps(d.get("fundamentalsProvenance"))[:600])
+        print("   factors:", [(x["key"], x["percentile"]) for x in fp.get("factors", [])])
+        print("   notes:", [n[:160] for n in d.get("notes", []) if "NSE" in n or "disagree" in n])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -458,6 +474,8 @@ if __name__ == "__main__":
         news(a.out, a.weeks, today - dt.timedelta(days=today.weekday()))  # weeks end on Mondays
     elif part == "prices":
         prices(a.out, a.range)
+    elif part == "apicheck":
+        apicheck()
     elif part == "nsefin":
         nsefin(a.out)
     elif part == "nseprobe":
