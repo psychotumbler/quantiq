@@ -1,0 +1,5216 @@
+[
+ {
+  "sid": "s000",
+  "stratum": "top",
+  "raw": {
+   "title": "India’s steel demand may reach 280 million tonnes by 2035, capacity expansion to require $400 billion",
+   "body": "",
+   "source": "ET Auto",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQd1JZd282QU1KUUVkU01zd0FXcUxTUlVlQWJLeDRMWlp2WG15eHA0UldZV21mTmZCdUVQcnkyMmd4c2pFWURjR0FjbmFBMmd3QnZfQWk0OWNNaEdyN2xnSm9Qd2NoVXhDaEFMYi1fYjlpMHh3ZjJYNG5VaDJHeENya1pBSHQ5VHZMV1hLTm0zSW14OUdEYWxIazVfREZ1d2wwUWVoVk5UUlppcmtUaXo1NlFNRnBIQXpHYnloUk0zbHllUC1ZczVMcVhYYjB1MVhWYlZ4WDMzZDdlc295c1V4TEFsaU5EUVpNSXJTdHFncExGZHp6V3VV?oc=5",
+   "publishedAt": "2026-11-24T08:18:00.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "expansion to require $400 billion",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 400000,
+   "amountRaw": "$400 billion",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 36,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s001",
+  "stratum": "top",
+  "raw": {
+   "title": "Indian capital markets show resilience as retail participation surges, equity mobilisation hits ₹17 lakh crore: Icra",
+   "body": "",
+   "source": "Fortune India",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPRnpySldDWlZZcmkyYlcxLVltQXdXYWh2WVhPX2VnSkF4TF9uRTFDSVRZZDl0eFMta0tPR2FSNzR6MU1WU0tjV1JTbWJNcmVYeUFhNFdZeVdYWjF5MmVqOS1uZ211ek9zSHI2cXhEWHduLTdFVll6VUZORXRqM1Y3RTJ6dXp3Z1VqNHl3eW9FTGlEek9ad1BDU25USVk1cFJqaXNPNENGaGhpNHBjWkZHS3RLS1ZqQ0V4Si16azFUOGVGbGFqc0MtUmhJLWZPMXNSbmdhNzVnb3hfYkN4dm45Wm0xdHpabENrWmFvdmdEYkNVei01RGVCNV9DUdIB-wFBVV95cUxPRnpySldDWlZZcmkyYlcxLVltQXdXYWh2WVhPX2VnSkF4TF9uRTFDSVRZZDl0eFMta0tPR2FSNzR6MU1WU0tjV1JTbWJNcmVYeUFhNFdZeVdYWjF5MmVqOS1uZ211ek9zSHI2cXhEWHduLTdFVll6VUZORXRqM1Y3RTJ6dXp3Z1VqNHl3eW9FTGlEek9ad1BDU25USVk1cFJqaXNPNENGaGhpNHBjWkZHS3RLS1ZqQ0V4Si16azFUOGVGbGFqc0MtUmhJLWZPMXNSbmdhNzVnb3hfYkN4dm45Wm0xdHpabENrWmFvdmdEYkNVei01RGVCNV9DUQ?oc=5",
+   "publishedAt": "2026-11-27T08:57:09.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "mobilisation hits ₹17 lakh crore",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 193181.82,
+   "amountRaw": "₹17 lakh crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s002",
+  "stratum": "top",
+  "raw": {
+   "title": "India's Auto PLI Scheme Exceeds Investment Target By Over Rs 10,000 Crore As Incentive Disbursements Accelerate",
+   "body": "",
+   "source": "Swarajya",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeF9WenBQVElaOXhGaGZsT0JnaFAwX2ppRUdHeURnSm5hNnBzM1Z1N0ZqZ1ROOWZQaXg3TXZBMkZlMTN4SmVPdFQzeUl0b3hwazZTeFNQTFB2dWJMM2NxeTRLRm83TVdGRERpaHc1amZfNUdMc3pZUFFJVlhJWUthc2htZFNCRU5uN0VwczM3enh2OHdFQS1JRzVVWTBTZmd3ck5uOF9xa29NeWVfUG1vTFV0ZEhqTmI0SU5WXzJ2ZnI0cWFXT1RoS2o5MFNlWTJLeGdjQkFyTklyZ9IB6gFBVV95cUxQdDRLanJfQnJrb3lfMm1SeUlNLTF5S0ZuNmVrR2FBUDBJZlZzbW9Jc0RQNHR6YVJ4QnNma2s5TDROM1dYMmlsNnVWc0tndDRBenB2WklOSThyRVh2dWh2V0dyNDRQYlF4NWZnbU81SV9GTk5BY2NFY2JNejdHclJqTEt5ZWd5anpldGxpRlYzczJ2MlEtRTFseXFrU3p6VUx3RDdhamFaZnNpdXFXYUl5ZzlibjFGZ1FSV1FiZVYzaktrYkFVSkNUd2lXTXZINTRzOUQtbno4d0VQdXdtQUF0aXRRMTBLbDZZVEE?oc=5",
+   "publishedAt": "2026-11-26T04:21:10.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Investment Target By Over Rs 10,000 Crore",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 1136.36,
+   "amountRaw": "Rs 10,000 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 43,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s003",
+  "stratum": "top",
+  "raw": {
+   "title": "Ventive Hospitality: Acquisition",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/VENTIVE_26112026161019_VHL_Acquistion_9_CR_OCD_SOHAM.pdf",
+   "publishedAt": "2026-11-26T10:40:58.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": ": Acquisition",
+   "primary": [
+    "VENTIVE.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 59,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s004",
+  "stratum": "top",
+  "raw": {
+   "title": "Waaree Renewable Technologies: Bagging/Receiving of orders/contracts",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/WAAREERTL_26112026190340_Intimation-s.pdf",
+   "publishedAt": "2026-11-26T13:33:48.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Bagging/Receiving of orders/contracts",
+   "primary": [
+    "WAAREERTL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 67,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s005",
+  "stratum": "top",
+  "raw": {
+   "title": "Quality Power completes ₹570 crore QIP; Norges Bank takes 35% stake",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVjJaNnpkWTNPdUZyQzNaX0Q0S2tTSGlURkNCQWVobUROUWpwbHcxaTE0Vl9qaDJ3TXNtcW1LVTVuajdyOS03YkJDbWNhNGlzNEpsQmNwNmNVTzIwUEFQSk1sUmp2djVmMEpoTTJ4Ni1BQlpMVGg2TUQ2QlVpRS1SY1laUEVfV0s4ZW5ERDVleThya0dFZWtoREdtUQ?oc=5",
+   "publishedAt": "2026-11-29T01:49:48.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "QIP",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 64.77,
+   "amountRaw": "₹570 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 39,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s006",
+  "stratum": "top",
+  "raw": {
+   "title": "KEC International bags new orders worth Rs 1,407 cr",
+   "body": "KEC International announced securing new orders valued at Rs 1,407 crore in different business segments. The transmission and distribution segment includes projects in Africa and India, reinforcing the company's market presence. Additionally, orders for railway track doubling and various cable and conductor projects were mentioned. Year-to-date order intake has reached Rs 15,000 crore, highlightin",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/industry/transportation/railways/kec-international-bags-new-orders-worth-rs-1407-cr/articleshow/136248236.cms",
+   "publishedAt": "2026-11-28T13:31:32.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "bags new orders",
+   "primary": [
+    "KEC.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 159.89,
+   "amountRaw": "Rs 1,407 cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 88,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s007",
+  "stratum": "top",
+  "raw": {
+   "title": "FPI Inflows Hit Record High in November 2026 as Foreign Investors Buy Indian Shares Worth over ₹1.22 Lakh Crore",
+   "body": "",
+   "source": "Kotak Neo",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRnRkUnhLeGtncVJBNmpWZFdGd3VYV0VyTGlUM3NtVW5CVEhDUDNCWEh6eC0zQU1odEZMdUFROVY0Z3l4YjRoMWJrcUpnUXp5Sk50emZHZzlJck9NU1FWNmxwU1ZKd1VRV2dPcERmVkNzbmtES25DcUdwYVJncVpibzFGc2xIQ19xdFh6WkRXMU1DMWEtem9CQ2w4VjdrQVNiOXRRcVl0NA?oc=5",
+   "publishedAt": "2026-11-26T15:27:43.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": "Buy Indian Shares",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 13863.64,
+   "amountRaw": "₹1.22 Lakh Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 53,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s008",
+  "stratum": "top",
+  "raw": {
+   "title": "Diamond Power receives Rs 488.18 crore Adani HVDC orders",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWXNTV2NsUWtlMmhGYlpsamZwbDBydDhmZjEyUThpa0xoM1BqREdteGI2cURMMXVCQXRKVG5qb0xmWERRcGxpeUlfQ2xXZG1hVXdYSXBtOFlkaUFOUmhGRHhxNElEN0Fmbmp4QUFpUHVhMXkzN1ozaUJYRkRTQUQ0djR0QWdmWW1sMk1MQTBCQU9NVnBNRk1mbG5QTXA2aTQ0bUVzOXh6dDAxSTh0YXJFWW96Sm13Qjhm?oc=5",
+   "publishedAt": "2026-11-25T13:09:54.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "receives Rs 488,18 crore Adani HVDC orders",
+   "primary": [
+    "DIACABS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 55.48,
+   "amountRaw": "Rs 488.18 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 55,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s009",
+  "stratum": "top",
+  "raw": {
+   "title": "BEL (NSE: BEL) Q2 FY27 Results: Revenue Up 26.5%, Order Book at Rs 68,717 Crore",
+   "body": "",
+   "source": "Kalkine India",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcURqQS0tY1BZSnFvZTZvbTNUakVzUEVuZHFaOHNQRnBValdHbGNSeU00ZmtwcnZoZV92ZlRNdVQ0dTJydGNIOEZOVlFuVTRrYWprbFNUNlNRb2FJbW94X05OdUlUTVcxOF8zMVhRUmZ1YnNUYkNpQmtJOHlOcC1aQ1pSM0xWX2FjWGZHRDMycWMtQ0xuNVBKaDU4cG9SaHVxeUtSS19mZ2c5YVJSU3F5VjN5RFR2ZW9oaWxXbzYxb0ZOMWwxLW9EWTM3WQ?oc=5",
+   "publishedAt": "2026-11-23T12:13:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "Q2 FY27 Results: Revenue",
+   "primary": [
+    "BEL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s010",
+  "stratum": "top",
+  "raw": {
+   "title": "Cabinet Clears ₹4,288 Crore Second Container Terminal at Kamarajar Port in Tamil Nadu",
+   "body": "",
+   "source": "The Impressive Times",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUlVmRGF0MmZldEMyZ1c5dnRld0UyRnphY2RKaDROeHlmcE9kMV9BcEg3dE95RUVKSUIwR0g0MTZxRXJ6SG9ONmpyYUlKbklEOEpyM1pBbTlPeVpUaWF4Ul9oUE1iWlhDSGdJVlRFZU5EamtCaHlCS2xRUm9RaExQRzBtbDM1NFZIcVdfTjc5ajdUSEJL?oc=5",
+   "publishedAt": "2026-11-25T10:41:01.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Crore Second Container Terminal",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 487.27,
+   "amountRaw": "₹4,288 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 36,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s011",
+  "stratum": "top",
+  "raw": {
+   "title": "SWREL Wins Rs. 2,050 Crore EPC Orders, Emerges L1 for 350 MW Solar Projects",
+   "body": "",
+   "source": "Saur Energy",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQmpMNy1pOW1McGllRllOUm9JNWJxakpENVd3MmVYeUZpVmE5ajJoZzhMbUV0Uk9jTnBmUHd4TjlCWHJXRklWTzZDaS0tWDBNSHp5WE9vYlFZYmdTNjNsUGdqdWxzdGcybXdPSzBYSFlxWVQtMlJ1OFFiTGo2XzZoU3ZacHhZVm9Ha2J2cWgzcURqLVp5YzdTNW9xaXBndzlWOGZVQW90c2x0bXJ4dXVaTmRqSDRuMUZXQUVGZGNPMEYxaDlt?oc=5",
+   "publishedAt": "2026-11-23T10:04:45.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Wins Rs 2,050 Crore EPC Orders, Emerges L1 for 350 MW Solar Projects",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 232.95,
+   "amountRaw": "Rs. 2,050 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 40,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s012",
+  "stratum": "top",
+  "raw": {
+   "title": "Exclusive: BAT to sell entire 6.3% stake in ITC Hotels in $246 mn deal",
+   "body": "British American Tobacco plans to sell its remaining ITC Hotels shares, continuing its withdrawal from the hotel chain. The $246 million block deal follows a December stake sale, and aligns with CEO Tadeu Marroco’s stated intention to divest at the right time.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/companies/news/bat-to-sell-entire-stake-in-itc-hotels-246-million-block-deal-11795939382059.html",
+   "publishedAt": "2026-11-29T08:33:10.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "stake-change",
+   "trigger": "block deal",
+   "primary": [
+    "ITCHOTELS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 246,
+   "amountRaw": "$246 mn",
+   "counterparty": "CEO Tadeu Marroco",
+   "isRoundup": false,
+   "materiality": 82,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s013",
+  "stratum": "top",
+  "raw": {
+   "title": "Bharat Petroleum Corporation: Capacity addition",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/BPCL22_28112026131021_SEintimationAPrefienryV6sd.pdf",
+   "publishedAt": "2026-11-28T07:40:40.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Capacity addition",
+   "primary": [
+    "BPCL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 55,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s014",
+  "stratum": "top",
+  "raw": {
+   "title": "Jupiter Wagons wins second JSW order worth INR 128.61 crore for 302 wagons",
+   "body": "",
+   "source": "PropNewsTime",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOamZGTWowdnpUbWVhelR3OUZoVzBZbEVfTWM2WGw5UUowU3hKU2R3bnMyWXpaZjhwbEFoZU1qNkpRYi1vTFB0bEs5ZktTMURLSzlRQV9VblRxak1YQjZPT0JjS0lLYnlZTEY1NHVsVHF1OTlzZXRWYV9XSkQ4TlROVWhUd0VzWmowcXRSeHNLTzZqRFpDZEo4VkNZbFhOd3BLb0JJNC1RVmE3VXEyZm9LWDR0djUtLW13c3FUTC1EWTQxVHc3?oc=5",
+   "publishedAt": "2026-11-23T16:03:23.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "wins second JSW order",
+   "primary": [
+    "JWL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 14.61,
+   "amountRaw": "INR 128.61 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 49,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s015",
+  "stratum": "top",
+  "raw": {
+   "title": "EMS Limited Secures Rs 2,595.55 Lakh NHAI Contract for User Fee Collection at Hatnoor Fee Plaza",
+   "body": "",
+   "source": "Kalkine Media",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNHFqT1Nyemk0ODB0MXhVWFVmMC0zMUJabVhrcHBQejhZM2xwTXBKZ3A1czFlNWJiY3lyM2RxRmF4ZW5qS2xZdlFsYWRBVVVhNHhaMFhkUXVPaVhUVm5SZFBRTjJua2JObEpkSnF2ZTNyT0wxdWRUVUpxaW1uLThqbTZKTWlUOVpWU1hCZTZWWkRPbzdMNk9UUEc2ZUZiUG5remhJdENLT19hWGVjeDAzdTBHbDVSMURNT2UtaWVQNzlSeS1nanIxNFR3dlVnb3NJUEZTd0hxQQ?oc=5",
+   "publishedAt": "2026-11-26T13:39:00.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Secures Rs 2,595,55 Lakh NHAI Contract",
+   "primary": [
+    "EMSLIMITED.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 2.95,
+   "amountRaw": "Rs 2,595.55 Lakh",
+   "counterparty": "User Fee Collection",
+   "isRoundup": false,
+   "materiality": 64,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s016",
+  "stratum": "top",
+  "raw": {
+   "title": "Foodlink F&B Holdings (India) IPO Allotment Status: Check Online on MUFG Intime, NSE,BSE for Live Updates",
+   "body": "",
+   "source": "Kotak Neo",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeTVDS1pVa2NhUi1WVG80S2Q2Q0VFY3lpMW5jeE1OUXJsX09Ba3Z6cFNDNGltT1JLd21teDQzVDlNTHJWSzcxMWRFcFIySFJSdGMwbVh4WUpjSUZmeVUycjhWSEt2MENpTklTakg1Q1N1Qmx0VnJxZURlb0tGRDY2WUJTQlEzVTI2RmxhSW5IRVVJbUFqUS10N3pLaw?oc=5",
+   "publishedAt": "2026-11-29T11:30:00.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "IPO",
+   "primary": [
+    "BSE.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "Live Updates",
+   "isRoundup": false,
+   "materiality": 48,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s017",
+  "stratum": "top",
+  "raw": {
+   "title": "Poland signs major $300 million contract with Palantir over five years: What to know",
+   "body": "",
+   "source": "The News International",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZFdJNjZDbGd6aGtva2trQUFNcHc1MHRocHpCTW5DTlp3WUYwdkIyVnRsYjBOcTdjUEw3aXdDbkJKLWk4Sl9ZSF9qcEkwcW9BRm4yM3BHME45Mk9lc2lISXQ5UlhFM2J0QmllWWVMei16dURZZGtyWnZ3N01MeEJHb3ItN3VVanNjdU9uN2NJNG16dXBKWnhlWWJiT2FFSF9GS2MyQVZ5aXl6dk1relJsU0h6WnI1NTV6TEhXSHYzbldZUdIBvgFBVV95cUxOdWJSS1pRZnVGVlFOcXdMbWJVRzBBRldnOFVkdDB0WGF0Qkx4bmlCeEdDYlhpb1ZBQXpNeUFtUzFEZXRHRnVTY0g0dTdkNXZ6T3RQcVBPc01SR05qVERtNE1HMkRFWTRKTlZ2MmpXZjNqenhoU3ItTmxlbFFTY09ERXVnZzJDdW10blhFYllRbUtKNERJNWhiRzdseG9wTlFhNWZETjhrNnp1cXpZNVBkUkpNLU9OOEdhRnRIcHRn?oc=5",
+   "publishedAt": "2026-11-27T14:34:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "PLTR"
+   ],
+   "mentioned": [],
+   "amountUsdM": 300,
+   "amountRaw": "$300 million",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 41,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s018",
+  "stratum": "top",
+  "raw": {
+   "title": "Siemens Energy India Maps Rs 50 Lakh Crore Power Build-Out",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNYVNUN1o5azE1YThvLVNGUTBVa1pNVjV4RF91ZmFQSlRrWnBDU3RfNFJ2dXF0dkpjZXpld0xmWnQtOG9ienJtUEJHRmpQT2tvMzE1VGtLVkltNW1sclNXRHZ0U0RJS2xaUE1aZjRuRXladmpDZnc0UHROMnFCajlQNHRLSWViZlZzU3dpYy1NNW1QdHd0VXpaRkVleldtWGRNT2R3OE5WSXNLSGhaaEE?oc=5",
+   "publishedAt": "2026-11-27T02:49:15.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "ENRIN.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 568181.82,
+   "amountRaw": "Rs 50 Lakh Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 40,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s019",
+  "stratum": "top",
+  "raw": {
+   "title": "Ratnaveer Precision Targets ₹3,914 Crore Revenue And ₹775 Crore EBITDA By FY29",
+   "body": "",
+   "source": "Sahi",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPWkUwUHhla0xPaXpHQUEyVzBjN1BJN2J3aHQ0aktEY2d6aWdIZUJiREJJSzNMcGZJVnRSTTVJWkVzRlBTdGRta2pWR1dCeHFoTllrUTR6RVZUZ095U1NzMmttYlNPZkFSaTZpQXZ4bml5dmR6RzBRanRxeFNjWGVMa3ZjeDBmVlpHYWRMVlBjX21vXzlZZ01Cc0lDUXRwc1dmeU5KSw?oc=5",
+   "publishedAt": "2026-11-26T11:11:27.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "RATNAVEER.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 444.77,
+   "amountRaw": "₹3,914 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 39,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s020",
+  "stratum": "top",
+  "raw": {
+   "title": "Zaggle Prepaid Ocean Services: Bagging/Receiving of orders/contracts",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/ZAGGLE_27112026130414_Yokohama_Draft_Intimation.pdf",
+   "publishedAt": "2026-11-27T07:34:45.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Bagging/Receiving of orders/contracts",
+   "primary": [
+    "ZAGGLE.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 57,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s021",
+  "stratum": "top",
+  "raw": {
+   "title": "Insolvency framework should be responsive to dynamic needs of economy: Official",
+   "body": "Insolvency and Bankruptcy Code reforms are underway, emphasizing the need for responsiveness to economic dynamics. Corporate Affairs Secretary Pallavi Jain Govil stressed the importance of promptly implementing approved insolvency resolution plans. Creditors have recovered Rs 4.30 lakh crore through these plans, highlighting their effectiveness. IBBI officials noted that litigation significantly c",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/news/economy/policy/insolvency-framework-should-be-responsive-to-dynamic-needs-of-economy-official/articleshow/136099412.cms",
+   "publishedAt": "2026-11-23T11:06:41.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "legal",
+   "trigger": "Insolvency",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 48863.64,
+   "amountRaw": "Rs 4.30 lakh crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 41,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s022",
+  "stratum": "top",
+  "raw": {
+   "title": "Nvidia stock plunges 35% from record high: Is it a buying opportunity?",
+   "body": "Nvidia has lost over $2 trillion in market value as shares plunged 35% from record highs amid concerns about the sustainability of AI investments. Despite the correction, strong hyperscaler demand supports growth projections, with revenue expected to rise 75% in 2027. Valuation, regulatory scrutiny and spending risks remain key concerns.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/nvidia-stock-plunges-35-from-record-high-is-it-a-buying-opportunity/slideshow/136209377.cms",
+   "publishedAt": "2026-11-27T04:37:47.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "revenue expected to rise 75% in 2027",
+   "primary": [
+    "NVDA"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 49,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s023",
+  "stratum": "top",
+  "raw": {
+   "title": "Stainless player Ratnaveer Precision looks 32% revenue growth in FY27",
+   "body": "Ratnaveer Precision Engineering is targeting a 32 percent revenue growth to Rs 1,414 crore in FY27. The company anticipates an increase in consolidated revenue reaching Rs 3,914 crore by FY29. Ratnaveer's financial projections include significant growth in its copper clad laminate business alongside stainless steel. The company is also installing India's first copper clad laminate project to meet ",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/stainless-player-ratnaveer-precision-looks-32-revenue-growth-in-fy27/articleshow/136267629.cms",
+   "publishedAt": "2026-11-29T12:53:17.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "revenue growth in FY27",
+   "primary": [
+    "RATNAVEER.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "FY29. Ratn",
+   "isRoundup": false,
+   "materiality": 60,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s024",
+  "stratum": "top",
+  "raw": {
+   "title": "Swiggy IPO: Charting a new delivery route",
+   "body": "",
+   "source": "Upstox",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOS0wxUERzOFZaRnh2Uy1tN1I3bTcwQmhpbUFEUEwyUGwzVnZaOEl2aW9DQ0tkUkhXTHlER0FUbURRUW1Uc0NPZlRCUzNzVkVQWkdvbVFXZ1c1X3F2SFVtdmhCREh6Z2x2aDcyUmNBaENFcHIwMVdYUllRaV91ZDl4YWlTYnozNVFfbTBJSlh4MHRqb0lNdHRnT2dzUVBlOEpnNDR6bEp6M2pLQ00?oc=5",
+   "publishedAt": "2026-11-26T08:00:00.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "IPO",
+   "primary": [
+    "SWIGGY.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s025",
+  "stratum": "top",
+  "raw": {
+   "title": "SEBI tenure curbs set to trigger leadership change at NSE, BSE in 2027",
+   "body": "BSE chief Sundararaman Ramamurthy will retire on attaining 65 next June, while NSE chief Ashishkumar Chauhan may be unable to continue beyond his current term under proposed tenure limits",
+   "source": "BusinessLine",
+   "url": "https://www.thehindubusinessline.com/markets/sebi-tenure-curbs-set-to-trigger-leadership-change-at-nse-bse-in-2027/article71751565.ece",
+   "publishedAt": "2026-11-27T15:07:17.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "SEBI tenure curbs set",
+   "primary": [
+    "BSE.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 41,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s026",
+  "stratum": "top",
+  "raw": {
+   "title": "Cochin Shipyard Share Price Jumps 7% After ₹5,000 Cr Navy Deal Win",
+   "body": "",
+   "source": "Univest",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1famxZNUVGdmZ3eHhEWUZ0VFZycGIzLVlJLVJhVlk5ckRLZVFLakZMQTRPeE9pekw5LXRNZnpyUVZ5RTc1Y3hiTTJicnE3NHFjdk1yUlBQRTQ1RmpPWkdmY3lYRXdMaXhxOHRGWVB3a2JJaTd3blZRejZ1MUw?oc=5",
+   "publishedAt": "2026-11-23T14:50:40.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Deal Win",
+   "primary": [
+    "COCHINSHIP.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 568.18,
+   "amountRaw": "₹5,000 Cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 58,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s027",
+  "stratum": "top",
+  "raw": {
+   "title": "Walmart revenue rises 5.2 per cent to $188.8 billion as India boosts growth",
+   "body": "",
+   "source": "Indian Television Dot Com",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQW5id01FRXJHUDlHQ1o0d2VlaFBSa0wyd0NmT0VXN2hWeW9wQ0RPQjdSOGtkQ1JOeHJxNnFZemgtay1mY1ZIUVc2Z3Q2c2oyTG55LXZVSk9NN3B4bVRMNFp2aGFJM2RDVk11UTBncFJyOUxpd0wyMEx0dnQyUnBXSUNXX3c0enBLMWdLV1NwTkxTSzktN0c5a1E2aGI2TWQzaThjYWZ0WTBaOUpM?oc=5",
+   "publishedAt": "2026-11-25T13:53:17.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "revenue rises 5,2 per cent to $188",
+   "primary": [
+    "WMT"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s028",
+  "stratum": "top",
+  "raw": {
+   "title": "Archer Hospitality targets Rs 300 cr revenue, 750 keys by 2031; plans Rs 200 cr investment",
+   "body": "Archer Hospitality plans to invest around Rs 200 crore to increase its portfolio to 750 keys. The company will focus on expanding its Astor brand into boutique hotels while adding new properties. New hotels are being signed in Goa and a major expansion is planned for the Agra location. They expect revenues to grow to Rs 150 crore in 18 months and Rs 300 crore by 2031.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/markets/stocks/news/archer-hospitality-targets-rs-300-cr-revenue-750-keys-by-2031-plans-rs-200-cr-investment/articleshow/136261459.cms",
+   "publishedAt": "2026-11-29T06:40:08.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "investment Archer Hospitality plans to invest around Rs 200 crore",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 34.09,
+   "amountRaw": "Rs 300 cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 43,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s029",
+  "stratum": "top",
+  "raw": {
+   "title": "US proposes extra tariffs of up to 25% on Indian goods, 17% after trade deal",
+   "body": "India faces an additional tariff of up to 25%, which can come down to 17% if both sides sign the proposed trade deal, according to the US Trade Representative. The US is India’s largest export market, accounting for shipments of goods worth over $87 billion in the fiscal year through March 2026.&nbsp;",
+   "source": "Mint",
+   "url": "https://www.livemint.com/economy/new-us-tariffs-on-india-impact-trade-deal-11795623444552.html",
+   "publishedAt": "2026-11-25T17:47:16.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "proposes extra tariffs",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 87000,
+   "amountRaw": "$87 billion",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 35,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s030",
+  "stratum": "top",
+  "raw": {
+   "title": "Ashoka Buildcon shares jump 7% after securing projects worth over Rs 4,200 crore from NHAI and Rajasthan M",
+   "body": "",
+   "source": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOajdWRVlOeGltYTJYMHJMc2xQOURLVVJQaElMMjRCV1FHLTJieXN0cmd0NlMwTDRITTRMOEp4RkUtNW1xczltSzFzRFg0X0FBX3pmN3hINVhaMkZpal9EVlcxN0xLRWxFa3BIT0FCX0lnTDR4eDFFUnBFbDJPT0J5QzhYbWV4bEhYb0Jqc0k3SERRa1l0NWwtN2otM0N1T2dNV2ZJQzFuVU13cHMtaHd5ZmFtOWZCa1ctcnZyTjA4MjVjcVVkX3BISUYxTWdvbVlORTZFaUtqbUI4RGVjRXdLSTRVLXhfTzRKU01sSFUxT3dfbE1fUlAtaUNweld4Z3dxS3JvQ0VPcTJ1RFRDVzFz0gGUAkFVX3lxTE1uVE1iSXJIVmVpZWxZWm5kNW5uSTN0MUxuUm1lMTlkOXF4MXNWWUtsQnJrQ0VXMlZaVlgwaDNGSEFGaldnTEFkcWMzNG9kYjA2T3JSSEVoLWo2VFllUDN3NUNHTWc1LW10QldaQXRtczNXQzJHMVpmdVFWV1ExLXF2NHlfaGVoZHJRU1hhdGs0U2t4N2pxTDJISmU3aGNtY1BMWFF1bkxsbnppM0R1RDM3SVl4b0phbzR3eVVva3JsaXhSY1d0NkxldWNrNjUtWnh4WGdfdklyR2E3cmxTWEhYQjJiLWhybWJxVkx4UkNVYW1LbHIyWnRWM2pHenFTcHVDWTRab1JhbEFMai1YVHRRYXdGZw?oc=5",
+   "publishedAt": "2026-11-23T04:55:52.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "securing projects",
+   "primary": [
+    "ASHOKA.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 477.27,
+   "amountRaw": "Rs 4,200 crore",
+   "counterparty": "NHAI and Rajasthan M",
+   "isRoundup": false,
+   "materiality": 61,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s031",
+  "stratum": "top",
+  "raw": {
+   "title": "Kay Cee Energy & Infra wins Rs 27.14 crore work order from Aakshya Infra Projects",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQmwzVkVCUVJRM1o4bXcxWnlmc1BZSnB1ZVk1WlhhSVhTeDl5RllZT3JhbHZxNVJOX1pzVTNOZHJidUlqRUFMV1ozUDlsbzJWR2gzNHJONHN0c0c4dm5DVEZBR3M2VEFhQTBlemREUjk0bjBHcHV2eUkzeGtNWUlGR3Q5d1lMSnVzZXRRYnVNZWlxcnN1YjFMQWxXSVpENTVSanV1b3VMd0g1WnRZV3draFNYVjFhWmN0TXNVQ1prZw?oc=5",
+   "publishedAt": "2026-11-28T09:56:21.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "wins Rs 27,14 crore work order from Aakshya Infra Projects",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 3.08,
+   "amountRaw": "Rs 27.14 crore",
+   "counterparty": "Aakshya Infra Projects",
+   "isRoundup": false,
+   "materiality": 39,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s032",
+  "stratum": "top",
+  "raw": {
+   "title": "Mahanadi Coalfields targets 10% revenue growth in FY27, sees profit at ₹12,000 crore",
+   "body": "",
+   "source": "CNBC TV18",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNVWJDc2xUaGRXRFpvZ0VwNFk4cmx4cVN1WWdSR3hQRHpvUjF1OUJXc2FGMTNlV0Vxd2Y3bEZrem9xZnBEd0NKVVRYSnRJYl8wVmNMT1FsY0dlUlBpazNNaVJYQmRiTTZkM1B6YkRQSFBfOTRyRVA1Q3drTmRXR0pRQ0Z2NU44T0FRbFVBeFVqWklsNGtQVjhUZHU1RER3Y3RBZXVvN25DVzdqaDFQQTA0NWUzNl9KU2F1cXJpcUpPc2jSAcYBQVVfeXFMTkRNd3hISXdjZEhzbDNVTDlWNHg1TF8ydDJmN2s4djFkbnJhbnV0aUhYUnYyRGc3Y0NJNENyX1FHdFQzdWVnMGhnVXRkb2sySVhRdVR5SHRZSldNLWFXRHp4QVpVcC1LalRobEFVZUduNHRJTVdoMGNYMzlEenFFVTZLYzVZenlzbFFUUFBZSkhQWDM5WTM2S2d4b250TE1jekpmZlE4U0FERWlQY3lXUlVkazNJaFk2LXRfdUhZdUQzUjVNcnBn?oc=5",
+   "publishedAt": "2026-11-27T08:43:23.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "FY27, sees profit",
+   "primary": [
+    "MAHACOAL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 45,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s033",
+  "stratum": "top",
+  "raw": {
+   "title": "Quality Power Electrical Equipments Completes ₹569.9 Crore QIP At ₹1,458.76 Per Share",
+   "body": "",
+   "source": "Sahi",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNU3Y5SU52M2FmZU1HZDNyM1JZQjNiU3B2VW5VSUxxOFNfWkU4RkR1UGVUU0tqV2dhQUVUMEJMVWVsVDgtNjZtMHVlVkJvTk1vanN5Y3BTWFZYYUZhT3hwZXBqZi12ZXNvWU8yTXhpM1U3R0lHd19KcUxCRmJUelB0eHIzVmt4RENHeFdGXzJPRnpsNzFHd3BHSjFGU0VPU1JkTVJIZjlXcHFuWHl4S2c?oc=5",
+   "publishedAt": "2026-11-27T15:03:28.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "QIP",
+   "primary": [
+    "QPOWER.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 64.76,
+   "amountRaw": "₹569.9 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 55,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s034",
+  "stratum": "top",
+  "raw": {
+   "title": "Cabinet approves ₹42.88 bn container terminal at Kamarajar Port",
+   "body": "",
+   "source": "ITLN",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTnlzWlRuYjVnX0w2Z2tDdmI1NWY1VHZWTFVvZlZHLUNjV3FaNzFDcHpZSl9EZERHeEJQSDVDVkZHWWh2S1lXWHRtbG4yR29GZ0N0XzhnamdaaTB4VWVJQTM0cXVzT1o5dGhGc0lUR1h0UTVJZDZSY29wWXp2aURRNDBBc3BjVzdSWDNxVWhMRU82VGFvTkRSSk5ZUGN0ckgy0gGmAUFVX3lxTE9NQXEwcGFkamVQeU5PX3ZwUHJ4RnV1dFpZaEI3NjBQUElaVW5YNkpNZ2dEaUlIamNBSjFuSUMtT3FSV1hLd0NZU1o0NjZhY1dsS3BiaU41NVRDaUhiQUZqcDFNLTgtNlZkdU1JUGluaTVyRGNoSUlyX09VV3pyYUhPT1pPMkc4ekJRcGtKQ0I3M1QwWjhMaGVlQUxpaXZ0eFFWQUlHSmc?oc=5",
+   "publishedAt": "2026-11-26T06:48:58.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "bn container terminal",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 487.27,
+   "amountRaw": "₹42.88 bn",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 43,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s035",
+  "stratum": "top",
+  "raw": {
+   "title": "SBI's renewable energy loan book at Rs 1.24 lakh crore; financed 60 GW capacity: MD",
+   "body": "Battery energy storage is the single biggest challenge facing India's power sector as the growing renewable energy capacity needs to be supported by adequate storage and transmission infrastructure.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbis-renewable-energy-loan-book-at-rs-1-24-lakh-crore-financed-60-gw-capacity-md/articleshow/136198588.cms",
+   "publishedAt": "2026-11-26T16:46:38.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "SBIN.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 14090.91,
+   "amountRaw": "Rs 1.24 lakh crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 47,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s036",
+  "stratum": "top",
+  "raw": {
+   "title": "Steel Strips Wheels FY27 EBITDA guided at INR 650 crores",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTVRXOFlaLWFKX0VBc1IxOTF2RmlIWGZZbUlObTFtTGVMTHRvMjVLVERqaWdIYllOQ3htbHZVZlpJcmtyZUtBTWhYNFR3ZlR5SEZSMVlPWWtRcm5obGxMMDNKcklFMnowUGd4Q0w3RFNCSi1wSmFsT213Y3N4Ti1md2hja1hCUE50VkU3dEVvUW4xUEJtcUx6dDVPT0FqenpnY1NZeHZSeUFISUx6dDJyTGw0TVZfUQ?oc=5",
+   "publishedAt": "2026-11-28T06:02:36.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "FY27 EBITDA",
+   "primary": [
+    "SSWL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 50,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s037",
+  "stratum": "top",
+  "raw": {
+   "title": "Schaeffler India Shares Rise 4% After ₹3,543 Crore Block Deal",
+   "body": "",
+   "source": "Kotak Neo",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQWdLSldDNkRRTzk1T1h4T0NicndWR3VEMFQ5WldJUkpCakI4YXBlcTROYnJvRS1SWFhacjZvYk1QRW1TS0pxdWJxN2xtNGdTUHVjb05IcHc3dXk3UnZSOGh6empaVDZIclhWdDNzdmhlTjR5Z296NzYtQ3ZmMzFvaVhHNWs0N0lDRXl1X1pWWXU1WWdhVXVuWWR0aml0cnNKUmM5eXdn?oc=5",
+   "publishedAt": "2026-11-26T04:52:07.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "stake-change",
+   "trigger": "Block Deal",
+   "primary": [
+    "SCHAEFFLER.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 402.61,
+   "amountRaw": "₹3,543 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 72,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s038",
+  "stratum": "top",
+  "raw": {
+   "title": "Shree Cement targets 100-million-tonne capacity as expansion and rail investments advance",
+   "body": "",
+   "source": "Maritime Gateway",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMVl2MzFCNFk4TFN3ZURuZ21ONTFzVzEwOTlFZ2xrdTI4cFJ3LVRHdVJ4SmpwZnhTWF9tNWd3Yk1JTkhZdWlJY0tpX0FEZUF4dmppcTJXbWtYS2tBU2NfVGdnTXVsaFhNcXcyTjRXVjFCNGpoQ1VnVG90bENqbFhYVzVvaUN3SUZKb2RUV2pBcWQxNUthUG5XYVk1V3M2YjdYMXNMa0pDbGNubmo2YVNBbjVGUFRabUUxU2F6U0hfVQ?oc=5",
+   "publishedAt": "2026-11-24T00:42:00.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "targets 100-million-tonne capacity",
+   "primary": [
+    "SHREECEM.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 100,
+   "amountRaw": "100-million",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 51,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s039",
+  "stratum": "top",
+  "raw": {
+   "title": "IOC plans ₹800 crore project at Gujarat refinery",
+   "body": "The proposed project, which is in an advanced stage of planning, is expected to be commissioned within three years of receiving the necessary approvals",
+   "source": "BusinessLine",
+   "url": "https://www.thehindubusinessline.com/companies/ioc-plans-800-crore-project-at-vadodara-facility/article71750967.ece",
+   "publishedAt": "2026-11-27T15:18:55.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "crore project at Gujarat refinery",
+   "primary": [
+    "IOC.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 90.91,
+   "amountRaw": "₹800 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 61,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s040",
+  "stratum": "top",
+  "raw": {
+   "title": "Diamond Power FY26 profit surges 355% on strong revenue growth",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNQXpJWUcwWGFTSXNwbFRwMllFNmlTSHo4ZVl5LXpBLXF4QkFTOUVCVEQ2RnN4UmREQXlKTGVXbmxacnU4S2J0U0RQMm01VE03eVc0SjNoM2F5c3BhSGhnaTYtcnRIMFVVOGRqdFdXb2RKc2ZUOENPbEE4REJXNVhfYXk0VndCZnpxOU03emJ0Q1RTSkU4QW5NZ1o3RWhWUGJTY0NmYkM5X1dRUWl3UUFHdWtILVFUb3phc3ZnVDUzdmlvMjZUcmxRaXFKWHBjand6NWJwcktCNDE3Tm16NV9yN0NFU1Y3eUNNbUcxV1loTTRST004UUNqRzRlQQ?oc=5",
+   "publishedAt": "2026-11-29T12:19:57.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "FY26 profit surges 355% on strong revenue",
+   "primary": [
+    "DIACABS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 50,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s041",
+  "stratum": "top",
+  "raw": {
+   "title": "Netweb Technologies closes ₹1,200 crore QIP at ₹4,790 per share",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMjlOTERpbm5Hc1NCNWQ4WnZCVVBvQjNlNzJtVk45UWthYjdoQ0NOS2lQTmJpSUZXN2ZKOU4yaGgydzY0QmlUX1o2MUN1ZHZZeW5IUjNONG9FZG1TNUFQQ0trSzR5WEt1Q3d1T1BHSGRmVTBSYWtHRzRBWHBxbUJfLU9MVTYyaGRzbUZsUWJpQ180RXNmR2UtX0ZYWDQ0ZC1nakU5WDl3Y2ZNNkZiNXRaSmw5MnRBNmMwamFZQ3FLS0tvXzFraHc?oc=5",
+   "publishedAt": "2026-11-28T01:45:05.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "QIP",
+   "primary": [
+    "NETWEB.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 136.36,
+   "amountRaw": "₹1,200 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 57,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s042",
+  "stratum": "top",
+  "raw": {
+   "title": "Maharashtra Cabinet approves free foodgrains for 42.30 lakh farmers, Rs 5,548 crore for Narmada-Tapi project",
+   "body": "The Maharashtra Cabinet on Wednesday approved free foodgrains for 42.30 lakh farmers, ₹5,548 crore for the Narmada-Tapi Valley Diversion Project and a draft bill to regulate private aided schools, among 14 decisions taken at the meeting.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/news/economy/agriculture/maharashtra-cabinet-approves-free-foodgrains-for-42-30-lakh-farmers-rs-5548-crore-for-narmada-tapi-project/articleshow/136167631.cms",
+   "publishedAt": "2026-11-25T16:25:35.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "Cabinet approves",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 630.45,
+   "amountRaw": "Rs 5,548 crore",
+   "counterparty": "Narmada-Tapi",
+   "isRoundup": false,
+   "materiality": 35,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s043",
+  "stratum": "top",
+  "raw": {
+   "title": "Relief for Chanda Kochhar as HC quashes ICICI Bank's nod to prosecute ex-CEO in 'loan fraud' case",
+   "body": "The Bombay High Court quashed the ICICI Bank's sanction for prosecuting Chanda Kochhar in an alleged fraud case. The court found that the authority granting the sanction did not apply proper judgment to the circumstances. Chanda Kochhar was arrested in December 2022 and received interim bail in January 2023. The case involved a loan of Rs 3,250 crore given to Videocon Group during her tenure.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/relief-for-chanda-kochhar-as-hc-quashes-icici-banks-nod-to-prosecute-ex-ceo-in-loan-fraud-case/articleshow/135956301.cms",
+   "publishedAt": "2026-11-18T08:43:21.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "legal",
+   "trigger": "HC",
+   "primary": [
+    "ICICIBANK.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 369.32,
+   "amountRaw": "Rs 3,250 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s044",
+  "stratum": "top",
+  "raw": {
+   "title": "Sahaj Solar Bags ₹389.52 Crore Mauritius Order, Two Solar Projects To Pair Power Generation With Battery",
+   "body": "",
+   "source": "Free Press Journal",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNMmtRa3Y5MlRvcUNta3Y3SmxEQ08zWjl3RUhZVmdhY3lEM2FfVXVlMEhkNDB5Tk1KMEFkLVNUcjBDQVdldlJrNDk2dFFBRGtoQ1Q4bW5aTXMxUEdZOW1scTA1TGxORmsySHU3bmRVV3ppWExBYWdrbk1tSmlMVjZZVklYNG1HeWZWUUVoWTJIRDRrTUdjb01rdWUxQVVveXFqbFJySlFycjZLWk9OLU1MeXMzN2tMZ05JU0RabWVxdjhjWDY0NllHT3BWbVhfanpkSE1wYjlSclJCb2kxaEt1azR1Vm_SAeoBQVVfeXFMTTBaTkRrX1g0Y2NMQWlRRzZHNDJpN3l1TEFnNmZNc2E1WTc1aVM5S2ZNeTNyWU9SRHZBOUpFZ29Cb2RyV2FucU5PTEVPWHdBRzAwUDFDMDFKeDEtbjIwYlVkQnNNejhHRGhSTVIyZHZZTVhOd3JTOWJYWmlMekNaU2pZa1ZfZ2dxcXZSWTJmQXRmVUlXMGhsbHN5WkVYNjRIQmlEMjA4S20wR0NoRW5sNGtSeDJpZm1XcWZfVUEzQUN4cHF6VF9fWWY4UTh2WVFiYVNtdVNYSF95bWpNVldjd21zTHViRlU2NWFR?oc=5",
+   "publishedAt": "2026-11-27T11:52:38.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Bags ₹389,52 Crore Mauritius Order, Two Solar Projects",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 44.26,
+   "amountRaw": "₹389.52 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s045",
+  "stratum": "top",
+  "raw": {
+   "title": "Sathlokhar Synergys Lands ₹157.68 Crore ReNew Order, Powers Ahead In Green Energy Infrastructure",
+   "body": "",
+   "source": "Free Press Journal",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNaFl3bTVMRlBrdUFFUTJFT1dGenl4d0pQcjFWdWFGZko2aXBvdE1DMXItWkVHelBaN1FQbkozZnZpemdmV2dldW44cHFZNTJpdkxpUmQzR1FOcF9jeURNMm5TZkNkWS1yOTYyd0VfMmw4a1lBbDJNRl9MV3U2SVptSXJYTlBWQ3Q3MG4yV0ZRd1ZjUWdHUy1Pbk03eVdtX1o3OXZJejJveklZRF9pU2MtZ3pSRlMxZE8xTHdTMXBReVhtYlVMZjRrVWZnbDFnRlnSAdQBQVVfeXFMTmlFTVlxM0VqeXZ1a1EzOHhrdWtzS00xbGo0RmswQWVJYm5zZkZjVVdkRFAxY2x6NGkxZU5OdDZMXzYybVZHWWtKdnBVTVloaDRiNFhOWmt1dUc5a0dIQWlQSzF1NkVWTWd3QWhyZkg5ZnJSaVJPMm1BdDZWWDFrbWYxeU1qalVibFR3YmFvOHFGRnkwbnFUY2xQUVhEWnI4RmZXeG9DUmYtd2VTbUUyaUIydDZHYTViYl8tUnljSVpES2Vibk9yQ0FUR3c2cGdKeVhsR1E?oc=5",
+   "publishedAt": "2026-11-26T10:16:11.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Lands ₹157,68 Crore ReNew Order",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 17.92,
+   "amountRaw": "₹157.68 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 40,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s046",
+  "stratum": "top",
+  "raw": {
+   "title": "IRCTC hotels scam: Delhi HC upholds corruption charges against Lalu Prasad, Rabri Devi, Tejashwi Yadav",
+   "body": "",
+   "source": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNMDA0Q0ZBdnl4V0F2THNCMWp3cjF1STRjX09CcERmUGpnRDJ5LWNQNHRpcy15aUQyaEMtMWxST1VtNThTREFUR29UUFVEV1FHOHZLcUttcVFHcVV6MHE5bjAwOXlMcDFPSFdNb1UxdlBCMEhhQkFLT0duOWRvaTZqQm5pNDMwdDdLd2Q1ZmVGeUZkZmNUUU83OEhOX1BJdjQ2NTBmQnFXR2h5ZHRXVF9DVThrMGVaTTR5UmtOcHFIazN3QUdJdmY3YXdIRnd1YWt6dzdUQ0RGZnpjbklpZzJONERpMmlSa2ctZUNqVlhDc2ZNMjJjZTRB0gH8AUFVX3lxTE1XNktlMG03aDNDbXgzNHBOXzZMZ1AyMWRwSGNGSXNUX0dMakpKb1Y0V1RydjNBbWJjdnpTRUdYY0x5ZlZwMGR2WWZRQUxHTWlfM1FjZW0ydHhOS1NiV3lOa1h2SEx0aUQ3WW8tR254Nlg5dDNfX2UzMkxVLXg3aFdZR3dISjF4cng4SXQ5cEJrbmZCbDNvZWZtZ2tkQ0RsOVo0VF95VEZ6U3E3d3R4M0xMRFhqWWhBQ2JKTGc0TngzU0U2cFlGTmU5TENQWWhDY0toNFZWM3gyTmxLMjNJQjlNZHU0ZzRSMW5NN0s3NElqN0NfUS1fWWZ4N21tdQ?oc=5",
+   "publishedAt": "2026-11-26T10:43:03.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "legal",
+   "trigger": "HC",
+   "primary": [
+    "IRCTC.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "Lalu Prasad",
+   "isRoundup": false,
+   "materiality": 45,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s047",
+  "stratum": "top",
+  "raw": {
+   "title": "Exide Industries Invests Rs 250 Crore In EV Battery Arm",
+   "body": "",
+   "source": "Autocar Professional",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNFNtc1hhVC1UWEpZa3U3MGRzaUlSRHRDSFg3TnN5LWl6YkhvdTQ0V0pTUmlDUC1XVW9rTS0zVTBOMTZvam1yN0hHOTdXbXFHZ1dzbG5HSmo0YjZTSWxDMVlodm5DaEl1b2xneUJqaGQ4Vk1RVmZvVTFkc3NRT1JlN29adkNVS2tENTJSWDBoRFpYbXczYkVnSdIBoAFBVV95cUxOczk1RE1xeXhXTTZHYW52YTdIZW5wVFhad2E0NjF2RXR1VTlFOU10STZ3V0FUMlBRX3N1UndQLWdmYVdTNTlqY00xTF9jRFl2YWF0cm92ejU2clFOalBRNUM5ekh0dUNaZEJ0cW1oTXZsTGxlRnNCSFJWS2k5WHppV1N4SWtJWE4ydlZxSy1lSGMtQnRWXzdBOXgzamZwSDJh?oc=5",
+   "publishedAt": "2026-11-26T11:19:35.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": "Invests Rs 250 Crore In EV Battery Arm",
+   "primary": [
+    "EXIDEIND.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 28.41,
+   "amountRaw": "Rs 250 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 66,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s048",
+  "stratum": "top",
+  "raw": {
+   "title": "Carlyle Sells 7% Stake In Piramal Pharma Via ₹2,200 Crore Block Deal: Report",
+   "body": "",
+   "source": "Free Press Journal",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWWpqdHhTWHkwZUpRN19wS1liOHZhS3pfV21ISll6MS1rbjF0UTB3WmhhZGc0VU1vNWd6SklINll1Q05rOGFONnZ3NVNwNXEzUUlNeW5NQ2hWN3I2S3ViMHlhclFjUUptakV0eXA1djJkZC13UjRNT29rWDdUU0RrRnJWX0xPS1RTY0NVVlNsTmtaR2tZWWVvUGUtZE9MeENNVy1JdHJibWNEUlJ5OGpsckJ6Z9IBuAFBVV95cUxPWGgxV2lrNTJoOG5NNkttNjd0S3Ezd2gzWGljNmNlREdqQUxWb0pXdmN2SlFGbkdzN09pdktpdV9PYWF5aUhVYnhPZUJzTmlOWkR2d1BHYkttaWUtQVRVd254ODhXRi1IekV0aVVkM3RpdVdSZHdNNmF1cDJybVFUMktPRzdCaWhLTnZqbzJvTDFyeE9nc0ZzU2dZcnp2QzZVWFJ4MkJHeWtwaW1Sd0ZPb2lzeF9TYUtr?oc=5",
+   "publishedAt": "2026-11-25T08:57:19.000Z",
+   "sector": "Pharma & Health",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "stake-change",
+   "trigger": "Block Deal",
+   "primary": [
+    "PPLPHARMA.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 250,
+   "amountRaw": "₹2,200 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 51,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s049",
+  "stratum": "top",
+  "raw": {
+   "title": "L&T secures large order for deploying AI cluster; shares turn green YTD",
+   "body": "",
+   "source": "Upstox",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxON0RfVERsNENWV1pIeWdNYThQN24wMWt0bjR6cmthVUZ6QWJJUk5yQU1nMmZvc25aa3NwLUlacFNDVFdFZnZfUjJWdWhaS3V3OXVrSTlPb1RjV1plczZhNk9jUEdiMmlTemtYdGxKTF96WFhwQm9aZ3liNVd2Uzc5QndWT2JYZlpESmpIV0piMURlOXNaTkw1aWhpSmhIUmZvU3FCRl94djh5QzcwaWlwQ2N4SVEtNG0wTU9JNHhzSDlKWUozaFNyWmZSUWxYUQ?oc=5",
+   "publishedAt": "2026-11-23T05:31:57.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "secures large order",
+   "primary": [
+    "LT.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s050",
+  "stratum": "top",
+  "raw": {
+   "title": "BPCL approves ₹1.27 trillion refinery-petrochemical complex in Andhra",
+   "body": "State-owned Bharat Petroleum Corporation Ltd (BPCL) has approved an investment of Rs 1,26,656 crore, with an estimated cost variation of 20 per cent, to set up an integrated greenfield refinery and petrochemical complex at Ramayapatnam in Andhra Pradesh, marking a major expansion of its refining and petrochemical footprint.\r\nThe project, to be implemented through a wholly owned subsidiary, will co",
+   "source": "Business Standard",
+   "url": "https://www.business-standard.com/companies/news/bpcl-approves-1-27-trillion-refinery-petrochemical-complex-in-andhra-126112800562_1.html",
+   "publishedAt": "2026-11-28T11:37:48.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "investment of Rs 1,26,656 crore",
+   "primary": [
+    "BPCL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 14431.82,
+   "amountRaw": "₹1.27 trillion",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 77,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s051",
+  "stratum": "top",
+  "raw": {
+   "title": "India Approves ₹4,288 Crore Second Container Terminal at Kamarajar Port",
+   "body": "",
+   "source": "News on Projects",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTTFxd0l5dmw0NXFyczVkd3d6OFhlQUxVa2tvS2U5WEdhQ3Mzbm1BbC1jRUZvZXB1d3RxNWdsMzl0alJ4UFlLYXBWZkdqX1FjU1hqZFZRcmNKUHpGT29rWWJZcWNTcG1TYWJGQWxuS1BlYVM5bEQtdk5lYlVWMFA3aXBOR3FYUmZYelhyRWxZc3RHMmxvbTFBQ1R3dWRtMU5IS1JEX0J3?oc=5",
+   "publishedAt": "2026-11-26T04:26:25.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Crore Second Container Terminal",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 487.27,
+   "amountRaw": "₹4,288 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 43,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s052",
+  "stratum": "top",
+  "raw": {
+   "title": "Suzlon Energy shares: Down 36% in 6 months! Will it rebound after winning wind repowering project from Tata Group?",
+   "body": "",
+   "source": "Livemint",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOdmp0UXI1VmxCd1AyUUlzbUwycEs3YjZlNU5fNEh0ekR1dDREcmZBbHQ3aWVhZHNnQmNnb21VNHZkWkVmMXQyZjB5b3hQTHF6dFdJS3VuaXlkdGxhZU82QTJMOHROUnFQaFR5NXhJNlNNaFo1cFRNNkl3VTJqd1U1bTVIWUkxbVFGWkx3djlZMGJ0Qk5McFVUSVpiZ0hTMGZFV1hSN21mZWtjT2dwS1VndTlRNXg1X0VQMXZ2ZG00bUhRSW1CVExIdUpZVjMxRFFQUnFzUDVETlhjLTJnUzdBb0tBbUpVNHAzYWd6NG5qWWFKS3hhSkxNejY3TG5JX1dZYTFYVll5aGpkVjhF0gGSAkFVX3lxTE9HQ3V5TXptbXJfMThhSjRWR2dBc0tQclY2aWZDU3RYc2VGZ1c2Nkw5dGxxYlRBd2J4eHFzLUx0cFdJWV9YdUpESlA1bmw3NEtCVnYxSnhDbEFvQ2cyY3FSSWRxQ0xQcS1aYVdMSzJINFJ1V1ZhVmNMbzFYTjVObGJadVBEeUYwZ3loTk9qT0Npd0RiTTR3aEExaXNrTkdTWmpOQ1JHZllyVHkxUTFxY1RTallhNG16LWJ0RjF2SHVZeGRNM2xRN3I2LU9teXI1TDh2Qmcxa3o2dW1LU0tQYlJGZVBCcm96ZzNoNFVNLTc5THRtalptU3l3UEJBMGZ5MzBjQVA2UjU3aEFaY3M2alo2ZHc?oc=5",
+   "publishedAt": "2026-11-28T05:44:46.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "winning wind repowering project",
+   "primary": [
+    "SUZLON.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "Tata Group",
+   "isRoundup": false,
+   "materiality": 56,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s053",
+  "stratum": "top",
+  "raw": {
+   "title": "Karnataka Announces Rs 700 Crore Investment in Skill Centres, Targets AI Training for 5 Lakh Youth",
+   "body": "",
+   "source": "Bold News",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSlpUeTdERWROdm9LQjJwWFA3N0NQa0w5M050a19JOF9XYWJ4ZWNuZGNETHAyUHZhSlp3cEwtN1dXT0g3SWhPY3gtMXpKREsxSC1oSkV6NnM1T2lIdmtadklBS3hUYjJJTERtYjN0SnZ6VExqRC1XY0lsdTF0TXpSSHc2S05jeDNDYlBLQzRrZHY2YmJqVGVkM1RLOHB5Q3U1R1JuZ3Vlc3YydlpCRTFtNkh6RkRrb2VKUzNwYWI3ZnhzNmc?oc=5",
+   "publishedAt": "2026-11-27T05:58:24.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Crore Investment",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 79.55,
+   "amountRaw": "Rs 700 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s054",
+  "stratum": "top",
+  "raw": {
+   "title": "UltraTech Share Price Rises Ahead of Q1 Results: Key Levels",
+   "body": "",
+   "source": "Univest",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE15S3JONVJkSldKOXNHcWZoVmdjU1AyNDcxa0o3aU40dXN6djg2REhZcEU0WFRZMXBzdlJwWEI2RERGZFI4b29HVlM2djBtUUdCNGpZZ21ERG1DdjBrWVI5WDFwZU5VTmIwdDFpRy11YnUxX2lHTVFIUThsSWg?oc=5",
+   "publishedAt": "2026-11-23T08:00:00.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "Q1 Results",
+   "primary": [
+    "ULTRACEMCO.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s055",
+  "stratum": "top",
+  "raw": {
+   "title": "Tata Motors: Acquisition",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/TMLCOMMERCIAL_26112026202844_NSEBSELETTERFINALDRAFTACGL.pdf",
+   "publishedAt": "2026-11-26T14:59:13.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": ": Acquisition",
+   "primary": [
+    "TMCV.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 62,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s056",
+  "stratum": "top",
+  "raw": {
+   "title": "Atlanta Electricals secures Rs 5.23 billion power transformer order from APTRANSCO",
+   "body": "",
+   "source": "Power Magazine India",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdUo2TlNiVmZrVjd2RnlMUUR0MTRsSkE2MFJLYkNaOGYzWVY3N1Z0REkzX1A0VVMwQ01BYkhLd2VFaVFUUGdnbHg5OC0yUlFFNHM3R2VmaUdXOUF3Mkc5NEliZW1ibjV1NUxQam0tdURCQlV2dnRXUDZGa0x4WUZZenRHaG9Rc1VWaUo0bG1TOUxKdGwwOUVpMFpfYU1Ob203NVp3cURoeGZRYXl1UG1uNmxzeTFqOWNZWlRsMA?oc=5",
+   "publishedAt": "2026-11-27T04:38:33.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "secures Rs 5,23 billion power transformer order",
+   "primary": [
+    "ATLANTAELE.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 59.43,
+   "amountRaw": "Rs 5.23 billion",
+   "counterparty": "APTRANSCO",
+   "isRoundup": false,
+   "materiality": 69,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s057",
+  "stratum": "top",
+  "raw": {
+   "title": "Larsen & Toubro Secures Significant Contract Worth 10B to 25B Rupees",
+   "body": "",
+   "source": "Sahi",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWlJBUWdhelBlS2tFV3ozNGljbkZxaTFsQ284RTJWZmxPTERDSUI5TzNrbHdoSTBDWXp4VWt3eXdxX1Z4VDJWMWM2eXp5c2ZuamMwU054WlVSdlJJQjhRd1BCdWdpRWhVRmNwbnN6YnJIYXpSRVB4bWJvN3JTUnJZYU00NW1JN0lLLWRZVFdIRWJxZjN3ZVBF?oc=5",
+   "publishedAt": "2026-11-25T06:11:18.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Secures Significant Contract",
+   "primary": [
+    "LT.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s058",
+  "stratum": "top",
+  "raw": {
+   "title": "Unimech Aerospace and Manufacturing: A press release dated November 26, 2026, titled \"Unimech Expands into Advanced Surface Engineering through a &#8377;45 Crore Investment\".",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/UNIMECH_26112026141334_SE_Press_Release_26112026.pdf",
+   "publishedAt": "2026-11-26T08:43:43.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Crore Investment",
+   "primary": [
+    "UNIMECH.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 5.11,
+   "amountRaw": "45 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 55,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s059",
+  "stratum": "top",
+  "raw": {
+   "title": "Texmaco Rail Q2FY27: Net profit up 74%, export order book share hits 54%",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeElDVWV5YXhQeGt6V1JNTU1PeDdqaEdkS2pidnFIOVEtbnJtNFdHeHRGaXhYN3pKRmVvQ19LeFBjTEx5TThaVGY3d3RFTmNRY0tFRWxaTUlvWFhac01iRWViVE8yOXFTQlNYNUk3WkNXUWp2VXlKckVkSEd0UEp4ckkwVW9kMHYxbTVMNHoyUXRSWDVhSmROS1o0WHNUcWQ5YTdBMHRpYUUxelg2anF6UWktTDBSLWd4?oc=5",
+   "publishedAt": "2026-11-29T14:08:30.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "Q2FY27: Net profit",
+   "primary": [
+    "TEXRAIL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 50,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s060",
+  "stratum": "top",
+  "raw": {
+   "title": "Svatantra Microfin gets SEBI nod to proceed with ₹3,000 crore IPO",
+   "body": "Bvishal Oil and Energy  and Pentacle Consultants (I) Ltd withdrawn their draft offer documents",
+   "source": "BusinessLine",
+   "url": "https://www.thehindubusinessline.com/markets/svatantra-microfin-gets-sebi-nod-to-proceed-with-3000-crore-ipo/article71750593.ece",
+   "publishedAt": "2026-11-27T13:43:37.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  "engine": {
+   "event": "approval",
+   "trigger": "SEBI nod",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 340.91,
+   "amountRaw": "₹3,000 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 49,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s061",
+  "stratum": "top",
+  "raw": {
+   "title": "Cipla: A press release dated November 25, 2026, titled \"U.S. FDA Approves First ANDA Generic Flovent® HFA in 110 mcg and 220 mcgstrengths for the Treatment of Asthma\".",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/CIPLA_25112026084353_Press_Release_Product_Launch_SE_Flovent_Signed.pdf",
+   "publishedAt": "2026-11-25T03:16:40.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "approval",
+   "trigger": "FDA Approves",
+   "primary": [
+    "CIPLA.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "Treatment of Asthma",
+   "isRoundup": false,
+   "materiality": 50,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s062",
+  "stratum": "top",
+  "raw": {
+   "title": "Havells to expand Tumakuru cable capacity with ₹255 crore investment",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQmhlWUZmdVFmM0FzMUJNdlBMeS1ib19HWGlFSW5DTWVkWVItRzhGYnFqZ2NoODRxSjg5YUNJaWVyTElreF9VV2czenFscmYxU0xPZWhJVVozVkRfRV9UdE51N240alAwcXFZb3FIcFl6dHp4ZnU5NHMzNGRoZEFjWjJicHROZ1A2dkVuX3c3OHJLVlVwb01KYjM2bFVYRHI2LTRxLVlUOUdib2JXdERURGVmSDkyeWhaU3BTcw?oc=5",
+   "publishedAt": "2026-11-28T06:47:18.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "expand Tumakuru cable capacity with ₹255 crore",
+   "primary": [
+    "HAVELLS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 28.98,
+   "amountRaw": "₹255 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 60,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s063",
+  "stratum": "top",
+  "raw": {
+   "title": "Silver Touch Technologies Wins Rs. 8.60 Crore Contract from Gujarat Urja Vikas Nigam",
+   "body": "",
+   "source": "EquityBulls",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNekxBX1k2dTNtbENXT3Z3M1lBcHNfTnpmVXdOS25RUmh5Vm9mWjc2OU1PNDBXWXd0VUwwZWNpOG1NR1BKcVZWRnNjc0J5cW8yazIyV0VEa0JEMHBrUGVwMzVMajBETlNxT1lNeVdRbzRkX1VhRlNKYXFRMDZHeWFQOGpCRUQxbTFzWlFzbQ?oc=5",
+   "publishedAt": "2026-11-24T06:45:37.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Wins Rs 8,60 Crore Contract",
+   "primary": [
+    "SILVERTUC.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 0.98,
+   "amountRaw": "Rs. 8.60 Crore",
+   "counterparty": "Gujarat Urja Vikas Nigam",
+   "isRoundup": false,
+   "materiality": 44,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s064",
+  "stratum": "top",
+  "raw": {
+   "title": "Hindustan Foods: A press release dated November 26, 2026, titled \"Hindustan Foods Announces &#8377;100 Crore Greenfield Investment in Tamil Nadu under its Home & Personal Care Division\".",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/HINDFOODS_26112026122518_Covering_letter_Press_Release.pdf",
+   "publishedAt": "2026-11-26T06:56:09.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Greenfield",
+   "primary": [
+    "HNDFDS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 11.36,
+   "amountRaw": "100 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 63,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s065",
+  "stratum": "top",
+  "raw": {
+   "title": "LG Electronics India shares fall 3% after Rs 2,464-crore block deals; promoters likely sell 2% equity stake",
+   "body": "",
+   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQcTFYLWxnWElIa2w1V21pdmI0WFhMeS1Ba0lPaW02QXRSUllraWhXdTFxMjI2MGlrWjVvd2VJTFYwN3FQMVBYcjJ4Q1RNOFJKX1FWNmdDZmFIUk9IN1NEcU80N2pFQmN6TVh3TGlQWUlEeUdYcWVzeFB6S1c4WVMzYTFXd2dxR01xUHUzMDl0bVdJcnN6dl93MEJWaTcwNDZnMGNsVnExdUctWDN6U1JDRnN5SUk0OUdINXpaaTVPYU9CdjRMaXpGdC0yTlFtZC1YQ2tWbDhvZlVPaFNDV2huWEQwb3FIVGo4R0NpQTNSb0NTNl9GdHZwSUpzRQ?oc=5",
+   "publishedAt": "2026-11-26T05:08:00.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "stake-change",
+   "trigger": "sell 2% equity stake",
+   "primary": [
+    "LGEINDIA.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 280,
+   "amountRaw": "Rs 2,464-crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 71,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s066",
+  "stratum": "top",
+  "raw": {
+   "title": "Buried in a lawsuit: Tata Trusts peg Tata Sons at  ₹12.1 trillion",
+   "body": "Sir Dorabji Tata Trust said its 1,13,067 shares, or about 27.98% of Tata Sons, have a ‘present market value’ of ‘approximately  ₹3,39,201 crore’. This implies a valuation of exactly  ₹3 crore per share.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/companies/news/tata-sons-listing-valuation-board-meeting-agenda-tata-trusts-11795959286365.html",
+   "publishedAt": "2026-11-30T00:10:14.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "legal",
+   "trigger": "lawsuit",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 137500,
+   "amountRaw": "₹12.1 trillion",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 54,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s067",
+  "stratum": "top",
+  "raw": {
+   "title": "GAIL plans data centre foray with 5 MW facility in Faridabad, eyes expansion across four states",
+   "body": "",
+   "source": "ET EnergyWorld",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQWUx3Y3Z3VHZDRnJ6ODVfSzRxLVJkWjhwZ3Nrc01DdzdRd1ZSQUtjQmZ3NktDT2lvSmRoTDVvbG1RNGVWMEw1ZzBGbVdlUVR2cmVXaW00YjVtSzF5ckZCckFMOVR2ODZsMWxfUGNzWFhFX1FzWEpBWFJFek5uTWxCa2lVZktFc2o4b21MeDhrcG1FRXgtZXQ3aHBDOHh5SVNiV2VBdjh2Uk1kMTBmck5yMmNidVJJLVIxblpWOERreEYyUThEQ0NzcnBId3ExbzlSTlBxQzZqM3g4b01sSmdFTHVLVmtTd0tFcTROOUR3ZUTSAfYBQVVfeXFMTXJVVFM5SFJsX2FwUnZLME1MaVNjMmxoUFlxVTBRS1BjampLNVhWNm9HYTJ5eHBWeFp6aXBXRktyWjFTLVlpRW01aml5QTZkSnUzRnJfUDFQVDFuR0d3OTVqbGNTUzZ3N3NEU2NJSVpzYmp4eWxyOUVDamNrOFhqR2ZZNGN2WkRDeDNGMUNTZkpPRFhEODlhem5NMnRJZ05wcFNOaHhGNDU1YjBHQzZsSXpfMFJuOHdOaTVQU0FaVU9iZ0Nfbjhud3RaMjhiTWoxNGtOdlNsaVE0RVZ4dDdCdE93SkRLNkR1a2RfbmVfUEtIdFBKVzRB?oc=5",
+   "publishedAt": "2026-11-26T01:12:57.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "eyes expansion",
+   "primary": [
+    "GAIL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 36,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s068",
+  "stratum": "top",
+  "raw": {
+   "title": "Suzlon bags India’s first major wind\nrepowering order",
+   "body": "",
+   "source": "The New Indian Express",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWWMxZlVyc2VCSGg4emdFWms5ZVVBQjhtazAtSm5TUUlyMWg5V1YwQzRZOWltMzkzbjdmaEc1Yy1hVnpmMW9XNWZ6aUxLcFlBbXRUMUlvSGZaSTl4V3J6V3dPS2gtTVh2NjVyOGM4eHViV2wtU25yVE0tOEdvTk9ST0JYVHF1MEUteDlsbVdQd3hlQ2l4WWktUWdzUDFYYlhiZGswN09ta1cyQdIBtwFBVV95cUxQMzBuN3U4TW55a0JnaWhPSk56ejlwMXRFLTVQY2xmUkVLMDNxRlhBY1IxYjduc2wxVzdYeWtDSFBJVHBRUkIyVU1tbzNOV19TS0hCdFdIQ2l2NE14TUlXci1aSGJOeUJaeTdMMjNFbTQ0V2ZnZ1lCYmRLaHBzT3dzc2E5cmIxTlFLVzRaQlNzX09ISjN4NXhncVZ5RGRONW9WMEdHQ0hLVkV3RHZ0ZjJIdmk3UmMwc0k?oc=5",
+   "publishedAt": "2026-11-27T02:58:23.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "bags India’s first major wind repowering order",
+   "primary": [
+    "SUZLON.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 50,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s069",
+  "stratum": "top",
+  "raw": {
+   "title": "Tata Steel board to weigh changes to APL Apollo deal; open offer extended",
+   "body": "The move comes amid shareholder backlash, proxy firm objections and Sebi scrutiny over the  ₹28,000-crore asset sale and takeover structure.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/companies/news/tata-steel-board-to-weigh-changes-to-apl-apollo-deal-open-offer-extended-11795968567282.html",
+   "publishedAt": "2026-11-29T16:34:13.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": "open offer",
+   "primary": [
+    "TATASTEEL.NS",
+    "APLAPOLLO.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 3181.82,
+   "amountRaw": "₹28,000-crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 82,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s070",
+  "stratum": "top",
+  "raw": {
+   "title": "Patel Engineering: A press release dated November 26, 2026, titled \"Patel Engineering has been declared Lowest Bidder (L1) For Rs. 1,441.04 Crore -Gongri Hydro Power Project (144 Mw) In Arunachal Pradesh.\".",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/PATELENG_26112026150731_SEIntimationunderReg30.pdf",
+   "publishedAt": "2026-11-26T09:37:43.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "PATELENG.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 163.75,
+   "amountRaw": "Rs. 1,441.04 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s071",
+  "stratum": "top",
+  "raw": {
+   "title": "Ultraviolette begins Rs 779-crore Hosur EV plant",
+   "body": "",
+   "source": "News Karnataka",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZEVzZWlxV2hwR3RNZ1FxcGh0c0lQR1hmNGduaDZidkN2S29LR3lSWGc2TzNHNndVR0ljZ3VQRy1GWDh2dUxiWjExNUlmem9DTHpibGF4VGhkR3o1SjgxZm9aTmNCdTVJVTNDaWZpNXdHM3pDMHVzSVp6OFZNZGVrYWhKenNYUk9UeXZRNWFNSl9tN2ZKYUdMTzVfaw?oc=5",
+   "publishedAt": "2026-11-27T05:52:59.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "crore Hosur EV plant",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 88.52,
+   "amountRaw": "Rs 779-crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s072",
+  "stratum": "top",
+  "raw": {
+   "title": "Sakuma Exports Withdraws Proposed Preferential Issue, Cancels EOGM",
+   "body": "",
+   "source": "Kalkine India",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPNG9BMXN5YzBoZTFpTFliVXoyb2NBV0VvdXU2ZHFGNzUwaXhTRzZ0NGk3MzA0cl8xOFR2bWtjZEpxb0NHZV8wZ212M2NfaVYta2t3cTBfcXI2cDUzUERzUUxsY0d3YVlqeUs5Vmo2QlBxdUJlclFQeEkxcEhPN3lrYVpKVjVkZFJlZXFrV1J2U3pjMENnQVZOUFBsWUFwUnlyenhtVHJRNlR6S1NfM2xDZ3JPc3NQdFBWbGpOSXQtWnlXc2N4R1NNblhUQVdPSURIZTRFQXpVbkpQdkpPcmhOSVZ0dUl0UXZ0SjFZSkZ5dlN2WlI2eTFzeTJSQQ?oc=5",
+   "publishedAt": "2026-11-26T11:51:00.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "Preferential Issue",
+   "primary": [
+    "SAKUMA.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s073",
+  "stratum": "top",
+  "raw": {
+   "title": "Ashoka Buildcon wins ₹1,130.31 crore Civil Contract for Jaipur Metro Rail Project Phase 2",
+   "body": "",
+   "source": "Metro Rail Today",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQm1yQmtpSXNET2Y0YkxZS2FXa0RQcTNwc2ZqYnhKNE00RjI5bXJzOGZITGx4cEVDZ0dCN21Bc21JY0lpNmdoM1VPc0RBSXdvUzQ1bEstQVpsbm00ZGotVEdGdnhUYk9DV19pX1BraTRKQkdpcEZFYXJ6bXB6dkM2YWVCakZUZ1FJUlJUeUxqUHJ2NjZZaGFsc3R3UU05WlA0cU9KWTNlSU9qWU5LYlJj?oc=5",
+   "publishedAt": "2026-11-23T08:00:00.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "wins ₹1,130,31 crore Civil Contract for Jaipur Metro Rail Project",
+   "primary": [
+    "ASHOKA.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 128.44,
+   "amountRaw": "₹1,130.31 crore",
+   "counterparty": "Jaipur Metro Rail Project Phase",
+   "isRoundup": false,
+   "materiality": 58,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s074",
+  "stratum": "top",
+  "raw": {
+   "title": "Shyam Metalics Increases Stake in Ramsarup Industries to 98.06% with INR 98 Crore Share Allotment",
+   "body": "",
+   "source": "Tube & Pipe India",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HbHkzZTYyM3cyMDl6SmgyczZ2MmV5bVNpMS1sVngyQ0RoMGdwZWd2ODc4VWJMS3RKQTN4N2w4a18tT2VLZG5LVENzR1I5V1h5OWQ5Z0FIcllpc2o4a0NCbmxNc09iQnRf?oc=5",
+   "publishedAt": "2026-11-27T09:20:43.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "stake-change",
+   "trigger": "Increases Stake",
+   "primary": [
+    "SHYAMMETL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 43,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s075",
+  "stratum": "top",
+  "raw": {
+   "title": "Skyways Air Services: Acquisition",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/SKYWAYS_25112026191818_214353.pdf",
+   "publishedAt": "2026-11-25T13:48:28.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": ": Acquisition",
+   "primary": [
+    "SKYWAYS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 49,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s076",
+  "stratum": "top",
+  "raw": {
+   "title": "Jai Raj Ispat’s second phase to bring ₹3,378 crore investment to Kurnool",
+   "body": "",
+   "source": "The Hindu",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQRG5TazFyd1NpYW83V1VpZXJEa3ZaTURQNlJVOHpFVzM1TmdQRVRtYmRiYjNKZnB6RFlZbnNub19sMmVPWUc5LTNZSFJaNTFqMllsWExYM3VrYk1BRUhud3BicDdzd0QycFBqVzN0a2ZySVJHVmJuSkZ2OTJDM0pGOGZnS1QwdTNtcUdmbGhxMUxYTmhMZ05xMlZxV0c4aDl1U0N5MUdOdk9WdTVWTC1zMXV0MDZVUjRoYWJLWERZSEtBR3ZZQk9icFF1UTlGNFlLaEhVU21XbkdGVWPSAeIBQVVfeXFMTzJoZ25xckZRdmxWWW0tZHRDYmlUZENLVlNvTjhFdXluVE9Ca3hmVXVMY3dYa0NlLW1BVVl2Qzl1RlFKc05RUm1wOU82SG93dmk0WU55RWlwdkN1Qmd6OFFDTDNwSnVMNkFLMDVIYjI2X0xod2tua3I1V3dJdkIwbUhiZzY2X1dPRTJLYkU4MFF2eThmeXoyQy1tcF9LMzFBWUlUNnc3elRuTVc2Vkh1NEpRT2YyNndNTGxhRk5jYmRGT21MOTdmaTNrUUF2clUzdGQyTkJkQmRjSzI2MGd2d2tjQQ?oc=5",
+   "publishedAt": "2026-11-28T14:59:02.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "crore investment",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 383.86,
+   "amountRaw": "₹3,378 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 47,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s077",
+  "stratum": "top",
+  "raw": {
+   "title": "Mobile PLI scheme generates ₹25,000 crore in direct taxes: Ashwini Vaishnaw",
+   "body": "",
+   "source": "DD News",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOOG90RmVfTUNkeUdwdXc1cEk1TlRIRTJRbGpQSmcyTmNiWTlIMVV4eVBvMFJMbS1WUHBveXRqSkZ0Zzg2d0RYblMxNF9hSXFIN096YWpob1E0TGtWTjhsaWJhVFA5T0VmNXBCV0lQNjcxb3NPdy1NMGZXMHZxU2QtRHlSWF9ZSk1HdDRJX292dXdvT1ZrUFMxOW54eDk4bWZTaEotV3dPeERoYjg?oc=5",
+   "publishedAt": "2026-11-29T03:49:36.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "PLI",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 2840.91,
+   "amountRaw": "₹25,000 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s078",
+  "stratum": "top",
+  "raw": {
+   "title": "Massive Data Centre Coming Up in AP with ₹47,000 Cr Investment",
+   "body": "",
+   "source": "Gulte",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTGxxWHhoUWxPaUF0TE9ucW9Wd0E0aDRlWDg5cXVKVFp4YVQ4ZGRhVHJjNWl5NzNNM05OOF9iM1U2dGhfRkZ5c2k2WmNCSkVYT3lZVHphbExLQTY3R0xYbnNJX0IzQmV4aGtqSG9fTF9INFFPdGVoMlBaYkxIYVFoUl9kbThfcVUtdjhEREVMU21SdGU0T2hXdmdtakRKTnphZUlLM1k1Y0lrS283Q0xHQjBBVdIBuAFBVV95cUxOQnRfQXlmVkxVdDhNcWhTU3F1Q0tyNUhpaE1SU2JiblU4c0RQZG9iQ3RjZlR6YXhtLVNEQU1TSDJ5Y3JXWmZ3cW4ydTlKeU5aUERPTnFlZUV4U0NNZXlpQnVBSlJoUk1oQ1FZd3ZnYUFreUtyUmdudFJQRmFrODNESzVhVzgyU2RZakNRMXZZNVh1c0VwZVlRTmNwZy1OQ2FINENTamZOVTFoWi0xajR0NXdEb3h5Z0s3?oc=5",
+   "publishedAt": "2026-11-25T05:13:40.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Cr Investment",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 5340.91,
+   "amountRaw": "₹47,000 Cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 36,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s079",
+  "stratum": "top",
+  "raw": {
+   "title": "AECOM India Wins ₹64.4 Cr Contract to Plan Water Metro Systems in Srinagar, Guwahati and Kolkata",
+   "body": "",
+   "source": "Metro Rail News",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZDBHdkwzS3RtR1pnYzJMWkh5LTdObVFQanhWOVBkYXhiWlhSREo5anA0akdMYjVramVPMm9DYVZWdktoZHVvU0RTR0QzZUptVk54My04NFNjVkZDcmJxVHd0NGdDUnU2VEw5WkxWSVpOSW12dHU3d2lkckZuQ21YYg?oc=5",
+   "publishedAt": "2026-11-26T07:21:10.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Wins ₹64,4 Cr Contract",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 7.32,
+   "amountRaw": "₹64.4 Cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s080",
+  "stratum": "top",
+  "raw": {
+   "title": "Bharat Forge Wins ₹425 Crore MoD Deal to Supply 12 Marine GTGs to Indian Navy",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaThITmhSdWh3b2luaXZISlRFcFJqNGU3QmpMRENLNzQyNU1TeWdDR2ZkNE9RZDVFVXlyY1lWTnlrU3l3Tm9sZjRTUEw2Vi1YT3dwTEhXMGVQdHA2Tzc3SGVBdlRNUGJtell6VXNnS2VxY0RNOC1hZWc4TS15cXdIVkx5ZnF6eklwRWtaYUYweEpWWVhGWUJhX1FNT1c4TDAzYk81MUt4a2RlU1hOckd4MTlkX0Z0cGc?oc=5",
+   "publishedAt": "2026-11-29T08:35:20.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "BHARATFORG.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 48.3,
+   "amountRaw": "₹425 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 35,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s081",
+  "stratum": "top",
+  "raw": {
+   "title": "Cabinet approves Rs 4,288 cr second container terminal in Kamarajar Port and Rs 2,014 cr Silchar airport",
+   "body": "",
+   "source": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPSzNEVEJYYzF2b0tyN0hKNDFkVUw2N1hXMzhSWWVRMm51SWJPS0lVV2ZndUwzOUhxYlJILWhiY241UVdmZ0pZeFl1dXozWXRJRnY1ekJ4Wm1CT0pubENqV0xmUVNCRVlRTFdvelVHMzA1U193NzBfdnRHYkx0aEpvRWlUa2pxc28yRF9zQk0xOFRHYnN6OEVvZUh0Z25oQUVMcDJ6Z2dDZllXenVCblQxaF9qazhRajBIVXU1RTdyQ0x2cXRlOWYyalI5Ym9MR2FRcGVsQWc1MHVBMGc4N2RWbXg4UnVWUkYtdURLeThNcW5zblJRcUl0TWhiZXV2ZlVDSkszRzNxQdIBjAJBVV95cUxNRVI4c1JJSTZONlpsNHh0d005X0ZkdU9XSF9yeEZkdE1uX0MzTlhXQ3piVmlSbEVLeTl0M3NzT3ZZMXVObVM1ekFleUFOb2tYLW1INnVsSnFfaF9mQmd1WElNRG9seE4yejRGd1l6b0FFWXppMWRxWlBPZjVOdnZMLUpkQWswWEVHMF8zZDV5bzlreTl3eGJBRXJxRzFLYVdYWE1wOE9UMWFwS0pycUJEcnNlXzhBemZXR0FOcGlmbGtxb2ExZEtMQnQweGdmTTdjRTJKX2pYWUdsWUc0ejZIRWZfaThKZThDQW43LUEtZHl3Z0YwRXpjQmxaSWdTTVZ3Z1BZOFVuVFQ5Nm91?oc=5",
+   "publishedAt": "2026-11-25T11:07:08.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "cr second container terminal",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 487.27,
+   "amountRaw": "Rs 4,288 cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 36,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s082",
+  "stratum": "top",
+  "raw": {
+   "title": "Cabinet approves Rs 4,288-crore second container terminal at Kamarajar Port in Tamil Nadu",
+   "body": "",
+   "source": "DD India",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVHNaUlZCdlBwdkptb0VzZ3hVMU13akZLVUxwcXV0aTdLRTdFTlB1NGFNeFpvYVJTWDZ2a3hmZW1EYm0ycjljell1Ykc5LXV2NkttTi1GYWh5bTRkZlUzNEpIWldFRnR5V3dUeHA4UWJiTnRYZmJ4b3FKYnJkWkY4bU13WkhqWVM1bWcybWhTRU1fTFdsdHJvSzdrUUh3T2NwR1NlM3otNDk2YTFpU0RPOEFyQ3JLZWRnWUEw?oc=5",
+   "publishedAt": "2026-11-25T11:50:05.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "crore second container terminal",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 487.27,
+   "amountRaw": "Rs 4,288-crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 36,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s083",
+  "stratum": "top",
+  "raw": {
+   "title": "Shalimar Paints: A press release dated November 27, 2026, titled \"Shalimar Paints raises &#8377;400 crore through Qualified Institutions Placement\".",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/SHALPAINTS_27112026165211_BSENSENov27PressRelease.pdf",
+   "publishedAt": "2026-11-27T11:25:02.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "raises &#8377;400 crore",
+   "primary": [
+    "SHALPAINTS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 45.45,
+   "amountRaw": "400 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 64,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s084",
+  "stratum": "top",
+  "raw": {
+   "title": "Natco Pharma stock: USFDA cites seven observations at Hyderabad plant",
+   "body": "",
+   "source": "ad-hoc-news.de",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPa2otcTlVaFlnckw5Y2lQa2pQbzFtQXFaSEIzRVFpcHRJekRJREl1M0dPTFlSZ2c3Vlp0cUx0WThvTjRUZkxNRTdaVlhNNkFOOTJtZ1U4T0NlRGV5ZVFrR2hFWUxEQ1ZlTEMtTVFJalpSZXNqb2ZDVzZUUDJHMzdzQVVvc3NwcDItWDZKd1hwVE5xVW1nVmZGbXFDbG9kaVN6dEdXUlppdHNPcUxKUFJMQTdWM2gzWXZOTngxTFlMVDlYYmNJX2c?oc=5",
+   "publishedAt": "2026-11-27T01:33:32.000Z",
+   "sector": "Pharma & Health",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "enforcement",
+   "trigger": "USFDA cites seven observations",
+   "primary": [
+    "NATCOPHARM.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 52,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s085",
+  "stratum": "top",
+  "raw": {
+   "title": "SBI Funds Management Raises Rs16.54 Bn In Pre-IPO Round",
+   "body": "",
+   "source": "https://www.fintechbiznews.com/",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTmFKbzNpRk9CUjkwVndQeFJNaVlCMUhHUUc2dUdJWFRaYXJaUmdXWUxyRmpUUU1iTjJIOG9MYXpMNGJQeEVfOHNTUW1tc3NpTDNRa3JYb3F2aEVGQ1lEU2k3bDAtYnNIMENQejRVcThfaGVDeTE2NXNocnRpa2NBdjg3bFo5eXpLbEhsdl84elhVREpZeHgzM1BlcXE4bFZTOGpJ?oc=5",
+   "publishedAt": "2026-11-28T12:26:35.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "IPO",
+   "primary": [
+    "SBIFUNDS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 187.95,
+   "amountRaw": "Rs16.54 Bn",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 65,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s086",
+  "stratum": "top",
+  "raw": {
+   "title": "Hec Infra wins ₹136.29 Cr order from Hindalco for transmission line",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQcDRTR1Vxa2tMNTdhSFh0Vi1JTnJXVUQxVmFPY2dFYk1TX2VtZHNWa1pKUmkxVjJab1dGbEU4d0hGMlNpZ0ZsTlc0SlQ5b0ZJcEYzV3JPNlI2cmp5RzBYcWhGR2hwRXRjeWp4T3FRQXZGSF95V1BFX3lEQ0VVNGw2QkxNQjBDU3plb0NsMEhvcGFGRVJudGZTSFNsOFpaSVhqSjhYWHQ0U0FQUUxscUxXaUduSzlCQTJ5dktnR0NTMHROeGdUc1E?oc=5",
+   "publishedAt": "2026-11-24T03:26:06.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "wins ₹136,29 Cr order",
+   "primary": [
+    "HECPROJECT.NS"
+   ],
+   "mentioned": [
+    "HINDALCO.NS"
+   ],
+   "amountUsdM": 15.49,
+   "amountRaw": "₹136.29 Cr",
+   "counterparty": "Hindalco",
+   "isRoundup": false,
+   "materiality": 49,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s087",
+  "stratum": "top",
+  "raw": {
+   "title": "Royal Enfield to invest ₹1,000 crore in Tamil Nadu: 7-year pact to boost EV business, create 500 jobs | Check details",
+   "body": "",
+   "source": "Livemint",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOWlZ2M1JIbUxUTlNVTzBlc0lXOFo5ZTl1eVNBMGtBMHI3X1dWMmltak9nZlRWa2IxV3B2RHBKSUUxakpRRE1WM05hUUgtTTk1UlRic1hvMGZZLUl2ZHdyQmlLOGRMcHNoeUZnWWNUMC1hMFhldDE4Si1PRDJJRTVrYVpMeHNwLWhSTmdlYjYxRmVaeW9aa1VFSnppQ0FLM19VOG11MmFHb2M0ZDN4R2xYR25vaEtibldOM3BfY2VzdXZmOWMzVjBJOGt5MWNGNWNjd2dqZ3BwUXFZb3FFcklEQjFWVnZ6YVkyVkFsX1lRaG1Zbzg0V2xneVBkMF8wVDDSAYQCQVVfeXFMTlNKWUpwSkZIZ3lZNDRjVThBOHBrV0Y2dkROLTdrR2tiV0FpQkgxWnM4LTdaazFSckdkQXo2V3dlRE12c1VlNXMwb3RsZkN0TVRZWFpxM2g4N29QTFpRRmFreVBhVmpwRU1LSlZWd3NxMzJqVUFnYThYWjQyZkZBN3FGUXJZWTcxR3U0N0J3ZDlaSzZHT1dLbFdJdHg0cTB2QkpfTk9qMEZpNG11MXBUeWJrNHY1Xzh3TkVTc2dtOTU5azNSczA1WWxLOGUyNWh4T1dWODJjLWFYekxpVEYzMXVtZ1FJTFVNU1J6RnFFZjBqdnR3V1RtZy11c1NnNVl5Si03aXU?oc=5",
+   "publishedAt": "2026-11-26T10:49:22.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": "invest ₹1,000 crore in Tamil Nadu: 7-year pact to boost EV business",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 113.64,
+   "amountRaw": "₹1,000 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 47,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s088",
+  "stratum": "top",
+  "raw": {
+   "title": "FPIs Invest Record Rs 1.54 Lakh Crore in November",
+   "body": "",
+   "source": "News Karnataka",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWGhMTG5FX25odWJEMmhyTWFtYWNySm9UWnpxYnEyMVU4YWhrRWg5bDZ5VldLbmpBa3J6Tk14MmIwZU05RzJwLXJBSHZielRkZXUwXzVoSEFOc0MwVV9VcV9jR1hVVF8wMnRqNG51eW9RNVJ2UFhJcWc3Z1NYMUdvdXJMa2NmRlhXMC1Da2hMdkhKZnhSMU1takN3?oc=5",
+   "publishedAt": "2026-11-29T09:03:09.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Invest Record Rs 1,54 Lakh Crore",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 17500,
+   "amountRaw": "Rs 1.54 Lakh Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 48,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s089",
+  "stratum": "top",
+  "raw": {
+   "title": "Shukra Medtech proposes Rs 648-cr capital raise from promoters to boost expansion",
+   "body": "Shukra Medtech Ltd has said that it plans to secure up to Rs 648 crore via preferential equity share allotment. This financial influx aims to bolster the company's capital and fuel its ongoing growth ambitions. The board is set to review this initiative, alongside a potential increase in authorized share capital, on December 2.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/shukra-medtech-proposes-rs-648-cr-capital-raise-from-promoters-to-boost-expansion/articleshow/136211057.cms",
+   "publishedAt": "2026-11-27T05:59:21.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "SHUKRAMED.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 73.64,
+   "amountRaw": "Rs 648-cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s090",
+  "stratum": "top",
+  "raw": {
+   "title": "LCC Projects Limited JV wins Rs 728.51 crore Rajasthan order",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNTQ4RmlyMkRuMWdyYXc5djZ3YWp3SW83YndjUk5vOXVyNGNrQmxWTWllUERyZmVJeU1LanJ0NVRaLVJuZldjbERieUZvM3c4cUd2Sk5ETG1wcmpxZzZEdGlvZVFoU3pBYlQ2aEhQQzdHdno3Qmozc1ZqenVHaTNHaDdsdUszTlJ3QnhlMkRObmYzV1pSYVNSLThfdjJ3LWgwQ042S3pUdGd3M3RnSTY5WHdfVXpkaWprMTN5MnF2TQ?oc=5",
+   "publishedAt": "2026-11-26T06:05:22.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "wins Rs 728,51 crore Rajasthan order",
+   "primary": [
+    "LCCPROJECT.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 82.79,
+   "amountRaw": "Rs 728.51 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 70,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s091",
+  "stratum": "top",
+  "raw": {
+   "title": "S&P downgrades Tata Motors PV on JLRs weak performance",
+   "body": "The rating agency says it lowered the long-term credit rating on Tata Motors PV and subsidiary TML Holdings Pte Ltd to BBB-' with a stable outlook from 'BBB' with a negative outlook",
+   "source": "BusinessLine",
+   "url": "https://www.thehindubusinessline.com/companies/sp-downgrades-tata-motors-pv-on-jlrs-weak-performance/article71750380.ece",
+   "publishedAt": "2026-11-27T12:20:57.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  "engine": {
+   "event": "debt",
+   "trigger": "S&P downgrades",
+   "primary": [
+    "TMCV.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 43,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s092",
+  "stratum": "top",
+  "raw": {
+   "title": "Valor Estate: Intimation under Regulation 30 of the SEBI (LODR) Regulations, 2015 - acquisition made by the Company.",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/DBR_26112026174401_SE_Intimation_acquisition_of_additional_shares_of_Pandora.pdf",
+   "publishedAt": "2026-11-26T12:14:12.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "m&a",
+   "trigger": "acquisition made by the Company",
+   "primary": [
+    "DBREALTY.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "Company",
+   "isRoundup": false,
+   "materiality": 59,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s093",
+  "stratum": "top",
+  "raw": {
+   "title": "Railtel Corporation Of India: Bagging/Receiving of orders/contracts",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/RAILTEL_28112026170548_Railtel_Order_Book_Company_Rep_281126.pdf",
+   "publishedAt": "2026-11-28T11:36:00.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Bagging/Receiving of orders/contracts",
+   "primary": [
+    "RAILTEL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 63,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s094",
+  "stratum": "top",
+  "raw": {
+   "title": "Laurus Labs profit rises 124% to ₹362 crore in Q1FY27 on CDMO surge",
+   "body": "",
+   "source": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPU0hGeEZ2LVVKWDhpYjNOcjBkaDNWcGttYUdLMEY2Ry1UYWxKOFZqU0o2bzFCU2pVRGNBZFRTd3FtQ0VoODFMNHVHaEFkVktxVWtJVXhtMXk1LWhfTE05MHFrcnREbGNjS0NBQmhsMEYtZ3M4c2J0al8yYXg1eGFIMUdQQ3I1RjRnMFBjNnd6RlNGNXZOM1pnWng3SW8tMDM5aVVHV3EtQUVpQWZWb1V6WF9B?oc=5",
+   "publishedAt": "2026-11-29T12:42:39.000Z",
+   "sector": "Pharma & Health",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "profit rises 124% to ₹362",
+   "primary": [
+    "LAURUSLABS.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 50,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s095",
+  "stratum": "top",
+  "raw": {
+   "title": "Vishnu Prakash R Punglia Q4 Results 2026: Date, Revenue, PAT",
+   "body": "",
+   "source": "Univest",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0VXkyZEJqVFVSTFBVY09jWXJBbEdHZGtDZXl4b1FuQVRFd0xnUE56U09wUThvcEl0ZXdSeFFDd1hFSGlZODlsWkRwUGtrdjdQYzFETUdZVjhXTUI1Ti1pdnV3R2plYWRNX29KY2NlemFfNW8?oc=5",
+   "publishedAt": "2026-11-23T08:00:00.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": "earnings",
+   "trigger": "Q4 Results 2026: Date, Revenue, PAT",
+   "primary": [
+    "VPRPL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 38,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s096",
+  "stratum": "top",
+  "raw": {
+   "title": "Waaree Renewable Share Price: Bags 1,082 MW Solar EPC Orders",
+   "body": "",
+   "source": "Univest",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRk9qZnRHd0V3OUhDX1RnYWJodzZiOGJ0NF82Nzl1cmx4b2N6bmZpaVRHcm9sMkhVWkY0RXlzSmFWTWNEakVNcHcwRW04cDZ3TDhjdURJT1hrOWYxYzgtRkF0OFhKVGRCQU1BT094S3VTNEJ4LW5OekNFRWJaMXI4WXRiZzg?oc=5",
+   "publishedAt": "2026-11-23T08:00:00.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Bags 1,082 MW Solar EPC Orders",
+   "primary": [
+    "WAAREERTL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 42,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s097",
+  "stratum": "top",
+  "raw": {
+   "title": "Raajmarg Infra Investment Trust seeks Rs 22,000 crore approval",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTy1iaTVSZG9LTWlrNUIyUUpPbElfREloaWxxTjFLWFpSZnZxWlYtUkxwN0tUc0s5aVNKdWI1V0pLeWJ0dS1oM01ybkszcGdmRFBMQWQzR0JZT0dCdl9kdmtNYVVJVG51RXNycHc1UmZTSXRvbDhwMTUtZEFuc0pEUVpDSFZSUzJUcjR1U3FWODdWN2labkZNb1pjcmFrZVFZQ2kzZEcwbGh6NDMwVUdaUF9JdGhFSm8xaWF6RkFfTlBwTWFD?oc=5",
+   "publishedAt": "2026-11-28T12:15:48.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "Investment Trust seeks Rs 22,000 crore",
+   "primary": [
+    "THEINVEST.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 2500,
+   "amountRaw": "Rs 22,000 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 70,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s098",
+  "stratum": "top",
+  "raw": {
+   "title": "[India Releases INR 4,385.28 cr in Auto PLI Incentives, Supporting Future Metal Demand]",
+   "body": "",
+   "source": "Shanghai Metals Market",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZ0dBQ3lKM2k2NGotbjlYM0hVZ3hyYnJRYWV1S0dpOTJXS0c5MGNJQnNITDcyd29aMDh4RFBEVGgyTWJSTVRfWjN2azJFb0VMc0hwVl9KM3FsZ2owTVU5MzdBOW1FWEwyUmZPLWVLa1JBN2Q0ZWlrTDBFLVNNSEROMURVU0U3ZWlfSEQ1LW1IYlo4aUlJVjYzRjdVUFJKQ1FNb0tmVzhWUjJGYVY4ZVB5MnVtY09EUGd0NFpsWGd2cmxHa1VPMlQ5bkdVQnVpcEtSeC1oZXo0bEgxdGZFbkRCRl9zdHJ4U0VXcnhOVDVn?oc=5",
+   "publishedAt": "2026-11-26T04:49:00.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "PLI",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 498.33,
+   "amountRaw": "INR 4,385.28 cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 37,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s099",
+  "stratum": "top",
+  "raw": {
+   "title": "LCC Projects Order Win: ₹553.55 Crore Irrigation Project in Rajasthan",
+   "body": "",
+   "source": "Business Upturn",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZ2RCdUNMaXl1ck5rTzdxUmdOZUpTUjlvc0RqRmZhRTNrVnFpZzNKSzRJLTVDbXFUSGVNU2ttSV9aNk9GWnhEU1h1ZWRTSld2WXBFbnA3YlNnNXpHYnVIdWplaDJUcE9EX1ZQWUExaDh5bHMtUU5ZRHZaZEN3dnlUN2owQlAtcWEyMnVqSFhvZENDUWxzelcteV9mYmxmZk9GT3hPQVZ0WkRaRm9oazFrY3ZkbWFQdFRMMVFHbHJBOUpUbExaWDRzOXF6Z3c0S19KZ3VlUVdobkhjZw?oc=5",
+   "publishedAt": "2026-11-27T09:51:42.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Win: ₹553,55 Crore Irrigation Project",
+   "primary": [
+    "LCCPROJECT.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 62.9,
+   "amountRaw": "₹553.55 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 66,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s100",
+  "stratum": "tail",
+  "raw": {
+   "title": "Gemfields delivers high revenue growth at fifty-sixth emerald auction",
+   "body": "",
+   "source": "Mining Weekly",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSlRCSVRDa0tPZGZESmU2WEZ2MF8xN1lQYjJtcXpVb3pUeHBOR2xQUnhOb2FJN2FBcl9MRTRiZTVlYW5tRkZ6ZEpTR3plUW1pZzlzNVg1T1cwc003WVJ6ZnJjX2lMOFdPN2dYeHB5cWYzRjhzWjNoX1hDZ3FCODV3N1RiTTQ5ak14a19ld0RJdFRyTWsza2NSSDVGalNLdG4xb0FtcHFQV0l1WWRsdjZadVZmSFJTMTg5?oc=5",
+   "publishedAt": "2026-11-27T14:25:00.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s101",
+  "stratum": "tail",
+  "raw": {
+   "title": "US prepares fresh tariff hikes on China and India over industrial subsidies; announcement expected this week",
+   "body": "Trump administration is preparing fresh tariffs on China, India and 15 other economies over industrial subsidies. Here's which countries could face higher duties.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/economy/us-prepares-fresh-tariff-hikes-on-china-india-and-other-countries-what-we-know-11795539309152.html",
+   "publishedAt": "2026-11-24T17:02:03.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "tariff",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 18,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s102",
+  "stratum": "tail",
+  "raw": {
+   "title": "Misr Life Insurance announces EGP 12.80 per share as the final offer price for its IPO on the Egyptian Exchange",
+   "body": "",
+   "source": "Zawya",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPV3hUdEhrZFJyVFRnaGZna0VmbzZYYTRORHh0TDBvaGx6MFFDc3hCRngzeTVrWmIxUTJOclhzWGRFZndiMFZUUEphem5FX3hnTTBTckNhN1RHcE5RMXlwaHJGbmZpbzJ4QlFvS1R6a1dQSXBVU3ZjdXRfY0lKX3hrMldwVk1zR3NvQjl2aFlvcUFjWDhHRVgydlBONEg1Y3pUSUtFT1VBWnJuU2ppVzFpVHRfU0Zia2lOeXY4dFZ1OElLSzFmTXp0a1R4MVN4ZHFaR3dpcHRZbzdmRDZDSjVqbmhqaWJDZWR3Q0dtZDlDZw?oc=5",
+   "publishedAt": "2026-11-28T17:07:00.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "IPO",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 25,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s103",
+  "stratum": "tail",
+  "raw": {
+   "title": "Mahanadi Coalfields Listing: Coal India subsidiary debuts at a small discount to issue price",
+   "body": "",
+   "source": "CNBC TV18",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQUW9UMnpPTVdpQUFyWVVheE9XSDBtak1xRVBVNDNvOC1GaklLSG4yNm8wZXFnRERFSUpkZUxfbDdMNUt1Vk51bk1MZXp4ZE1WZHFncmVGb2s4NU9ZYnN0ZzNoWk1kcnZYcUp5dUw0YTNsU3JaRjI1bGhwNC1qOUdJcklQclZhcjZRaWxEdTgzOHRxSFVvSFpGNFdIeVNwWDA2alQxcHZIbDI2bEZfblNtd2NHVmJmUjBseFNFdzcyV0piU2R3emhrSGhiam85VnNqcVE3cWdyc1JGeW04dDU3YUtRU0ttdVdaYk1yZE90TUlLeWVjUUJqNWVuZ9IBgAJBVV95cUxQdlcwNDJWYTZScXo4X1MyOVlLekdEYnRaajJ6Vy1iYkVKOHdGeDhoX3VBZjNFSUNXRVBCS1pSclFVMG9pSW5HOUVhNkpQSUpSZXZ6bVBiQm1GUVU2eGtPY0dBLWhJem1PbHFRX1ZXN1Jta1RLTFVwRmtxR3RHWVFITWJ6R214dWlncmQtVl9waDl3MElsaEJyWFJSdWd3RDRnakN3cFRCZ0d2ZzY0NjUxd2ppT3hHOVdBVE5LZ21maHVvWFotYjZlT2xXMndBNDluVVFqU3dSZThnRUFTaDk0WmR1d1hhcFRGcUtBQU90bFIyNXZyLVhEc1kzVDhzRU1x?oc=5",
+   "publishedAt": "2026-11-27T04:30:28.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "MAHACOAL.NS",
+    "COALINDIA.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 9,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s104",
+  "stratum": "tail",
+  "raw": {
+   "title": "US markets week ahead: Investors eye jobs data, manufacturing & services reports; Salesforce & Marvell earnings in focus",
+   "body": "The upcoming economic releases will be among the final major data points for 2026, at a time when households, businesses and policymakers continue to grapple with persistent inflation",
+   "source": "Mint",
+   "url": "https://www.livemint.com/market/stock-market-news/us-markets-week-ahead-investors-eye-jobs-data-manufacturing-services-reports-salesforce-marvell-earnings-11795885001393.html",
+   "publishedAt": "2026-11-28T17:15:02.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [
+    "CRM"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s105",
+  "stratum": "tail",
+  "raw": {
+   "title": "Slurrp Farm parent eyes majority stake sale at up to ₹2,000 crore valuation",
+   "body": "",
+   "source": "Livemint",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPWFlJSGNTZjh4TGt2MXEyU1BIRzNia2oxa1p4RlVrM2Z6eGpOTVk5QldXZmxBbVE4clJjOUhjUXltYWNYOVVaU0VzbnRMTVhjV0FSUTNQZXpIaHBweFpPcC1Yc0ZqZ1B0djZqdGZhUDVORmtEUDN2MkZPcXYxY09CUUlfejFvaVNOUEtpT09jR3piVFZvYkg1X1Q5dDJxd05OVFA0cS1KakFlbmxNdmFvdmx2dmFFU25xQ0hJRTRYWUdvc05pT2JwWWJTNkNIV3BXVkpja2xDU3dZVm4tV2w4WF8ySWU3Z9IB6wFBVV95cUxOSjBrMy1PdVRtM1llQklOOGw4VmVveVpBbjlMcUJjakZIMkN6UXdrLVd3ZWVUMVhpckVZUVlYNk9vWkMyMG1JcUVSVjQ3ODdQd0FlYVo2UjJROTZxSFRJUmFJVUtjeWZ5MVlDR3cyTThNR1NYSTlLWkV4ZXZDaUVSS2VSWVVKR2xkaGxsdWFOUnlyZ3NZZHBHajlBbmcyR1VzMmFBMmhjUDhlQ3BIejM2N3U3NVo0OG45V2M3aFl2MWc5YVE5bEtRaWR0eFE1a096R29BSkpKTTRJT3NIVU5VVXNJVVlxZjg2Sm9F?oc=5",
+   "publishedAt": "2026-11-24T10:30:29.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "stake-change",
+   "trigger": "stake sale",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 20,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s106",
+  "stratum": "tail",
+  "raw": {
+   "title": "Haryana, Assam, Gujarat explore listing of state power utilities",
+   "body": "The Maharashtra government also aims to list the Maharashtra State Electricity Distribution Co. Ltd (MSEDCL) by the end of FY27, says Pankaj Agarwal, secretary in the Union ministry of power.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/industry/haryana-assam-gujarat-explore-listing-of-state-power-utilities-11795868933240.html",
+   "publishedAt": "2026-11-28T13:32:02.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s107",
+  "stratum": "tail",
+  "raw": {
+   "title": "This woman wanted 50 chicks but got 500; what she did next? Unusual story behind a  ₹8.56 lakh crore poultry industry",
+   "body": "In 1923, farmer Cecile Steele ordered 50 chicks to expand her egg-producing flock. However, she received 500 chicks instead. Rather than sending the extra birds back, Steele decided to raise them for meat.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/companies/people/this-woman-wanted-50-chicks-but-got-500-what-she-did-next-unusual-story-behind-a-8-56-lakh-crore-poultry-industry-11795969888928.html",
+   "publishedAt": "2026-11-29T17:10:33.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 97272.73,
+   "amountRaw": "₹8.56 lakh crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 26,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s108",
+  "stratum": "tail",
+  "raw": {
+   "title": "Railway PSU stocks stage selective comeback: IRFC, IRCON gain over 10% in a month, but RVNL, RITES lag",
+   "body": "",
+   "source": "Upstox",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQRkp1ZG4tbjNOZWo4UU1zMXBPUzVuV2ZDMkNwd3pIRkxhbjBWNEl1T3I1UDluVWVyX3dndWFnVWx3OGFaWnExb09sQ0pNMTNRelBPSXdFaWFWN3hOOVRCb3djZE5Bd18tZEotQ0xQRzg5bkpGNjgteVVJVVlka3pvZWR2U0xqZUl6Zmlmek1NWGpxUlhTTlNRMlVXTEU2ejR4aFlsSjdwNC1fUk9nOFc2R1Y4cnd3bFlmNzlKUWd5azR3VHNkY2V1SmZzNDVnX2JWZ1BqZzR1Z3ZLMEIzN2dLZUVWcDQ2TlJrSjA3UQ?oc=5",
+   "publishedAt": "2026-11-23T04:37:25.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [
+    "IRFC.NS",
+    "RVNL.NS",
+    "RITES.NS",
+    "IRCON.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s109",
+  "stratum": "tail",
+  "raw": {
+   "title": "Stock market outlook today,30 Nov:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+   "body": "Indian markets are expected to open higher on Monday, tracking gains across Asian markets and US futures. The Sensex and Nifty fell last week after a four-week rally, but analysts retain a cautiously bullish outlook, with Nifty support near 25,300 and resistance at 26,000.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-30-nov-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11795999025549.html",
+   "publishedAt": "2026-11-30T01:14:22.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "TSM"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 29,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s110",
+  "stratum": "tail",
+  "raw": {
+   "title": "Indonesia and India explore Sabang port development to strengthen strategic maritime corridor",
+   "body": "",
+   "source": "Indonesia Business Post",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQLURqRzV4eGVtVi14QXg3SUx6dWJFclhzUDktXy1tdGZ2bkJGSDFGYnlKaEZPR0tIZDB0dkFaVWNJUm44UHZiRlVhOEZ4alJINm5hMl93bzlGUVo3WTJHd0pRTG1fSjlVbjJrNTIwMUtwSy1GanVsQVZkVm5veE9yeG9hY2FzLThKaEtZbEJ0V280VXAzMF9wWWlkTk0tem5HSFlRN291MzVnMU9yQUJ5WGFaVU0zUkI2UldyT3JZbG5QTzNfX0UyWmEyTE5qS0hSTWpKZ2RVb2RkTWR0T0ZueUo5N3VnWHVIVTZ2Tg?oc=5",
+   "publishedAt": "2026-11-25T13:34:25.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s111",
+  "stratum": "tail",
+  "raw": {
+   "title": "RailTel Corporation of India Ltd Gets ₹145.75 Crore Order",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxORUphMTk4eEpaR3BEeGpjenlPWkk4eXpNekJhUlk4SGVXelhMcE9sVHlxdmx4d1VNdW5LMDM0QkQ0Y0ZJZ1IyQWRuLW9Vbjl3TkltWndHZWxpY3VwUkNpMlJURTBZOFltYld3RTRiV0FqNXFYT0d6bHY1VUl3aU9NRG14QmNmTWQ2Y2lIbnk0TEdHRzY5VWdoWDlLSE5KdGpjdkdiSDJ3?oc=5",
+   "publishedAt": "2026-11-28T11:38:35.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "RAILTEL.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 16.56,
+   "amountRaw": "₹145.75 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 32,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s112",
+  "stratum": "tail",
+  "raw": {
+   "title": "TN CM Vijay Secures Rs 58,000 Cr Investments, 65,000+ Jobs",
+   "body": "",
+   "source": "Rediff MoneyWiz",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ0RHaEZTZFUtbmpIaUZLYmNzSFNhYnpRZFotRTVKU240MUdvVE84UnJRY0RQdVhnLS1jZmktRERXdUJFdTRQRmZRb2l2NmxzOXdRdjhscDEyNkc0VjE0MUh5TmNva0RXVlo3ZEVScVcxTVFqVk11cWRWTjZYcmlTSVVPQU9JV1F1UjZESEh2YXUzMEtWVG1Gb2ZTeTdZeVFzV3pkT0pOSEYwbUnSAbABQVVfeXFMUHNWeER4bnlPbmNsdFpYQUttVEtqMnNzOXIwRnlpUEhDU0lTSk0zd2s2b3NrMlNSVnVMclRobnRiSUljWTBpSDFJNVJhXzJYcllKVFBPR3ZscWJkVkQ1cTNZa3hUalVfdUMtRnZyQmNvLWpQRUdzc3VjcnhadlpMNVRON0czbjIxU0FSZ1JLd0FPcmsxUDlqWUFQOE9ZczFVTGoyMW15Y2dzX09saVB3NVE?oc=5",
+   "publishedAt": "2026-11-25T07:39:10.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 6590.91,
+   "amountRaw": "Rs 58,000 Cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 16,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s113",
+  "stratum": "tail",
+  "raw": {
+   "title": "Greaves Electric eyes fresh manufacturing capacity as Ampere sales surge",
+   "body": "Greaves Electric Mobility is considering expanding its Ampere electric two-wheeler manufacturing capacity to meet growing demand. The company currently has an annual capacity of 4.8 lakh units at its Tamil Nadu facility. Future plans include new product launches to target value segment customers and gig economy users. The company aims to increase its market share in the electric two-wheeler segmen",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/industry/renewables/greaves-electric-eyes-fresh-manufacturing-capacity-as-ampere-sales-surge/articleshow/136266911.cms",
+   "publishedAt": "2026-11-29T12:15:55.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "expansion",
+   "trigger": "eyes fresh manufacturing capacity",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 30,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s114",
+  "stratum": "tail",
+  "raw": {
+   "title": "US planning to hike tariffs against India, China, 14 other countries: Report",
+   "body": "",
+   "source": "Upstox",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQzdTMzRuZVAwa3VfY2h0QXRpRnVNQ2dfdXFFZlliVlZydVJoR2JuRTA3NTFzUHQyN0RWXzlaYUVSbUFwSC12YUhsZGNobThOQk1EZFN1R0tSOTFsQ29VZ0lINl9WemVKQkJhNXVUV0Z3WnFvVlZSaWpOd1ExN2t0TU9nblU5UEptYUE5S0wtY1ZzVW9USmFGdTZQdkNTWGxBbHNGUEtqN0ZtR2RyWmhRY20wb2pIZ1ZTOFl6Rl9DeGJISThqTnZHX29QblVpR2psMk9jN2o3VHFIUQ?oc=5",
+   "publishedAt": "2026-11-25T06:29:30.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "hike tariffs",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "India",
+   "isRoundup": false,
+   "materiality": 15,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s115",
+  "stratum": "tail",
+  "raw": {
+   "title": "Seven Bidders Qualify for Elevated Viaduct and 12 Stations Contract of Jaipur Metro Phase 2",
+   "body": "",
+   "source": "Metro Rail Today",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUXgzODgyd0xrUUd2Und0VmNNUGppQ1J2UVliR2tEU0pGQm9xQTBfMkplUGhGejNBR0lGRWNoVElsbWZuUU5EcUJmTGU4dUdHYWFVYi12UWo3dWUwUV92RTBGZkk2Y2VtdHlIWGxPNF9PS0dZY05neW1YQ3hTZ0JvY3hvb3JQOXJuYVJvT0dHVFRGdEFWeTJfeGdDNGFqUG1ha0oydXJyN1NRTXRfaVF0V0NXRWpmWGJnVm9pb3hlbVY?oc=5",
+   "publishedAt": "2026-11-23T13:03:06.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s116",
+  "stratum": "tail",
+  "raw": {
+   "title": "New US tariff may give India edge over Asian peers if trade deal done: GTRI",
+   "body": "GTRI said a proposed 17% US tariff under a trade pact would give India a slight edge over Asian competitors, while the rate could rise to 25% without an agreement.",
+   "source": "Business Standard",
+   "url": "https://www.business-standard.com/world-news/new-us-tariff-may-give-india-edge-over-asian-peers-if-trade-deal-done-gtri-126112501238_1.html",
+   "publishedAt": "2026-11-25T18:40:01.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "proposed 17% US tariff",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 18,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s117",
+  "stratum": "tail",
+  "raw": {
+   "title": "Foreign institutional investors bring ₹1.12 lakh crore in November",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZUV5djFlZnJPdFpWckF5cmVJcGlvc2hacEVaN1laN1RpekdRaXkzb3BuelJPV29NMHJ5a2N4aHVPeFN0MUxzZy0wUmVaVExEZDEyaGR4Q1FWSk52RjJkX3gwR2tzbDJBWUIzOXFTNTFTX2tGMVNZWGNrRTFSWWdMQkYxZWxwdlpUcEZaVWs0MEliT3ZDeXhiX0dJemNhRUtSNXk2R2ZPejAydw?oc=5",
+   "publishedAt": "2026-11-24T06:00:46.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 12727.27,
+   "amountRaw": "₹1.12 lakh crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 16,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s118",
+  "stratum": "tail",
+  "raw": {
+   "title": "J.P. Morgan sees Indian stocks rise further in 2027 after 'great comeback' of 2026",
+   "body": "",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQWRmQXRtWGtJcjVxUnJtb3JhWHItaTMtanZUcll1emlBaUFzZU1Eay11ZV9neGRlVnRKMXlMNDVnTDkwMDdjeHVMcUJhRldlUnVzZy11Q2ZYT05Mb3ZZWGRYSDFKT0dtM0t4Z2IweGpmZDZKR2pOSjRHSW5KRE1JQXpWX1VBRlpWTDgtdllpNFprV3RjTUYwWkZFSGo4cEJ3dDlaeUNYU0s4dm9DYUNhWV9qdGRfTUFqUkpDaA?oc=5",
+   "publishedAt": "2026-11-26T12:37:44.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s119",
+  "stratum": "tail",
+  "raw": {
+   "title": "JSW Cement (NSEI:JSWCEMENT) Stock Forecast & Analyst Predictions",
+   "body": "",
+   "source": "Simply Wall St",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcjhXWGZWSGZ5WkotN3JSMzJINWVNSjNFamMxYkdVSzF1X2Q3ZklCek5PblJabVdCSUZmZ1B0LUtfQVU2QkRzUjEwbmVBajZsUXlhcGtFbzhzQ3IzNEF0T0gwUHRKazJrLUpOQ0YtWE5CSUZ3UGFKODJVVU1fc3lPSlhnME1yRDQ?oc=5",
+   "publishedAt": "2026-11-24T08:00:00.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "JSWCEMENT.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 16,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s120",
+  "stratum": "tail",
+  "raw": {
+   "title": "Fastest Growing Business Sectors in India 2026: Top 11",
+   "body": "",
+   "source": "Business Outreach Magazine",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNXVZR3huaDV0bm9nYlRZRkwtUkpPOXQxaHk4VTJxYzdSQ1N4NEVibUh6NDc5SGdfcGlDTnhicGtJWTZ4bXJBVmF3U1hTQ05meWRJbFdNZFdLQWZBTUhBek9qeFNwZWxnY2ttMHpsN2Z6b2pyQVQ2LW1hNUk0ckVpSVZR?oc=5",
+   "publishedAt": "2026-11-26T13:00:25.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s121",
+  "stratum": "tail",
+  "raw": {
+   "title": "Infosys, TCS and 5 Other Stocks to Buy Now for an Upside of Up to 32%; Recommended by Bernstein",
+   "body": "",
+   "source": "Trade Brains",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNYV9obVZmSlNhbWczTmtSTndndFhZdER2SVAxdm82X3Fhbk1WeUFjSU54WXFNN0lkaXRya1RaaVU2aFhyc2RGVE9PTS1qZzhGVnhGa2lYM1BBNHpISl95UHhIWHhMZ2xxc2kzTVZZXzkxUThFNG9leE9tTUY3ejUwSm9tTWJpZVE2UExfdFd4Unk5ZVBrUnA0RnZXcXpiU2Q0VV9sLWVRVXV3OXZGYnotNlo3UWVna3hESmE1X3FSSTg4U3pxVk9xWWRYYmFFUjAzSVliSWNn?oc=5",
+   "publishedAt": "2026-11-26T06:00:37.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [
+    "INFY.NS",
+    "TCS.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s122",
+  "stratum": "tail",
+  "raw": {
+   "title": "Indian Stock Market Opens on a Weak Note: Sensex Slips 200 Points, Nifty Below 25,850 as IT Stocks Decline",
+   "body": "",
+   "source": "Business News This Week",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSEF4elBISmZ0OWJSRnZUS0U4Zmt2ZXZ4d09lQ0xJVnVLczJRMWFCMEpsejhibVFReDFKNl9UaDEtbkRQMk1tZ1huWTIwSUJTdnhZN2dWZnFMZDFjaXdsLXF1dmpaN1FHaDdKMmFyckcyMUxSOEg2cmU2eHhMQmRvRXRISGFRNUN1T2tQTUNiMzcwU0dURXNOTXMySWoxTGZKbzRHTk9mVGRJMko5UGZDUmdtajh4TEI2d2V5LTMwWU1ub1FlS0Mtc0pkZm13a0pHRVFhSnpsdG9GbkItWkMw?oc=5",
+   "publishedAt": "2026-11-27T04:48:21.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s123",
+  "stratum": "tail",
+  "raw": {
+   "title": "RBI governor urges MSMEs to free-trade deals; flags low AI adoption",
+   "body": "Malhotra said the FTAs would improve market access for small businesses and create opportunities for them to specialize in segments of global value chains.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/economy/rbi-governor-msmes-free-trade-deals-exports-ai-adoption-11795763118058.html",
+   "publishedAt": "2026-11-27T08:22:14.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s124",
+  "stratum": "tail",
+  "raw": {
+   "title": "India Energy Wrap: NTPC and SJVN Award Major BESS and PSP Tenders",
+   "body": "",
+   "source": "https://www.mvapulse.com/",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWFdqNG1EUmxrSTlyeEVfLTRGR1dGQWoxWFNHR1lEYkV1VVA0dXNPaVBGSW5lQ29WZjRNMU1lZGlpRERrVFhlTmZBV2QtUTl6bzJsMDExaVVTV3l3RjJwWVNuZlRubFFra2R5RnZGUEJmanAyZk52di1BTFFvbUZQZTRZLWpMYjU3Z1BoUERZbm14ZEtp?oc=5",
+   "publishedAt": "2026-11-26T07:32:30.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "Award Major BESS and PSP Tenders",
+   "primary": [],
+   "mentioned": [
+    "NTPC.NS",
+    "SJVN.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 31,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s125",
+  "stratum": "tail",
+  "raw": {
+   "title": "AI spending slowdown could hit memory companies as Goldman Sachs flags 2028 risks",
+   "body": "Growing concerns over the sustainability of artificial intelligence (AI) infrastructure spending could create risks for memory chip companies in 2028, as a potential slowdown in investments by large cloud computing companies may affect demand for memory products, according to a report by Goldman Sachs.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-spending-slowdown-could-hit-memory-companies-as-goldman-sachs-flags-2028-risks/articleshow/136149044.cms",
+   "publishedAt": "2026-11-25T05:57:10.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "GS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 20,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s126",
+  "stratum": "tail",
+  "raw": {
+   "title": "Passenger finds large metal bolt inside vada served on Vande Bharat, IRCTC responds",
+   "body": "",
+   "source": "India Today",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQdV9iVTFTZ0JubXZzOWphS2kwYlJpcHQxNVJTa21SQlVxZ2dqRU1JSDZEcjAyT1J5eFNjeU5UT1ZuU0lDdGkzT1ZHWUJvUEh5a1dKaWtVMWh3amIxQTdYZ3d4elhxYUotc1dsN2FMdUpMeExTSExoRWpWaDl0ZS1seS1XZmVYOGxtTWppWVlrMTh4Vld3VFJXSTRWR2hwSDNDZkxjWENWUUprX2xqTjJDOHRUT0Q4LVM0eG1fNDlmeTFENjhlbnNRdHdNQ2M5YWUyc2xNRjdXXzB6SkJiX1ZNeNIB5gFBVV95cUxQU0ZhaUFDNnYtcFg2N290YnZXdmdWaGdWenIzSi1tSUlBNlh6WGViTWVfRkJFZ3paUEh0a012SDYydDB2d0NYTkNLWHRLcXhsNEdScFp2bl8yLXpmWVFNSTFpZkw3TUZvNWRWNmc0N1h4V2pfbmJCUkt0enR6S0NGYVFtQW5MQkZYTWs2U2s5Q1hQNjVfN0FBbllPVWVSNmdHZ2hoWXB1Tkl3UFFNeXU2TEg3cERFTl8zMEN0dnNjLXAzb1NaYVRzc1lERmVqZmR3NjQ4dllqRjFBdlpGdmhIUHJnU0IyQQ?oc=5",
+   "publishedAt": "2026-11-28T07:49:34.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "IRCTC.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 28,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s127",
+  "stratum": "tail",
+  "raw": {
+   "title": "Explainer: What is Modi's automated takedown law, which has embroiled Meta in a political storm?",
+   "body": "",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVTZ2bTRUanBuNS1mNExCQzNNSHlnNmhab0pKZjNQM0JhbS1GUEpnaV80UWVzb0JZMkR1RE0wYk03djRVdmdGY0I1ZkF6S3RBOW53Y0dKNU15b1hXTlQ0SlhKYTE3RzBkUUtVMnR1NEtpRk1UclhZcFpOR1VnX2JCeHFDQ291bnZUaWZoU1BuT3Z1NFFWdTlBVHFZMWRnUmg3aGxFRXVpN0Q3Vnl3Qm1UUFQ3Y25XY3BlRmFtaDM1WF95NEVucWR3N2dyVks?oc=5",
+   "publishedAt": "2026-11-27T17:53:52.000Z",
+   "sector": null,
+   "trust": 0.85
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "META"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 25,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s128",
+  "stratum": "tail",
+  "raw": {
+   "title": "Global Brands Turn to India for Textile Sourcing Amidst Shifting Trade Winds, Boosting Export Hopes",
+   "body": "",
+   "source": "Lokmat Times",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNdmxfSDJoYXNKOHNBdFVLOTJIeUNqQ1FITW5hSWp5dTNSYXRCZmNpb1ZMNGJQczh0U2VXRks1WVJmNjQtdTZKenF4SVlmbno0UDJjZ1hEdDRCZVJHUUlvTThHWWFHamlodUFFNGc0ZkxMZkVEcmQ0R2FEU0p4eGRIejlIX1dGUGl1OEE2SlliejQ5NUlmQlpmbEMySWNHREFpbU1OVzhwaHFJVlN2b1J5T3FBTERDZUo0WGRCOVdjSEJ5MjNiTVpKc1FzTlZ6ZHp0c3J4bG9Cb196VjhyNkHSAeMBQVVfeXFMT2xhd3NtX29PNFdsRlBBbU1FWFFvRXJkV1BqOWFwWTM3Yk9KYjUxVl82RS1lSEJZTk5jeUc2cy12STBwUDVXNEhqamJxNTJjWGhjcjBOOHM3RzdYZFNnd2Y1Zk4xRktTWjU3S3d2SFYwUk1pN1Rxa3RiWWNjMU5JNUlUTFdKdTQyclpVUGN1MkZTcEJOaWxHQmJCVWxCNV9LX3EyVTJ2UDlDZTJwVEQ3OUtXQlBzUnhSZUtRRjViNTZXWGlHRl9MZ3BldTdFSHFoeHBqR2pNMjVKNjhSRWl2SGNoeW8?oc=5",
+   "publishedAt": "2026-11-24T05:44:43.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s129",
+  "stratum": "tail",
+  "raw": {
+   "title": "Foreign Investors Return To India. What's Driving Rs 1 Lakh Crore Inflows?",
+   "body": "",
+   "source": "NDTV",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ0x0YlhNdllEQTdOZWc3bEM2TDVyOVE0MW80VkxBU3plX0NoSnFxcjBNRm4yLURqcHV5dzI1WE13WDdwT0V3aFdXME1hUmVJX1JieGRJaEE2eG5HQm9mdDZGUldDUU9UR3VZZWZDTThLTzJkajlIRTVaZTczWlVHNjRNLUdhSzJxVnlCbkZhZ1VfdjZuTlRiaXlYNmRHN2U3eDlzTnVwQ213ckFhaU9iV3IyTXNjTkdZNlVHSEVENzNlMDY0NE5Jbm94Z1VlQdIB1gFBVV95cUxNQ1JXN3c5ZmI4UWdUUlh0R0FySHZTVGdWNGhmVFoxaENNUG9YRW9jZ3NNRGNCc2Z5cmRCVmJITWtxTzdsSTBER25iMll1bUhfM2hEM29yT01JOU9Vc3BoS3N4MzRkVmRyMFE0UnRCVTg2dTgyeWhJdnhIaDJ6V2JMWGs1eXN3RjF2a2hRSkg0cF9pS2htbzZIeUNVOXRCZDY0OHltOEJqOGoxeFRldUZvMlVGSmdRcE53RzRKUnVuSVlSUEswREp0NGppSzZQalJUM1d5cnlB?oc=5",
+   "publishedAt": "2026-11-24T05:24:22.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 11363.64,
+   "amountRaw": "Rs 1 Lakh Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 16,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s130",
+  "stratum": "tail",
+  "raw": {
+   "title": "SEBI allows FPIs to trade in physically settled commodity derivatives from June 2027",
+   "body": "The move marks a shift from the existing cash-settled participation framework, with new risk-management arrangements governing foreign investors’ positions",
+   "source": "BusinessLine",
+   "url": "https://www.thehindubusinessline.com/markets/commodities/sebi-allows-fpis-to-trade-in-physically-settled-commodity-derivatives-from-june-2027/article71751009.ece",
+   "publishedAt": "2026-11-27T13:53:28.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "SEBI allows",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 22,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s131",
+  "stratum": "tail",
+  "raw": {
+   "title": "Legend of Toys Bags Rs 21 Cr in Pre-Series A Funding",
+   "body": "",
+   "source": "Indian Retailer",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOMDVxMXQ2ZUlHLXZORDM0RWRRQzBJa2NtV3RXMUVzS2Z6S3RlRHFpZHNiSHlNcUVGN0xHZ3p3aHptUE1PNVNoWGZpYVlDaVJienBBWDdvNnhnTXRyUlRGaGl1anZiY2pha0dqYVhMcG0xTV9zdzdnT29NdURpTHB4SGhaOGJKc28?oc=5",
+   "publishedAt": "2026-11-23T09:11:31.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "Bags Rs 21 Cr in Pre-Series A Funding",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 2.39,
+   "amountRaw": "Rs 21 Cr",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 22,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s132",
+  "stratum": "tail",
+  "raw": {
+   "title": "Watch Video: Vande Bharat Passenger Finds Rusty Metal Bolt In Half-Eaten Vada, Shares Video On X; Here’s How IRCTC Responded To The Food Safety Complaint",
+   "body": "",
+   "source": "The Sunday Guardian",
+   "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxPT2lHbkxfLVRaNXBETUlrMVk4cE9ub1Q5bHVkdzFNaDFzOGFoazVIeGY2WVlHMFNwQjBpREVzdVNZNmtHUFFtV1g3TVM2R1lFZ3BWVHNCeEM4NjdRUjIySFNKRHd0ZkdMX2NRSF9EaFNsN0djVkQ0UzRISUVnWm5TVlpwMWxzNDFrWmIzOXJsQ0d2LWE3RVJ6bVlIZ1FkZHZOVGhEcjFwemlHX2hFQzYtc2w3VG1hR1lrcFNiMlJhaXh6NVZjLWtBMWFXbWc3d2pMQmRMXzNpT0x0Nm9VTkppY084LTYwRlktSzBvOHkwemVjbTRXUEYydkNnVnh3c2p1dVJYNllYQVdaUVVpZEJZMDQ0aGZBa1lfNTV6NV9TVXA3NjDSAagCQVVfeXFMUDVHMVo2UVczQ2pjbkdUMTBuMzhDaFpxdWdObEs0QUl6ekcxR3JEMVBUbkdmQi1Ub0tWeGxMZVpjLWI5SEM1anVQZXV5TS1YN0lUYTBadFU3OVlxVjREaHBoMUcxT1IwTlJLWkhWT0JQckRLZjA3UFlyWFpKM2VrZlFZUXJlR0NvZnNRVmNJbDRPb2cxUjA4QmRDV2dMalh6UGcxVHUxbEJOMjlOdnQ0S1R2OW1fNVVDSGdHTHJ5NG9UQkVodGdXSUF5eTFkRXcxSzk2NURldEswT2l1bnpvaHZzckd6QmxiQllGN0I0aWhnVlhKem9kb1JnLUhZMzlNYzk1aTVvVG5sM3dDTVp5bFFwejlmclY4clJaNzFwOWhrTlVSZEhkMU4?oc=5",
+   "publishedAt": "2026-11-28T08:14:48.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "IRCTC.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 22,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s133",
+  "stratum": "tail",
+  "raw": {
+   "title": "No Service Tax on USFDA Approval Fees Paid by Pharma Exporters: CESTAT Delhi",
+   "body": "",
+   "source": "TaxGuru",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUWZOYWlBd1pQam9BVlJuM3BGaVJMRFdrNmxFRnhuU05DY3MweUtqZkVranItcUNjTWx0WVY4MkJndmdia29Ld0lhTHp6dkRUTVAzMHliU0h1am5uenZselNmV2Ixa3RDQUxNTUJ6N21xQXFNS0lhMllZcTFtdWZ4WWJfSkM0LWhOODNTdlhMSVhkZThzbWNSekpJczJNVUNVX0I4d0ZWSVg?oc=5",
+   "publishedAt": "2026-11-29T14:39:08.000Z",
+   "sector": "Pharma & Health",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "approval",
+   "trigger": "USFDA Approval",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "Pharma Exporters",
+   "isRoundup": false,
+   "materiality": 30,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s134",
+  "stratum": "tail",
+  "raw": {
+   "title": "Mumbai Railway Leadership Overhaul As Railway Board Appoints New DRMs For Central & Western Railways",
+   "body": "",
+   "source": "Free Press Journal",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZXJJdFVjMi1MMzk2YWxnSS1OR0dHYnM2Ni1XSlJJbl9fN0lnUVR6SG1LVkhKU1BQRm1zYk9faUZFdmM5T05lMlBpWFhwUTViUlAxMEQzNUZlektxQmIxSDdFd2pMZXlBcDd5YVhmUkhyYkphQXJEc21OdFJHYW1tQU53MC1Rb1cwcWtkY3ZfQUNzWEFuaHZlanZLME5RV3ZvN2hCenJnbFY3S3NyWlJtUzhUU1dLdDhsc0hXQTZaakV2OWZZdE0xYmxOOEtaWHZRV2NF0gHYAUFVX3lxTE9EU2plMWc4WGFXc2lLUHNMc0dzNmZ0dG83VVVrZzFNSjJIMnhuS0hlckhaeFJTY0w1MDNkM043NDJkQmxhU3pVcmgtQ0tNQ1VlS0x3LVRVQTVJSWwzYXpNMGlXcnNCMXNJMWNzZDZmbVJuMUMzZ0tJUi1QdG9JSE51QmhBaVBCSVFwUm42eWRyNDZnLURPUkRDN1BBbGliZENpYzlOU1NHNHJneWFQaDlBeDdHSjQ1Zk56bk0yUXR5SlQyWGFhM3ZtbDNxRWZnSFhrbkNBWWQ2RQ?oc=5",
+   "publishedAt": "2026-11-27T17:33:38.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s135",
+  "stratum": "tail",
+  "raw": {
+   "title": "Fed’s Waller says central bank may need to ‘shock people’ with half-point rate hike",
+   "body": "Continued inflation above the Fed's 2% target is pushing central bank officials into a more aggressive stance.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/18/federal-reserve-governor-christopher-waller.html",
+   "publishedAt": "2026-11-18T15:13:39.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 2,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s136",
+  "stratum": "tail",
+  "raw": {
+   "title": "Indian Stock Market Falling Today: Nifty 25,692, Sensex Down 703",
+   "body": "",
+   "source": "Univest",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPQ2pyenJvVG9jYUQtdzFnbEtwcHN2dkVsT1BkZHJYeU1TOXBxYWNnVmdudFY4VHJTdG50YjZSaWFEdENzYUg4M1JvYW9pSnB4U1k5RG84eTVRSzdTUGR3azdUZlBhX2FtZ0tkU0x6Z3FVYXM0MVBPb2hjcktrZ2VtSWdEd2hmNlplWVZfU1ctend5a0pNSWVDcGNMeEJTWkRtQ0QwVVZBNzk2ZThweXVOZ1lON0M3VXBmLS1NUUxQU1ZQejVYUFFfaXd3X0VKTGloMVF1NC14ZDVSMVJRQ0tV?oc=5",
+   "publishedAt": "2026-11-27T14:49:07.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s137",
+  "stratum": "tail",
+  "raw": {
+   "title": "NIFTY trades above 25,850, SENSEX jumps over 370 pts; Wipro, HZL, Siemens Energy among buzzing stocks",
+   "body": "",
+   "source": "Upstox",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQLThDZS1oM1lEUE02OUhjWDBxTW11SEY5VTI4YW1SNzhfcjJMUnp3WDNlVkxiVGF4aFFXUVJkdVZTUzVEZEdfeGpqcWdQcHFRamx0bC1KalRDSWh6dlJ3TW9pOHY4Zm8zTU16X0RaQXNGM2o5eVFpUHV4UmltdjFEZE9USXluWWlyNUx1TldUV3FjcUkyYVk5Z3FzcjJ6RENxandjT3JZaGprOTMwcjRNZDN5VUF2amhqanBPcXdkM0xxajhybHNzRDZmT1FCY0QxSFI1TjJpVU9MdG51Z05pNXVXX1RTa2J1eUFWRw?oc=5",
+   "publishedAt": "2026-11-26T07:32:41.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [
+    "ENRIN.NS",
+    "WIPRO.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s138",
+  "stratum": "tail",
+  "raw": {
+   "title": "Index Outlook: Nifty 50, Sensex can see some more dip before a rebound",
+   "body": "Supports are there to limit the downside and keep the uptrend intact.",
+   "source": "BusinessLine",
+   "url": "https://www.thehindubusinessline.com/portfolio/technical-analysis/index-outlook-some-more-dip-before-a-rebound/article71753770.ece",
+   "publishedAt": "2026-11-28T16:06:35.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s139",
+  "stratum": "tail",
+  "raw": {
+   "title": "CESC: Awarding of order(s)/contract(s)",
+   "body": "",
+   "source": "NSE filing",
+   "url": "https://nsearchives.nseindia.in/corporate/CESC_25112026171056_1.pdf",
+   "publishedAt": "2026-11-25T11:41:08.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "CESC.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 22,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s140",
+  "stratum": "tail",
+  "raw": {
+   "title": "Utah drops criminal charges against Kalshi founders after company suspended operations in state",
+   "body": "Co-founders of the prediction market platform were slated to appear in a state district court in December.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/24/utah-drops-charges-against-kalshi-after-it-halted-operations-in-state.html",
+   "publishedAt": "2026-11-24T20:45:57.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 3,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s141",
+  "stratum": "tail",
+  "raw": {
+   "title": "Stock Market Today: Sensex jumps 1,502 points; Nifty gains 1.85%",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZFpJUWhjYlZzLVdEc09JbGdQRGNhdk85bk5pOERWSURZb0ZOM0VOQnRLdUJCcTVuazNiaWpyMmRncjM1cmhoQUN4T3JJWnpvV2k0TjgxaDhhUmFZZHpzMDYwcGkyVkdHcmZWQnNYamxERW1vUDNaNmt1TFh3eWN6aXgyTno4aHZiVUszVXZ1OFFYZzR0Y2JHemhkLWdXMTZVYkI4bFF4WnpVWF9IOWc?oc=5",
+   "publishedAt": "2026-11-25T11:00:25.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s142",
+  "stratum": "tail",
+  "raw": {
+   "title": "Mahanadi Coalfields IPO allotment today: How to check status on KFin Technologies, BSE, NSE",
+   "body": "",
+   "source": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQaUdTOFRGY01sVkdhTGhQTjFGbWVGTU5kZVBqdFhnYWJ1WklyNjRWM3ZPTExMNkttMXpKdmt0UFI0dkJlMTBUWWYwSHU5eXhZYUtIYzV4WmQzRlVTQXJEX2o1WXlFY0V0UzZwTXBBT1V2ZXNERWM4Q182WVRCeFItQmY3eUFkMV80V2Rqc3V4VTFvMGRsVnlfb01xQTlULTQyd2dldmZCVEdya0ZXXzNidnRHTktOVGVhZHh5QUlDalpEWFJBN3pmTC05ZFhXT0FkOVIwdGczZEtTb092TEd0WGZzMGttZVVmOTZhTEhrU1B5Z9IB9wFBVV95cUxPN1RiZ0Y5OThJUmQ1a2prbXN3N0tLUjVQU3EwQ3BMMzJQZW1rMWFtYmVySU5SUUl5SUFlOWlWQkZNcTVhOUFaWlByZXVjdWxuX052NlNKZFlwM215bS05U2tfd1hkRE1mZ1Nqb1cwSmJyV2dRYlNROHQtVWdBeVhZOEhmdXZSQldKRUxVaGk1cFVkYkdBZWpwQkU3b2Z1Nzh6MWMweTBXVkk2bXh5WWZYWHU1UnVVN2k5NV9jZks2eWNSSV9jZy0yMWtkcUJLQ2xhWGN0NUJOeTBwVmpfbUE1azVLR196cTJxekgxN2xCNkQ4SC1Uc3dj?oc=5",
+   "publishedAt": "2026-11-25T06:21:38.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "IPO",
+   "primary": [],
+   "mentioned": [
+    "MAHACOAL.NS",
+    "KFINTECH.NS",
+    "BSE.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 19,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s143",
+  "stratum": "tail",
+  "raw": {
+   "title": "Cars24’s AI venture Deployment Inc. explores $5-20 million external fundraise",
+   "body": "Talks are underway with VCs and existing backers such as SoftBank, Peak XV and DST Global as Cars24 looks to build a higher-margin software stream alongside thin-margin used-car retail.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/companies/cars24-fundraise-ai-venture-deployment-inc-11795956262671.html",
+   "publishedAt": "2026-11-29T14:43:41.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 20,
+   "amountRaw": "20 million",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 15,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s144",
+  "stratum": "tail",
+  "raw": {
+   "title": "Defence stocks rally up to 15%: BEML, Solar Industries, BDL lead gains – Check MOFSL's top picks",
+   "body": "",
+   "source": "Zee Business",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWWU2Skd5ZTV3dEpSTm9zSWp0djQ2WkpmLVh1a2lkZ284Q29XUEMtWHNJRjcxclcwS3VoRTJxUHV0WTdUYTctX3pGZlg0N0ZHSlViRWRiLXgxYVNSSllwbkE5UkFNRWJZQlRuTTdfZHdnODdXYVloTEpCNFpoV2NmemJwSnJ4WWRMUC05OHdkX0p1ZVg5SnBZVnM4N1NwMEpLRG9CWFdCV1RVd3Y2Qmd5Q1lSN2VTbW1TWG1tT3ZuUGxYUUJ1c1dFaUZOSmNac2pQd3RTb0t4NA?oc=5",
+   "publishedAt": "2026-11-27T06:44:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [
+    "BEML.NS",
+    "BDL.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s145",
+  "stratum": "tail",
+  "raw": {
+   "title": "Hindalco, Vedanta, Maan Aluminium shares in focus as industry seeks zero import duty ahead of Budget 2027",
+   "body": "",
+   "source": "AL Circle",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxORzZHTUJMbmotZE9ZLWYzM09OOXVpOV84OHJiT0NNZHluWjNWRXRnRVhxU0RUWU52MGF1RHJCMk85WXFkS3BuQkNhZnZFT29tblkydV9rMmNRZDdjTmQtQmY2TTFNWDdmUEF1TUZrYTVGcVVRWjJYbWFuV1RZSklrd1pSNVczUkJDOWdLcEdGbXFhb2xvZHR6amNEUjM4YmdNVFgwaU4zblRMeGFWQjBFVVJlU2l2UGdBUU5DZG01bThTaHgxVjdWRGdnUGl1WWppc3Z3NmhYRQ?oc=5",
+   "publishedAt": "2026-11-23T08:25:00.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "import duty",
+   "primary": [],
+   "mentioned": [
+    "MAANALU.NS",
+    "HINDALCO.NS",
+    "VEDL.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 15,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s146",
+  "stratum": "tail",
+  "raw": {
+   "title": "India, Netherlands to Deepen Cooperation in Green Energy, Shipbuilding",
+   "body": "",
+   "source": "Construction World",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNeGZPOVg3ZzFZbEtHeFFpM2RyY2ZSMW12ZWhXRjV2cGw3enFmX3VzN3ZBei1QajduSHdPaWt6UmpKZlFFV1R3TnRqM240LUxGNFh4RVhhc3BJVTluQjFRY25KbHlfdDVYdjdDem8zcE1oeDhnU0haa04yRVA1SjZlU1VMY0ROTzZNQm9jM0w2U2J2dktjZENxZUo0LXFrdTE2b3BtX09kSURIVXhmNEJzOGU4RzE0YUNXdm5iVExvSExZRTVRM3FsZ0I0MGVJRDJuMXJ6VFdMX1YyZkNsSHB5ZWlSODNheDYtYVJ6RXlB?oc=5",
+   "publishedAt": "2026-11-28T04:12:38.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s147",
+  "stratum": "tail",
+  "raw": {
+   "title": "Rodic Plans ₹200 Crore AI Fund",
+   "body": "",
+   "source": "India Business Trade",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFA4SkZOTjEtYU53ekNEeEFfM01SN1U3bGRhMlZVTjBYMHR3UHVNdTlxZE5jNkVVeDJxanRzWWdjaEF2UUFTbjM2bllpdnRfcTlTS045eU56dWVNekhqbmE4MzhMbG1CaDFYT0NlSVJabXVzUHk2TDRwOUJHZFM?oc=5",
+   "publishedAt": "2026-11-25T20:14:23.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 22.73,
+   "amountRaw": "₹200 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 8,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s148",
+  "stratum": "tail",
+  "raw": {
+   "title": "News & Editorials 27 November 2026 | UPSC Current Affairs",
+   "body": "",
+   "source": "Drishti IAS",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZVVoNmRzcnNzSlprM0RzdkpZXzFGZGdQSk11dTQwYkJmVWZDOHdRMG94aTdPdjZQSk5Wb1prd2tBVWdLNGlSeHBDM1dTb1BCYlpQMzl3S2QxaERjMHpDZ0dsbkhnQmhNd0VvUzhLTDBFcDg0XzhkOHc1YzRUNHhVQ3FnbkZ4TmNmM25qUlBGWXduR1Ata2ZDUWpqdTlyNjYzMi1tWG5OU1l1aUU?oc=5",
+   "publishedAt": "2026-11-27T13:04:26.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s149",
+  "stratum": "tail",
+  "raw": {
+   "title": "Bangladesh's loss, India's gain: Why Zara and H&M are shifting $254 million in orders",
+   "body": "",
+   "source": "Mathrubhumi English",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNOU1GZVFZeEQtU3V1Y0ZXVmxOSjlZWXZTSkNPSXI1Qm9jUW9saTRlM0xvMU9MWWlxZ290c0Q4QUFGN3htbGZtZlFOak10Nmh0SDlsbDRDTkloOUFqMk5saEFhSDVKaUhqZ1lzSWF5bDBmNVMxYnJKc3JHcU5zSmVwM1Q0dThPSXhqRk82dFVuRlUzVjdVTUMzeHNOVnlJaGpVZU83MWhiWkJjbGNfVUNnZ2VoSHU2RVh4VnRIVjV3WXpnZUJ0NElBQkEweEdrVmdzYkp2RmhKS3ZodDd2cldzdtIB5gFBVV95cUxQSG1oOERZVjNpMHFXSVFfNW81WDJNUi10a3pIMXpFQ21jcTlBazFTY0ttUHBLNnZpd2JpYW04T3BXTjhvR2lLOGdNN01zRGdKTlJJUUg2Nnc2QkRQSjc5MjZ0QzU1MGhjMFdLb2V6QVRwRERZSHFsajVoOGFwU2ZWQ2lqU0RuZmxKR2tydWNESlF2ZVVaVndMUDU5Y0tCVkkxaEsyZEZLV0NDLUtMZ0djN01uUkRSZjg2TEdrWmxhWGdybFB1dGxTWFVTRGpWUmpHeFN3WWdQSEU1UURuV2tpaHU0d0FRZw?oc=5",
+   "publishedAt": "2026-11-27T14:57:08.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 254,
+   "amountRaw": "$254 million",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 17,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s150",
+  "stratum": "tail",
+  "raw": {
+   "title": "Sebi to recast rulebook to fund India's growth: Tuhin Kanta Pandey",
+   "body": "",
+   "source": "Livemint",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPXzRlMVhFMzlVRE1uWUZvejBpdWtKZnRHT1E0ZmktOGsyS0FEcGtEVGVfYW1ic21rNUMtX24xbFdUbTEtbE1jN0JiZDAwYUdHOVFlOGJJQWdEX0xuQlpoTE9yalQxbWNWQ2F3UDRUNEppQkYzLTg2dE5TaEowY0M4aWZqSlBxSDVVYy1HSGl3VElsSE9pM3RGdXktN3p2VC1tTWhIUEN3b0U0TDl4UlVHNjdQYmhGQdIBuwFBVV95cUxNRlBfTWh6Q1hxNllEcklFb2RnQXdfalRRS2ExemNGeXl6cmdpMjlzREtHUmZFZ01hWWZxS21EcHZWcjRjZndicjF3MnpaZG9HUU1Ccmt2VHU0Z2JEOWtHbFA4NXZ4NHI2azlBUTQ4d21ZNlZkdTVTNHF1dktsTlhiU3h1dzZIRnlyUUlUaEZUb1locmpUZWJycnZrNXNXVkhJOS0tRGtTamUyZGpYbjJKYldmWXFqSFkyWnVj?oc=5",
+   "publishedAt": "2026-11-27T16:48:42.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s151",
+  "stratum": "tail",
+  "raw": {
+   "title": "Government extends free travel for Chakra series gallantry awardees in all trains including Vande Bharat | India News",
+   "body": "",
+   "source": "Hindustan Times",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQOEtCYTk3VWdZNUJZZ2xheWN3LTNMM3pXLWhjLTNCTTVHTXlENkU1bzV4S1ZYczNmMlB1S0l1aHVmN3FvdEg2XzdaNkpVRFlKQkJ0Wms5UjFQdVVVVDFic2wwdlVpMm5YRGRhR3llVUlzUnA0dFl2TGxST0hxVW50Y0QwSHJZc3BMWUlRVW9FNWVjYWRkR3ExUGhONzEzc2xzanNQd3VraDVCX0J1eTBsX3gtSmF4Q1JZdmJ4WFVBd050U192eDVEUGJtMlRYNnBPbzFBbDJUOWxHb3Y2RkVoZEw5cmc2V2FQR1FrNmNrd2g4MThuX0lXc09Hc9IBgAJBVV95cUxNTC1rQUM2WUJtQkx1alROYm4wbU9halp5TW54dzh5NHlkUWlpSVh5b2dzSHdpc1lwTEc2RmhyT2pnNkxLSF84S3B2R3pnbml2d2YwX1JJeGZESTVyVWxROTZzLXJXOXd1MEowWTZkV1ZvMTZBSEdTTjRHT1RxTnZUMXBCMC10U0NCY3VhbHZjRkZaQ0NlR2Q4SWZkOWY3Q3JaSThvRXZRWVUzMG5ySG5CNGFrbzNGaTNLeHpwa3cyMmZmQlVYS2lwdGQ2a2htcTNDbVJDMHRMYm5QMjNQMGlWZmx0blozWFBZeG1YM3k5ZjdvalFkNG5fN3FqWU8tS1lr?oc=5",
+   "publishedAt": "2026-11-25T15:56:23.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s152",
+  "stratum": "tail",
+  "raw": {
+   "title": "Can your ULIP survive a 30% market crash? A 10-year risk and taxation analysis",
+   "body": "A ULIP plan merges life insurance with investments linked to market trends, presenting certain vulnerabilities. It’s vital for investors to scrutinize their selection of funds and allocation strategies to achieve optimal returns. The impact of fees, including fund management and mortality costs, can heavily sway the performance of ULIPs. Understanding the tax implications is key for robust financi",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/industry/banking/finance/can-your-ulip-survive-a-30-market-crash-a-10-year-risk-and-taxation-analysis/articleshow/136214855.cms",
+   "publishedAt": "2026-11-27T08:29:19.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s153",
+  "stratum": "tail",
+  "raw": {
+   "title": "Retail sector witnessed positive growth trends in festival season led by jewellery segment: RAI report",
+   "body": "Tier-3 cities recorded higher growth in categories such as fashion and lifestyle, as well as general retail and grocery",
+   "source": "BusinessLine",
+   "url": "https://www.thehindubusinessline.com/companies/retail-sector-witnessed-positive-growth-trends-in-festival-season-led-by-jewellery-segment-rai-report/article71751621.ece",
+   "publishedAt": "2026-11-27T15:06:28.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s154",
+  "stratum": "tail",
+  "raw": {
+   "title": "India’s data centre infrastructure funding zooms 11-fold in 2026; Nxtra corners more than 55%",
+   "body": "",
+   "source": "ET Infra",
+   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOb0pLekV4a0UzU0FlREVlSUFOR1NUR3d3T3VEUmJzNk1UYklNRl9DUnBmRlV3WHlET1VsVGs4WjRBMjVoU3VUV3pVT2h5N3VZUmRYVjgza3VxcTJoR3lqR0tuU2NMTjVldGxFMVVWdUVuYXYwT0NWWFVSZ0FuV2prNlc3RmRCc0ZkdWNkeTRKQUV5LTNGM3NmNnkwajh5bXBkdjY4UHpZb2U4SkhjY3NOUnhvOGVmWkFPSjBTVl9PTHotcDFZX0ZRUy01WG9LTWJsQlJWeFV1X2tfS2ZtaEhaUHA2WjdUMG41T0JBdlhBeXhZRS02eGJQUmZfeWd2d9IBgwJBVV95cUxOMVFuc3o1OE1Ud19lcExabGc4OFhuaTU5bVNoYlhuX2dvXzJNdTMwZHJmNEtuMkhNWTNBMTd5MTdyYllzazZIM0I4YkdBUHQzdG1VTmxVRTkwN1EtQXN4SzJEQmphYkhhZVVpM3VSS1hIOHZDdkNIcTJMend3OUxlLUlYUGEtMWNlaWNMZDZWQzNYX2c1bDV6V0U1d1RzTHBONDQyOGlqMlc1T2ZSZGt3eUtvaXhlRFlVUTRtamNnaHlWYUhiZEp2aEFoSjlZcS14ZUJCTHI3aTkzVklqaHpTLW10dlBxX1BvZVFOTG1YOXhKdmo3WlRtdmRmV0lRdWJmZFNv?oc=5",
+   "publishedAt": "2026-11-27T00:25:50.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s155",
+  "stratum": "tail",
+  "raw": {
+   "title": "Tata Power (NSEI:TATAPOWER) Stock Forecast & Analyst Predictions",
+   "body": "",
+   "source": "Simply Wall St",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTXk5eDFuVkhWQ19meXdTMUxxQ2s4VHZaaFdySVktV2xCMVJOTG9kZ3B4alA1VEtSc1FwN0JGX2xtNk1UTjRSdFJEQlVoQWhMZFVJX1dlcEp4WlNCMnZVWlJkWm1Jd0F3QXZuY200azFneER6N2FWbmlCTUlaSjlMcEZPbHN2OUk?oc=5",
+   "publishedAt": "2026-11-26T08:00:00.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "TATAPOWER.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 21,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s156",
+  "stratum": "tail",
+  "raw": {
+   "title": "Fadnavis Invites German Firms to Invest in Maharashtra R&D",
+   "body": "",
+   "source": "Rediff MoneyWiz",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTXYxMmhUOHhQS19ZZFFBR0YxZ3BkTVE4UmJLcVJTNERMbTdzS3hyRzFhaVVyVkZiQ3pQc08zb2s3ODdDbUdfb1lJcko2aWZ5azNoMmtKcmFzU1VGenlHcFNMbVhYdVpzNWpnUnNNQk53bmp0SkJhSjFGSjFWWldvQ3VlWWNnMURlcU9rQ1h5T3h3VE1iaVVKS2s4Wk5iaVFJaHFhcFQ5clNORzhRMlo00gG0AUFVX3lxTE5rSHB0VXl1X3dESElHQXVEVm9vNGpMM2ZyUTZJM3BHNzlUZUNtb2lmQk5SN2dlaFhlenU3RU9wcnd2SXRLYTJLSmJoTWhBT09yRjZWalhPN0tkOGtvOEtMM3BNUEpFQ2EwSXpfeThlMC1OX1RtY2tvanpqUnpoQW5FWUp5UDBrQjJpRWZKVk9YWG92NmNiaFAzSXd3V1N3NE9NeWNraTM4dzBPTDlja2hRYkhLOQ?oc=5",
+   "publishedAt": "2026-11-27T10:50:02.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s157",
+  "stratum": "tail",
+  "raw": {
+   "title": "Dell stock soars 21% ahead of earnings as Nvidia (NVDA) rally fuels AI boom: What to expect from Tuesday’s",
+   "body": "",
+   "source": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOTXU4dU0wVDIwYnduZE5sSm56MkFXV2pnb2JNLVBlcjg5M3hvVzdhVjM3UkdWM2N2N2ktZGZLcmlmX0JEVXFRbkVYdWU3a0RqSGprLVZGMExCTGhlYi1XeWJ6dFpPRjlhWmkyc0RPY2dvVF9MQjFQdDN6V0pYcEcxX05RcVo0SzF4RjBrQ3pDcHNUdUhFV1pQWXlKUlFETmFCRHhQSEkzUFh2N3J4YWpBUWUwcS1TTU01Ujlkc19fWHRkMGduZWJfWndhdXRfMzRzZUZTeUZsLW9TZElnc25DQm90ZGNSUll3clhPa2FFc3YweVdGZ3hXYWdFLUNuVTdJME55U0l6TkJ0X1NBeWfSAZMCQVVfeXFMTlkwaUF4WXZkRGxVVW4taVVzNDNoalRNTUV2TVVucHBJRmR2UzZwenVHOV9Dak1BU0VjT2dPUV9QZGFwdEk1Q2RLbHhyUDQxR0tPaXdfdENETmNVNEg3aGZUbEh2THpHTnExSnNSMXo0WUV4RkV5M1lzMmN3SDh3dXJyUUhiSHBzRWhkVjI5VVk4ZkpwOHJTS0xqb2xreDRHaDhUSlBjU2hIcDU0dXpHeklSM1VoSC1zLVJVWjA0UjFLNDhQdzhONENSd1JONUZ6WDBsak94M3A2cmJWbVhmTWN6ZjJ6SVJCQ2E1dG9McmZqMFlrcnJDaHRST3I5ZnFQSWtpRkdzUE9UZzFLbC1GWTByRFk?oc=5",
+   "publishedAt": "2026-11-23T19:20:57.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "NVDA"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 17,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s158",
+  "stratum": "tail",
+  "raw": {
+   "title": "FMCG giants rework familiar snacks for new occasions, but face a repeat-buying test",
+   "body": "From  ₹10 protein bites to at-home snacking kits, companies are stretching familiar brands into new formats as core categories mature. But higher input and packaging costs, and thinner repeat purchases, will test whether early trials turn into lasting growth.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/industry/retail/fmcg-giants-rework-familiar-snacks-for-new-occasions-but-face-a-repeat-buying-test-11795682908072.html",
+   "publishedAt": "2026-11-27T00:31:11.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s159",
+  "stratum": "tail",
+  "raw": {
+   "title": "Centre pushes states on battery storage, discom reforms",
+   "body": "",
+   "source": "The Financial Express",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPRzQ5S3dyX0gwZjAwSnprNlM4ZXZUUU1hTy1Jc1E5NzhDWnFQdnRhMV9adXZ5MWw5cU1jd0pXcmtrQjZaNVlvVjlURE9SNDRHYmdhWVNhLVVLZldVcHVwVzJtX042SUd5V2k5LWpQaWhNS0cxd0o4TEI3ejR0WkxBNXU0TjRtU3Z4UnBUOVduOUVTNW1Mbzh5bVlac29EWmNPV1h3c3V3cEwxUi11TUNqWlZ4TE92d05wTDN6SkxWZy16V0lhQ05IUExIV2pqLXfSAdYBQVVfeXFMTWN2WUlRNHAyTVVMTGk3Sm96alJsaUxuOWJYVnQyMk5nVkd1eE9obEd3UmRUMTJCdUNDaWEyc191c0UwTmp4Yk9MdkJqT3pPWmlMUjNmQ1ZNQU10aE5Lb05kZXd5c2FvZkdpaTZIT1JNSU1raklpbVN1NUNHUE96REpSeWozQmcyZWR4M0ZnYWswSUVzZmpKN0djWWRMeDllU24wOW1NbGJGTFdrcWNrUHJvM1J2b2tDVmM4T2ZNeDJYOVo0a1MzUlhnZ0JOTTlxdHlvemJQUQ?oc=5",
+   "publishedAt": "2026-11-27T14:14:04.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s160",
+  "stratum": "tail",
+  "raw": {
+   "title": "Drone enters Moldova's airspace near Crocmaz",
+   "body": "",
+   "source": "Moldova 1",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1Cb1NoSlBiVXZvV0hma3oxYzBmZjZ6eERHamRpRHRlRUJsQkd1VGdKMk0tTklWc0NuRmR6aDRJRVFSY2RSeWtaNGJHeTBlSzVCd0t3VFpsWW9wbWpPcFFkTEFCSmVabDRPU0MxN1Q4VWpUSnRxMEZ3TzhURnc?oc=5",
+   "publishedAt": "2026-11-28T17:55:17.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s161",
+  "stratum": "tail",
+  "raw": {
+   "title": "Stock markets snap 2-day rally; Sensex, Nifty end in red amid profit booking",
+   "body": "",
+   "source": "DD India",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcmFfcWhyazUycEdmZXNJU1BGalg5dEZMSENiVEtIeHRZRHNPemxOb19OQUpLZXNXS05qZW9uNDVMMUZUYzVrX0NfTVAzclZhRGlfRWM1a1h6VVVmNTgzaWZTUXJlc1dIVXRNTUZReFZrNExuNFdDVVoxWW44WXFnNzh2d0NHYUlBZ3lrNi1jNWVmTkFvWnd6WmZMdGZHUTBlMmUtby04TTI?oc=5",
+   "publishedAt": "2026-11-27T10:52:00.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s162",
+  "stratum": "tail",
+  "raw": {
+   "title": "Apple to expand India retail presence with first Hyderabad store on Dec 10",
+   "body": "",
+   "source": "Business Standard",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMHpTTnAzR2tGNVVNZ1VHM0x1ZHg3aV9aU1hnbG5oMjF1dVdWSWYxS091SnFRVVF1eFlfd3F5UG9rLUVpekdCWXJLRS1MYnlNQURmc0F6ck1RU05IX0ZSeWctOVg1SlV1M2ZCTlJidHpqNlFncC1GODVRZXllaDFvRjgzNjJySVd5UDZJYnd1YTZSZHExb21NaVM3ZDk0V3VqSm15RlRGWEo0WFhwWDlQek85d2xEbG1HRDNWUm53VXFoa3hlTWd4QjBoUUlucXBPZmhWcHVPONIB3AFBVV95cUxOYXpXdmNLV3dXUVdrZnJlTEVwWUdLMmFPRVZfMkZmbWd2VFRtTDlVNjNPVjFMUVFCYm1SelFHbk9ySkh3ODlCcVhYWGMySG4wUWgtWHV2VmFYUU15NnR3dnhMVU5vT09OQ2xnWF9kX3d2MFpZbEdLYklsNFV4UGQtbFptLVRRMm5jYm1BckFtZXlNRnJXX0VwUDVsUHU2TVg0Zy1IWnFhQ1E1bkQ3LVB4cWJVRjVMNllyYjBZMVRIR01fWUJ4QWh4VXMzUDlRcUpoTDgxV0NlZU1HMS1G?oc=5",
+   "publishedAt": "2026-11-26T05:02:14.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "AAPL"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 30,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s163",
+  "stratum": "tail",
+  "raw": {
+   "title": "India orders tougher surveillance of packaged water, scrutiny set to cover PepsiCo, Coca-Cola",
+   "body": "",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOWGpnUFlKQjNQWFVLc2puYVVuczBUMGxBUzh6WGtQZzBKQjY4bkJmSnBIV2I4dEhzS1JaRjd2LUhVNVN3MFJPamRNd3NCWUJHWWIwQXIxWUN1NDZ5XzhpWUxjQk9tRTJKbWJJdnpobHFTREIzUFhJdF92bWM1LUM0ZkdLWmVHenVOVXVXRmRRZGZNcjVDdXhrZUlQQmRsNkpZdmVlQmYxSzlYVlNOR2VhRW15Q1FYcWF1UDYwaVRpYWlaZkIxZ0hkcS1laUFDUjRpOWt2TUdsWEJDVFpKZVpxa2theW00dUE?oc=5",
+   "publishedAt": "2026-11-27T08:00:00.000Z",
+   "sector": null,
+   "trust": 0.85
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 5,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s164",
+  "stratum": "tail",
+  "raw": {
+   "title": "Experts poll: Majority feels RBI to tighten repo by 25 bps, some expect 50 bps hike",
+   "body": "The Reserve Bank of India is anticipated to announce a 25 basis points increase in the repo rate. This decision is expected to be made during the monetary policy review from December 2 to December 4. Economists predict that inflationary pressures will lead the RBI to maintain a hawkish approach. In addition, upward revisions to inflation and GDP growth forecasts are likely to occur.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/news/economy/policy/experts-poll-majority-feels-rbi-to-tighten-repo-by-25-bps-some-expect-50-bps-hike/articleshow/136265066.cms",
+   "publishedAt": "2026-11-29T11:09:40.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "RBI to tighten",
+   "primary": [],
+   "mentioned": [
+    "BANKINDIA.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 24,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s165",
+  "stratum": "tail",
+  "raw": {
+   "title": "India says VW's claim rivals import car parts the same way is 'misleading'",
+   "body": "",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOd182djZhaFA2MWVpRUFITnZuUlBvZldRT0RzZXhpZ1hhMHRVOHB1Zy1tSkgxZDNHcVhHYzJTamZKM2dsV1JvSmQ2MmZseTl4NkZ6WG5GX2MxZUNhUDMwRGtDQVJWN3MyM2FYQzFKX3RERGNqSnBiU0RDNThjQmVvRW5WdTZUU001bGlHNTFVUUcyMTgtcmtjNXlwWWhyaHRRSlg3QzlaQm5iQ2c0RndCelpvNWV4Zw?oc=5",
+   "publishedAt": "2026-11-29T07:29:00.000Z",
+   "sector": null,
+   "trust": 0.85
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 5,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s166",
+  "stratum": "tail",
+  "raw": {
+   "title": "OPEC+ set to keep oil production targets steady: Report",
+   "body": "OPEC+ is expected to maintain its production targets for Q1 2027, despite complexities arising from conflicting member production estimates and the ongoing Iran conflict. As the group reassesses its capacity data, some members voice their concerns over the initial findings. Analysts foresee a potential global oil surplus next year, increasing pressure on OPEC+, further complicated by recent exits ",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/markets/commodities/opec-set-to-keep-oil-production-targets-steady-report/articleshow/136232084.cms",
+   "publishedAt": "2026-11-27T18:46:42.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s167",
+  "stratum": "tail",
+  "raw": {
+   "title": "Nasdaq 23/5 trading: What it is? How it works? New schedule, 1-hour pause",
+   "body": "Nasdaq 23/5 trading: Alongside the existing premarket and after-hours sessions, US stock markets will have just a one-hour daily trading break, between 8 pm and 9 pm ET.",
+   "source": "what does it mean for Indian and US investor",
+   "url": "https://www.livemint.com/market/stock-market-news/nasdaq-23-5-trading-what-it-is-how-it-works-new-schedule-1-hour-pause-what-does-it-mean-for-indian-and-us-investor-11795948404645.html",
+   "publishedAt": "2026-11-29T11:35:51.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s168",
+  "stratum": "tail",
+  "raw": {
+   "title": "3 PSU Stocks With the Strongest Order Book to Revenue Ratio",
+   "body": "",
+   "source": "Univest",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONnlvQVVPeHg5UHFsTDk5cnpyanVIa19lcU1fRTZDNkFVYmVqbTYzTjkwcjNnRTBWREZzUS1NQW5SWHMwaFBITkhTZl9WVkltM0pwR0JwS1pJQWVtUDJYQTl3ZVkzLU9QM3hCQmdSai1VcXNBemF1dmc4RUFSQ3liNQ?oc=5",
+   "publishedAt": "2026-11-23T08:00:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s169",
+  "stratum": "tail",
+  "raw": {
+   "title": "Top 3 Debt Free FMCG Stocks to Watch in 2027: HUL, Bajaj Consumer and Emami",
+   "body": "",
+   "source": "Univest",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xeFFoX1hwSkdSSUZrcE82Z3pVMVVaTWppUTIxblZhNmFRa2RCSkxfSEpJZ1hreGdPazVSLWhHcEl0SjFna1haSFdiSE9UOGE5ZldXOWZjUlVWcmlDZk5RemtHN0RCU1l3QUhTTncwNXE?oc=5",
+   "publishedAt": "2026-11-26T04:55:00.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [
+    "HINDUNILVR.NS",
+    "EMAMILTD.NS"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": true,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s170",
+  "stratum": "tail",
+  "raw": {
+   "title": "Trading gold and silver? SEBI’s December 1 rule could change how much money you need",
+   "body": "",
+   "source": "Livemint",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOQlBWRks1bG1nVndVMkljYVVlR1JKSnJUZHBFSURNMjJyc1pSZXg5OGx3UmxOYkNsS3llaVRBV2thcWZEVzB5NDNkUUFEY0ZKSHh2THlTMjhjZ19XZDNHcUxDeU1BdWkyYnZublFKaHFYeUpucUVESFJvQllzTkZrWFBJX05YRzlRcjNjdTllS0dEZlRnTUp0cnZqQWJiS1FyY0c1aDlkZDl6SS1FYVF6US1mdHhUSllqTklyNXB0ZlowYkpNZVpvRmg4Y3FyZnfSAdQBQVVfeXFMTUp5Q2F3emx1MXhFSFZTU0tHMzlidzM1b24zNC14OHRFbWl5TjRpX2RFbXE2S3k0cWJFWjBQQVpOZTU2d1JHTGY0emtrMENCZkVLQUxzVlFGXzZ5S2xHcjhkQ3UxZm5QYWt6TGlrMERKal9HWkVGWXkwMGs2clZTZl9Cb1d3RE1LNmZKT3VYMks5b3VmclF3RURiMkdJWFlwdXJUanNRaklpMFZYSVFGUmZibmh6YktRNExwYWJ0bzYxY1ZPazZZcjA0MlRrcWR3cHRfZ3k?oc=5",
+   "publishedAt": "2026-11-29T12:43:49.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s171",
+  "stratum": "tail",
+  "raw": {
+   "title": "India approves $1.2 billion incentive plan for critical building equipment",
+   "body": "",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOM1ZXRGNLcjV2S0VEMXlyR01uQVItbGNPc1B3Y1lGaEhyM2F0LWtOZG9RZG5nbVI3TjlMc3p5d3Ewd0ljdjlWY0l2SHJFa0ozazVQS2h2N1RoRTYyU1dpSEhhcVg4enh3RmhiSG5IU0ROV2VKT052RUFibjg2aXh0NVVvcEZUUmFfaERRc1E3SHpVWkk2eGtYUkxsZFgycklmeTdXWEtyVjhoTlE1cl8tamhMN1Z0S3U2eVg0U3M4UnhqSmQwWHJuZw?oc=5",
+   "publishedAt": "2026-11-25T11:39:55.000Z",
+   "sector": null,
+   "trust": 0.85
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 1200,
+   "amountRaw": "$1.2 billion",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 20,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s172",
+  "stratum": "tail",
+  "raw": {
+   "title": "Power challenges could persist for two years – Energy Analyst",
+   "body": "",
+   "source": "MyJoyOnline",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUENHRmU1ZEEteUIwMjNKYWdPczZTSFMwOFR5WFkwaGN4aHh5ZnMtbF9wcXhlZkprNkZobWkyOF9xWWRyZ0VvM0F5YzFybndkUzBJWVZxaVFRQk45UGRpaVItUEt2bFhZQUozMGZWV0Z3eWU5bjJDMWZwVXlweXhqbFE5YnQ2SUlmOTZER0Vwa05mRXVXeHdGM2hXR3Q2ckxDTHc?oc=5",
+   "publishedAt": "2026-11-28T12:30:41.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s173",
+  "stratum": "tail",
+  "raw": {
+   "title": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
+   "body": "Berkshire Hathaway's PacifiCorp and attorneys for thousands of plaintiffs are welcoming a decision by Oregon's Supreme Court to widen its review of a 2023 lower court trial in which a jury awarded more than one billion in damages over four wildfires in 2020.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/28/berkshire-utility-wildfire-claims.html",
+   "publishedAt": "2026-11-28T13:46:46.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s174",
+  "stratum": "tail",
+  "raw": {
+   "title": "Is Aeroflex Industries’ Data Centre Business an Investor Trap?",
+   "body": "",
+   "source": "Trade Brains",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOejhibG9xc3dqRkZkdXlpSTZpeWk0NGtRbXBWaWlXWERHdW5oVEJWaGI0bXpEZS1GT2cxTXZNREV0NmZ0bGVtbTByNWZlb25uQWNvQUsxOW82ZXVDQlRGcDNkbmNBTXZ4cDRkSkN4NG1oRVl5eDNVYUFoVGR4ZTBvZndDLUZqVGNkV3VYSHR5ajZ5MlJNb0YtVkFZb0lBdWhMQXVrUWFRNS14OWs?oc=5",
+   "publishedAt": "2026-11-29T06:30:37.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "AEROFLEX.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 22,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s175",
+  "stratum": "tail",
+  "raw": {
+   "title": "RBI accepts ₹8,003 crore of state bonds in its first switch auction",
+   "body": "Tamil Nadu accounted for the largest share of accepted securities, while limited availability of eligible state bonds with banks constrained participation in the auction.",
+   "source": "Business Standard",
+   "url": "https://www.business-standard.com/economy/news/rbi-accepts-8-003-crore-of-state-bonds-in-its-first-switch-auction-126112601198_1.html",
+   "publishedAt": "2026-11-26T13:33:12.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 909.43,
+   "amountRaw": "₹8,003 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 24,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s176",
+  "stratum": "tail",
+  "raw": {
+   "title": "Participatory notes gain ground as foreign investors hedge India bets",
+   "body": "",
+   "source": "Business Standard",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNZG1mS21xbHFLR2xrc243UGx0RE5zOHVWZkswZGtMX0tTU251WU81bjNVbE9tWDZXaWdTOERwSUNkblR3cDhKTWNqdXJjNzVGWVhWMFYySUFTZTVJQTNFUl9zdDFDZHFkdmFtS0d0cHFlUUJTd1NkcFh3Ny1fOTE3cDNDUEdDTUtYRkUzX2NhQzlJeUtLMVRKQjRZcGQ4MjVYQWktVU15MEhXaTdGTnZiaGpWLTdHdU5WMDZnU2Zzb1VmVkp1QzMwVjdBckNGbFVzNVHSAdcBQVVfeXFMUE9wV1RiTEtCcE9zb2Eyc182UXFXcEZtU3BISGtmbGp4NHEzNG5KU29rSXV3bHpUUGxvcUhDSW1QREpRSm42SzhZaGs0RWJwRzNBc0F5S2xfWGlqcXhaR1NEdWt4c3E3OGxIcDExaDByVk4yOHZtcDhXRG40dV9uSGlkYUZtUWJjTVlsOHFkUlFRYTlWZnhydWhLNlg1em10UThvd0V2WXNnb25fd1hyNHJwZFRiUG5tTmh6UFNIbURhcG15ZkxxUnpRQTBrd3BWY01WZXBHeEk?oc=5",
+   "publishedAt": "2026-11-26T17:29:36.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s177",
+  "stratum": "tail",
+  "raw": {
+   "title": "Nordex receives 133 MW turbine order for Romanian wind farm",
+   "body": "",
+   "source": "Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQanFVNm5JZ2NENFUtdmdaTnVBY0JCY2pUdTVhWjV5ODFxMFNjNWhTcEVaLWNoLVdXV2tlNmlFTDVId3pyUzZlVTVHeE5UUU5BODV0NWFsb0Y0aHc1cjU0bGNaRkdXSFBxR1pMTmktU25nY3JIbzY0XzM5eXhHS2hWY2pxQ3U2ci1QVHJmZnJJbk5FTndZNHBHa0x1SnRDUXRaelg4RXNaT09jSElENnlsOUttTzdubXF5UUY3Z0h3?oc=5",
+   "publishedAt": "2026-11-24T08:07:57.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "order-win",
+   "trigger": "receives 133 MW turbine order",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": "Romanian",
+   "isRoundup": false,
+   "materiality": 25,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s178",
+  "stratum": "tail",
+  "raw": {
+   "title": "West Bengal's Infrastructure Moment: Can Centre–State Cooperation Transform Eastern India?",
+   "body": "",
+   "source": "IBG News",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPR29HVHZoaExEQ2J3bFA2ZVNxRXpoX0pJOFlMRE5iOEVIR3kwcTdRRUNRN1JlUnZha0g1NktwdEV0SjVMb1U0Nmx0S04wenBGMEFEelpSdG1qdzY5ZlY2U280RlVrNml6Z1ZCSUlHN01EVk5zWTlaSDI5clB4SDc4Ml84X3FvaHJ1aUtJTHRlVkQtNC1nSVR0V3lWc2tNa2J4X2FVaGUtY2Y2UF9VYkExaHN2WmQ2NUVBdUxv?oc=5",
+   "publishedAt": "2026-11-27T05:20:32.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s179",
+  "stratum": "tail",
+  "raw": {
+   "title": "PNB Shares in Focus Today After Bank Signs MoU With Deutsche Bank for Acquisition Financing",
+   "body": "",
+   "source": "Kotak Neo",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOeF9oenlrSEk3M1B5ZXJMR3N0TXBldFg5YU5FVnlfOTlfRmlKWGNfTnBoRGhaVmp6c0FJSGt6eHpucFJXMEhDcHp1UzI2cF93RG4wRXB6UGJrRjZDbXg3aXB2WDVQdzdTMEw1dURwbTZSZHoyV0NXRXJmODVkUDRhWDY2OHZqYkpLOVAxRVhkRFMwdU9LWmF0ckdrMTNlS1FxbnpDN0doaUdUbVZlRHN3c1FhbXA3bkNCYTJVZFM2OEJaTWJxaVk2cHp3?oc=5",
+   "publishedAt": "2026-11-26T05:09:52.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "PNB.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 20,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s180",
+  "stratum": "tail",
+  "raw": {
+   "title": "State awards contract to build major new transmission link, from old coal to new energy",
+   "body": "",
+   "source": "Renew Economy",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS0NfZjZUZ21mWjk3dGJ1UzJXc2x3QXA5M3JIdzNtaHE0VjJsVU1EWW1CVFpfbzZIcUlWOGxmc3F6ZU5hdFpzT3pPelVELXRNX1dGYnY2R0t0WTk1U2NvUmtBdlpsRU02S3dhcThTcU5Md0tqbUs4cERibEd5STZQQjZ0bkhWcHFwaXR2WVFzbktUajBGRG5EZi0xYW5IeFhiX3c4NnpOYmhKUUhjSV9HLTVOVVp6UdIBuwFBVV95cUxNRjA2YlJwa3ppQS0yUXpkV1RoMTFhTVBJN1VtODg5ZE4yNFFXZWV3VllFOW4tVkoyc2MxWnBteWxoSUJsMGVYOTc2MXZKbmQ4eUFmek9kR3Z2dUN0Y1p3eGdGZVBqNExnX2tGUTBHMkNyZmZNT2g3ZUtVeXNVLUhPbkUtWUVrZThNMWQ2Umt4QmVsNFVWeEt2NjZNLU9Va1lRR2V6YlE2WGNrcE1OUFFGdDZ5NG1OX0I3ZUZV?oc=5",
+   "publishedAt": "2026-11-23T04:03:58.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s181",
+  "stratum": "tail",
+  "raw": {
+   "title": "STMicroelectronics introduces long-range FlightSense ToF sensor",
+   "body": "",
+   "source": "Manufacturing Today India",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5qREM2ZFFlaHBHZ3pnZzI3N1hEaW8tbGduRDhNWVBtdHlSS3hjUmE4VmRMQTl2Ylg3Z2sxSFZQOXBtSkJyakFDSWJYZGhvS3RGTGY1SzQ0VWxjY3djc0tfdGpsb1dBeUZtLUxESFBmdHgyUGt1MG51dg?oc=5",
+   "publishedAt": "2026-11-27T11:38:45.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "product",
+   "trigger": "introduces long-range",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 14,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s182",
+  "stratum": "tail",
+  "raw": {
+   "title": "Vande Bharat serves vada with a metal bolt hidden inside as complimentary snack, passenger travelling on B",
+   "body": "",
+   "source": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxQTmQ2QlgtLXlUVWhubDhFb29DeHZyNGpZbWlyQVVjVm00SGRKMnZtYlJtRkI0aExEdWppcGZnVmhrNFc0dHNGYzJRZGNTbE1yblVhUV9MOXZsNW8xdlNrZlh4VDR0amxldjIwN3NTQ3FOUWZITy04WHBXMWlzdjBJNjM3cGRlb3NSekdYVHZFc3cxc2JNLVhic2VrTUQ0UFZnXy1YRXNoQkNJcE1nX1FYNWZXRm5CazJTZHNqZnA2LXdSNElRQXJRaThhZU1zQTlqTWRRcHlNbTc3d1o0VnRReVpPdWpvZXlkX3dNZERXd2FVZ2dNb0p2MXV1TloyZThCa0VsQm1hVkZvZkxFYm4ycndvRUNMQjUwM20yRUFhcGM4bmRhdVFCR0g5V3RMZDZfcFl4QWUteTd3eXNPNnVlTGZBSGxMZE0wZS1XT3g0VnNBRmhsZUotR0VWb3dKd9IB4wJBVV95cUxNa1dkYTBZUG5GMWI0S1pBYy0tUWlwb2g2bDlvR2paX2RfM1k4ZDZxOEdOZlQ2WlpaYnhCTXd1Z2VfQV8ta1NzSXdXbENCSERUTF9FemJXR0dBanB2X0ZJVS1RcFduLThPYTNSVjUyMUJZQV9ZeHBIVmpGYVRRNjV0VzNlRmZOZG04MVVJTkNVR0o5M2FMRzJjX3hlMmpDc2RId0dPLW1VcWt4YXhjYjQ5YVR2aFlQeEJ0WTVTbzFmZjB3UENZcVB3U1o3SzZlVmFlSk1MTG9zX0x2NlVlUjdoQkZLa0ZwVGFDMS1BTy1vRkdxaTRzbk5mTExEVHBSbzI1LWRtSjdoTnBVT3pmTzE5OVB2QzRnWDFDR0dJMFRyM0V3ZE0yUWgyUVVybzBVV29zb3Bqb1lHdXZESG1SZEtuWW11SXFzTmhWcnZYN1pTRnMzVUcxdWJrakFMVXotZTR4Mnk0?oc=5",
+   "publishedAt": "2026-11-29T02:48:18.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s183",
+  "stratum": "tail",
+  "raw": {
+   "title": "Robotic surgery: How much will your health insurance policy actually pay?",
+   "body": "",
+   "source": "Business Standard",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNMmt0NDVUeVNJVDFVNXdJa0JBb0IxaG91dThsSTN2OE80S0pHd2dNTFR6a1dqQ2lnd2dWbUd2OVYyanlsZlVvSUVmT25oTWlfMkVTZGxkOUY5QjB5OXROVFdCUXlKb0o4cmdWVTJ0dmtXampFRzdBcTVZZWFvWGFKbHdWTmZLVzlzWmxhQWZmX3FnZUVDN25TS3JoVElLenRGNnBnT0kySmNjTHdmS0RyUTZzZlBqWWlzQ01TUG9qUHhzZjJFRHpkd3UwdW1VVm1EYnRRVWMyNzBqbDRrSWhzTzZUZDDSAeoBQVVfeXFMTmFyLXF4VVF1ZkhyV2dtSEFGVUtCSzNISW5xaF9JV3ZYMnMzWnA1S1RNSDdyczlOZklNWW9hZkxpME1KY1dLUFNRS2ZvajVRQmdiU2Q5QzhjOGtMbzhDZjVBWi0xaEh0bWV6LURaZ3ZEbDFTWV9KOE5zdXk1ZGxiX1lGWXBfTkdYSTA0YjdwdmxjZXZzUWk3OHk1RUpBaW15RXBkcE1XRWxrTXR6Mjh5azc1eTlXQ3h1VDZxOHVCMDlENlhXLXFGUjl4T3puWFp0a1RpN1loQmdncEtjbHlCdUYxRFA1NjlwRjF3?oc=5",
+   "publishedAt": "2026-11-26T17:19:20.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s184",
+  "stratum": "tail",
+  "raw": {
+   "title": "Gold price prediction: Another crash ahead? What investors should expect ahead of US Fed meeting | Experts' views",
+   "body": "Gold price prediction: According to market experts, the Federal Reserve's interest rate decision and commentary on the future policy trajectory will be key triggers for gold prices.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/market/commodities/gold-price-prediction-another-crash-ahead-what-investors-should-expect-ahead-of-us-fed-meeting-experts-views-11795934849924.html",
+   "publishedAt": "2026-11-29T07:31:19.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s185",
+  "stratum": "tail",
+  "raw": {
+   "title": "Tata Sons files caveats in Bombay HC, SC ahead of November 30 board meet",
+   "body": "The precautionary legal move comes after the Bombay High Court declined to grant interim relief to Tata Trusts, allowing the November 30 board meeting to proceed as scheduled",
+   "source": "Business Standard",
+   "url": "https://www.business-standard.com/companies/news/tata-sons-caveat-bombay-high-court-supreme-court-tata-trusts-board-meeting-126112800254_1.html",
+   "publishedAt": "2026-11-28T06:26:24.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "legal",
+   "trigger": "HC",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 32,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s186",
+  "stratum": "tail",
+  "raw": {
+   "title": "Finance minister Nirmala Sitharaman holds 11th pre-Budget consultation with R&D, education experts",
+   "body": "Union Finance Minister Nirmala Sitharaman chaired the 11th pre-Budget consultation focused on research and education. This meeting was part of the preparations for the upcoming Union Budget 2027-28. Notably, significant allocations were made in the previous Budget for research, innovation and higher education. Earlier, another meeting was held with health and social sector experts for the same pur",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/news/economy/policy/finance-minister-nirmala-sitharaman-holds-11th-pre-budget-consultation-with-rd-education-experts/articleshow/136101742.cms",
+   "publishedAt": "2026-11-23T12:03:20.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "policy",
+   "trigger": "allocations were made in the previous Budget",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 18,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s187",
+  "stratum": "tail",
+  "raw": {
+   "title": "Amber Enterprises Signs ₹500 Crore Tamil Nadu PCB MoU",
+   "body": "",
+   "source": "Multibagg AI",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaUtkMG9vR1JDa0ZHZXpablYzWU9iTkpXOVpKYXFkTXB2MnRzSWt0ak1zb3k3QmhHNV9TWndwenpyWjFPQjhaY3ZONm5qc2dvcmJrQlZwRzdLZmtobUFhSVlNV1dGMEFVZ0RBZjdmdjZCZlhWbnFnSzVjSUdCLUt3X1dseWVEUVJ0UGlWTVhOem9ianpfLXl5eEtvSHBZZw?oc=5",
+   "publishedAt": "2026-11-26T08:27:57.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "AMBER.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": 56.82,
+   "amountRaw": "₹500 Crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 32,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s188",
+  "stratum": "tail",
+  "raw": {
+   "title": "Ambuja Cements firms up its next growth phase with ~30 MTPA expansion",
+   "body": "",
+   "source": "World Cement",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRlZQc2E4aFo2SHV1Z1o1VWcyNWFyR3czTkk2NkdoSVcxM1QxTzN4clZ5LV9wTVVqUlVpdDl6T3VYOEw0ci1BaHJ6SXpaclZ3WVBfVEhvRzZqRTNCYWttSS14N0dkTmNTQm5nVTB0N3FmSTB6cDVSZmZaOWRtbVZ3dVFuZnhFX21KNF8xTnZ1cUJ6VmJqdHl3aFc5Q3pJd0pSd3VGZzVDQVNHUk5DUi1EbS1BZ3BZNVFOdTFlSkYwZ2o1YWlC?oc=5",
+   "publishedAt": "2026-11-25T11:04:21.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [
+    "AMBUJACEM.NS"
+   ],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 16,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s189",
+  "stratum": "tail",
+  "raw": {
+   "title": "SEBI Targets IPO Grey Market Premium Platforms; Seeks to Curb Revenue From Brokers and Intermediaries",
+   "body": "",
+   "source": "Kotak Neo",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRWFEX2RkM2VUcjl2bnBpS3dFXzd0TzlWUjVJa3NWSjhMcVBRSnhaTXZGZnkyY1NTNVlUdFBUT3lXVDVBVHlQV1M5REFvcU8xcHp1RlR1dVRGNmxVZ3JfTElJTDBPdTVsYnRqRVh1LTZRdkhaX1hyNlFPeHF3aVgtSjU5eUhOb2VBVXFTcWt3N1VxSGI0RlM2bE8yM1NDSWJhWGlFdHF4OW9BdDFlSE1JX1ppLUVLNVRCUE5jVmlOSjV5Q1JaTUdiOHZtV2w?oc=5",
+   "publishedAt": "2026-11-27T07:03:14.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": "fundraise",
+   "trigger": "IPO",
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 22,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s190",
+  "stratum": "tail",
+  "raw": {
+   "title": "Switzerland votes to ease strict arms export rules",
+   "body": "",
+   "source": "BBC",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0wZjNXQ1pZV0xPMk1obEI1bkpBZk1EcEFSZmNoNUpmUGdkZEJkSmdaUk5kRFRsVC1UUkdRdEoxWVgtQ1RzckprLTlILVF1cmRVdnBNbE9rTHlUemc?oc=5",
+   "publishedAt": "2026-11-29T14:09:46.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 0,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s191",
+  "stratum": "tail",
+  "raw": {
+   "title": "Five countries purchase over 400 CV90s for approximately SEK 60 billion",
+   "body": "",
+   "source": "Nordic Defence Sector",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObk9Wc0pKaWJjdnFYcmhISEpfT2txRnNrVXhpTUh5Y0QxU0NIamNkd2V5WTd5YUN1Z2Z4clM4aEJSQk40MlFZdHV2aVFkTWtUTW92Znd2N3ZfZHpSbVN4ZXMwdVFyNTR4T0NYUGRpY1VWLXpRN244aHF3QTNKN0pKWUlCVVpOWGJSTXJ3QzVwRW1ibzRJUFV4N0l4d2c1S0NkTG1KUjJ6MnlOa2J0?oc=5",
+   "publishedAt": "2026-11-27T18:50:21.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 60000,
+   "amountRaw": "60 billion",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 20,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s192",
+  "stratum": "tail",
+  "raw": {
+   "title": "AI Could Displace 24 Million Knowledge-Worker Jobs Worldwide In 5 Years As Businesses Increasingly Turn To",
+   "body": "",
+   "source": "Free Press Journal",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPYk1ndzc5dFZaaDdYaW9WdHoyMjNQRDdGLVJ1ZjdzeUNYb1FRbEFKWVNNWTZaNk5tQkJtQVlDZ0lTLW1tekdYbXZIMVBrVGRQdG5sYXg5MGd1UE5YcUF4YlVGcU9seC1WLXE3RW92Rndzd1JuUHo3NlhEUnVHOXRDOVAwc2dfOGJsWDVPNDRDNXdkYmFxS0tVQ21nYlFOUjlFYVI4bUFXMzdmREZoc1U3RExlQ2JlM3NtUHhSeHgyY3dDUVo0Z1ZiZThCWWFWcDBqeW1uSVdvdzFNWTdrSGthVUdLbEpqTEZOckHSAe8BQVVfeXFMT1VnMU93S1RVOXJ5RVYyZXhENEFzUFVTUExCZEhGem5xWW1jQ2FLNXJzMFk0WWpQQTVfbUt4X2hWcnNZMGVhMGxFM2NGU1FrRk05QjlKdEZCWXNtNThvajZNeWNaUUVaWkJOLU5pZmF5dTFJSFloWFdDM1JId28zQmxBbzI5eUd4cV9HaENBUWRpdk53SG9rYVlVTFFwZ2w2bEtwTWtkcXdNMVB6TnRDUTc5V0ZuQl80aVlWZEw5UUt2d1lwRGszbHdvQzc4ckdEVkcwajZwcXkyLTYxT2FwU3NwZ0tKM3FhQmFUNDhiaDQ?oc=5",
+   "publishedAt": "2026-11-27T03:23:25.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 24,
+   "amountRaw": "24 Million",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 10,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s193",
+  "stratum": "tail",
+  "raw": {
+   "title": "Tech outages are piling up, and AI is raising the stakes. Could this be the new normal?",
+   "body": "This month alone, problems that appeared to emerge from routine updates, security patches or other malfunctions surfaced at Microsoft, JPMorgan Chase and Apple, and even the U.S. government's Federal Aviation Administration and National Security Agency.",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/tech-outages-are-piling-up-and-ai-is-raising-the-stakes-could-this-be-the-new-normal/articleshow/136148580.cms",
+   "publishedAt": "2026-11-25T04:52:33.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": "stake-change",
+   "trigger": "up, and AI is raising the stakes",
+   "primary": [],
+   "mentioned": [
+    "MSFT",
+    "JPM",
+    "AAPL"
+   ],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 23,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s194",
+  "stratum": "tail",
+  "raw": {
+   "title": "Stock Futures Edge Higher Ahead of Jobs Report, Huang’s Capitol Hill Trip",
+   "body": "Stocks marked their best Thanksgiving week since 2008.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/m/591d3bdd-7825-3224-8a39-d0d3410b1391/stock-futures-edge-higher.html?.tsrc=rss",
+   "publishedAt": "2026-11-29T23:04:00.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 3,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s195",
+  "stratum": "tail",
+  "raw": {
+   "title": "Black Friday: Sensex falls 1,100 pts, Nifty near 25,550; rising crude prices among key factors behind market crash",
+   "body": "",
+   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPRGlGY0txaG90UzY0ZTlUdW11SWdLZ3prS2FoLXpzNkhoZzQzcjN0aDJGMHQ5QXgyWlNyRE9qS21KNW96Q0NYYU5LbHpoYy1PTUFjQ3RBN0xuTnFrcWF0cXEzNEZhTWlNeGtHT0VDeExrMzI3Q1JOSGhETnBoTWFIOFI0MDc1QVZSMzhnNTZzWk9UbU9VanJBVHBnN0RNbEJvVDhSZ3RUbmtxY0hqeEJZc2NSSEo1MGROdjZ2S25IQmo5NXV4b3NVYVA0TW05Yzg1TGROYS05OHFMcm1qRVFULTA5X0taTDNqOTlKX2prVmRMTlo2aEt5OFZEX3JNRE5fc2lJdQ?oc=5",
+   "publishedAt": "2026-11-27T04:05:00.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s196",
+  "stratum": "tail",
+  "raw": {
+   "title": "Options Show Skepticism in World’s Best Stock Market This Month",
+   "body": "India’s stock market is roaring back. But beneath the surface, traders are showing signs of caution.",
+   "source": "Mint",
+   "url": "https://www.livemint.com/market/options-show-skepticism-in-world-s-best-stock-market-this-month-11796003791902.html",
+   "publishedAt": "2026-11-30T01:56:31.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 4,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s197",
+  "stratum": "tail",
+  "raw": {
+   "title": "How China is using summits to expand its global influence",
+   "body": "Chinese President Xi Jinping has helped coordinate yet another photo-op of global significance.",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/21/china-xi-trump-putin-global-diplomacy-shenzhen.html",
+   "publishedAt": "2026-11-21T06:00:02.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 2,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s198",
+  "stratum": "tail",
+  "raw": {
+   "title": "The decade India turned the tide on poverty",
+   "body": "The World Bank report highlights that nearly 50 crore Indians have moved out of poverty between 2011 and 2023. Government efforts include health initiatives and direct benefit transfers that empower households. Women's participation in self-help groups has transformed economic opportunities for many. Continued investment in infrastructure aims to support future growth and prevent slippage back int",
+   "source": "Economic Times",
+   "url": "https://economictimes.indiatimes.com/news/economy/policy/the-decade-india-turned-the-tide-on-poverty/articleshow/136082449.cms",
+   "publishedAt": "2026-11-22T19:00:20.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": 5.68,
+   "amountRaw": "50 crore",
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 5,
+   "sizeVsMcapPct": null
+  }
+ },
+ {
+  "sid": "s199",
+  "stratum": "tail",
+  "raw": {
+   "title": "Stock Market Today: All You Need To Know Going Into Trade On Nov. 27",
+   "body": "",
+   "source": "NDTV Profit",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcHQzbGRsYmEwc2F4dmUzRmswbjRzb2gyM2stZzltVy1MVGdsRjk4LXZGSkszdUhRTE9wOWI2bWhmTmVSRk9OM01ObmgzUjJIRHE0eTNOSFNwbzN0ZXpBM0hDQ3paZEREaXVtZUtLRkFyVDUyOTNlYzk3VWNjc3RhMTBJdlRiSTlFTDV0V2U0XzRJVl9OdmlJREtDeGQwbzUzdXZXZUhZcGpwR1ZFdlBr0gG3AUFVX3lxTE1aTE1EUWIwRFV1M01ubExiU3hGdVdZNmUwWUVzQTJTV2ZQN1ZsOHRpSkF6NHJHcDVJODdiTDI1cl9VNGswNDN5b1ZmS0NDUWNFVXpNZUJqeGx6NW5jZVZ6MFkyOXdfT3VaX2hPcWZiOFNFSEltZ1l3V2Q2LW5jOU5jRWE5OHBtNnNOeTBfWk54Z096bng2RGJwN2RJSnItRVNtRFFzYUJRME5XTFBRRHBOMzF6U1dSWQ?oc=5",
+   "publishedAt": "2026-11-27T01:49:05.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  "engine": {
+   "event": null,
+   "trigger": null,
+   "primary": [],
+   "mentioned": [],
+   "amountUsdM": null,
+   "amountRaw": null,
+   "counterparty": null,
+   "isRoundup": false,
+   "materiality": 1,
+   "sizeVsMcapPct": null
+  }
+ }
+]
