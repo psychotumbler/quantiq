@@ -374,8 +374,15 @@ def nsefin(out):
     today = dt.date.today().strftime("%d-%m-%Y")
     for sym in syms:
         path = os.path.join(root, sym + ".json.gz")
-        if os.path.exists(path) and not only:
+        incremental = os.environ.get("NSEFIN_INCREMENTAL") == "1"
+        if os.path.exists(path) and not only and not incremental:
             continue
+        existing = {}
+        if incremental and os.path.exists(path):
+            try:
+                existing = {f["url"]: f for f in json.load(gzip.open(path, "rt"))["filings"]}
+            except Exception:
+                existing = {}
         if time.time() - started > 150 * 60:
             print("time budget reached; rerun to resume"); break
         q = urllib.parse.quote(sym)
@@ -408,7 +415,12 @@ def nsefin(out):
                 picks[key] = {"source": "integrated", "periodEnd": it.get("qe_Date"), "from": None, "consolidated": cons,
                               "audited": it.get("audited"), "broadcast": it.get("broadcast_Date"), "url": it["xbrl"]}
         filings = []
+        new = 0
         for f in picks.values():
+            if f["url"] in existing and "facts" in existing[f["url"]]:
+                filings.append(existing[f["url"]])   # already parsed
+                continue
+            new += 1
             body = fetch(f["url"])
             time.sleep(0.35)
             if not body:
@@ -419,12 +431,16 @@ def nsefin(out):
                 f["error"] = str(e)[:120]
             filings.append(f)
             files += 1
+        if incremental and existing and new == 0:
+            done += 1
+            continue
         with gzip.open(path, "wt", encoding="utf-8") as fh:
             json.dump({"symbol": sym, "fetched": today, "filings": filings}, fh, separators=(",", ":"))
         done += 1
         if done % 25 == 0:
             print(f"{done} symbols, {files} filings, {int(time.time() - started)}s", flush=True)
-    remaining = [s for s in syms if not os.path.exists(os.path.join(root, s + ".json.gz"))]
+    remaining = [] if os.environ.get("NSEFIN_INCREMENTAL") == "1" else \
+        [s for s in syms if not os.path.exists(os.path.join(root, s + ".json.gz"))]
     print(f"nsefin: {done} symbols, {files} filings; {len(remaining)} still to fetch")
     if remaining and not only:
         open("NSEFIN_CONTINUE", "w").write(str(len(remaining)))

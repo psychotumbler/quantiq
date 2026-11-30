@@ -1,0 +1,55 @@
+name: nse-fundamentals
+
+# Weekly: pick up new results filings from NSE (only filings not seen before
+# are downloaded), refresh Yahoo's figures for the cross-check, and publish
+# the reconciled fundamentals the Stock Analysis tab uses
+# (data/portfolio/fundamentals.json on the `data` branch).
+on:
+  schedule:
+    - cron: "23 22 * * 6"     # Sunday 03:53 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nse-fundamentals
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Prepare data branch
+        run: |
+          git config --global user.name "quantiq-collector"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin data
+          git worktree add databranch origin/data
+          cd databranch && git checkout -q -B data
+      - name: New NSE filings
+        env:
+          PART: nsefin
+          NSEFIN_INCREMENTAL: "1"
+        run: python3 scripts/backfill.py --out databranch
+      - name: Yahoo figures for the cross-check
+        env:
+          PART: history
+          HISTORY_REFRESH: "1"
+        run: python3 scripts/backfill.py --out work
+      - name: Standardise, reconcile, publish
+        run: |
+          python3 scripts/eval/nse_fundamentals.py databranch/data/backfill/nsefin nse_std.json
+          mkdir -p databranch/data/portfolio
+          python3 scripts/eval/publish_fundamentals.py nse_std.json work/data/backfill/history databranch/data/portfolio/fundamentals.json
+      - name: Commit
+        run: |
+          cd databranch
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "data: NSE fundamentals $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin data && git push -q origin data && break; sleep 5; done

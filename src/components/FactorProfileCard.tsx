@@ -65,7 +65,7 @@ function Row({ f, periods }: { f: FactorReading; periods: FactorProfile["periods
   );
 }
 
-export function FactorProfileCard({ profile }: { profile: FactorProfile | null | undefined }) {
+export function FactorProfileCard({ profile, sourceNote }: { profile: FactorProfile | null | undefined; sourceNote?: string }) {
   if (!profile) return null;
   return (
     <section className="rounded-xl border border-gray-800 bg-gray-900 p-5">
@@ -106,6 +106,7 @@ export function FactorProfileCard({ profile }: { profile: FactorProfile | null |
             tested once on 2025–26. Even the best factor is a modest tilt, not a forecast. Ranks are against the
             universe as of {profile.referenceDate}.
           </p>
+          {sourceNote && <p className="mt-1 text-[11px] text-gray-500">{sourceNote}</p>}
         </>
       )}
     </section>

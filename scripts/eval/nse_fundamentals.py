@@ -51,22 +51,27 @@ def standardise(f):
     months = {3: 12, 6: 3, 9: 6, 12: 9}[end.month] if end.month in (3, 6, 9, 12) else None
     bank = "InterestEarned" in facts or "Deposits" in facts or "Advances" in facts
 
-    ytd = lambda *t: first(facts, "FourD", *t)
+    # A first-quarter filing has no separate year-to-date context: the quarter is the YTD.
+    ytd_ctx = "FourD" if "FourD" in ctx or months != 3 else "OneD"
+    ytd = lambda *t: first(facts, ytd_ctx, *t)
     qtr = lambda *t: first(facts, "OneD", *t)
     bal = lambda *t: first(facts, "OneI", *t)
 
-    # Banks: HDFC Bank's FY25 filing has ProfitLossForThePeriod = the published
-    # consolidated PAT (Rs 70,792 cr); the "after minority" tag disagrees.
-    ni_tags = (("ProfitLossForThePeriod", "ProfitLossAfterTaxesMinorityInterestAndShareOfProfitLossOfAssociates")
+    # Banks: "...AfterTaxesMinorityInterest..." is profit attributable to the
+    # owners (ICICI FY25: Rs 51,029 cr, as published); ProfitLossForThePeriod
+    # is before minority interest.
+    ni_tags = (("ProfitLossAfterTaxesMinorityInterestAndShareOfProfitLossOfAssociates", "ProfitLossForThePeriod")
                if bank else ("ProfitOrLossAttributableToOwnersOfParent", "ProfitLossForPeriod"))
+    total_tag = "ProfitLossForThePeriod" if bank else "ProfitLossForPeriod"
 
     def net_income(ctx_id):
         v = first(facts, ctx_id, *ni_tags)
-        if not bank and not v:
-            # Some filers put 0 in the owners' line; fall back to total profit less minorities.
-            total = first(facts, ctx_id, "ProfitLossForPeriod")
-            nci = first(facts, ctx_id, "ProfitOrLossAttributableToNonControllingInterests") or 0
-            v = total - nci if total is not None else v
+        total = first(facts, ctx_id, total_tag)
+        nci = first(facts, ctx_id, "ProfitOrLossAttributableToNonControllingInterests", "ProfitLossOfMinorityInterest") or 0
+        # Filer slips: owners' line left at 0, or keyed in the wrong unit
+        # (KAYNES FY23: Rs 58 lakh crore against a total of Rs 95 crore).
+        if total is not None and (not v or abs(v) > 1.5 * abs(total) + 1e7):
+            v = total - nci
         return v
     rev_tags = ("Income",) if bank else ("RevenueFromOperations", "Income")
 
@@ -84,6 +89,12 @@ def standardise(f):
         if rs is not None and paid_up is not None and end.month == 3:
             equity = rs + paid_up
 
+    # Equity cannot exceed total assets; a bigger figure is a unit slip
+    # (AJOONI FY23 filed Rs 41 lakh crore).
+    assets = bal("Assets")
+    if equity is not None and assets and abs(equity) > assets * 1.01:
+        equity = None
+
     debt = bal("Borrowings")
     if debt is None:
         cur, nonc = bal("BorrowingsCurrent"), bal("BorrowingsNoncurrent")
@@ -99,7 +110,7 @@ def standardise(f):
         "periodEnd": end.isoformat(), "ytdMonths": months, "source": f["source"],
         "consolidated": f["consolidated"], "bank": bank, "broadcast": parse_broadcast(f.get("broadcast") or ""),
         "revenueQ": qtr(*rev_tags), "revenueYtd": ytd(*rev_tags),
-        "netIncomeQ": net_income("OneD"), "netIncomeYtd": net_income("FourD"),
+        "netIncomeQ": net_income("OneD"), "netIncomeYtd": net_income(ytd_ctx),
         "equity": equity, "totalAssets": bal("Assets"), "debt": debt,
         "cash": bal("CashAndCashEquivalents", "CashAndBalancesWithReserveBankOfIndia"),
         "cfoYtd": ytd("CashFlowsFromUsedInOperatingActivities"), "capexYtd": capex,

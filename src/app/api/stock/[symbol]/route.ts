@@ -8,6 +8,7 @@
  * whole request.
  */
 
+import { applyOfficial, describeProvenance, type FundamentalsProvenance, type OfficialFile } from "@/analysis/official";
 import { getPublished } from "@/services/published";
 import { computeFactorProfile, type FactorProfile } from "@/analysis/factors";
 import type {
@@ -78,6 +79,8 @@ export interface StockRouteData {
   composite: CompositeScore | null;
   /** Percentile ranks on the four backtested factors, with their records and red flags. */
   factorProfile: FactorProfile | null;
+  /** Where the fundamentals came from: NSE filings (reconciled) or Yahoo. */
+  fundamentalsProvenance: FundamentalsProvenance;
   /** Recent headlines with word-list tone scores. */
   news: SentimentData | null;
   /** Starting DCF assumptions and the value they imply; `null` without positive FCF. */
@@ -226,6 +229,23 @@ export async function GET(
       );
     }
 
+    // Indian listings: replace profit-, equity- and cash-flow-based ratios
+    // with the company's own NSE filings, reconciled against Yahoo.
+    let provenance: FundamentalsProvenance = { source: "Yahoo", fields: {}, flags: [] };
+    if (indianListing) {
+      const official = await getPublished<OfficialFile>("fundamentals.json");
+      const rec = official?.companies[symbol.replace(/\.BO$/i, ".NS").toUpperCase()];
+      if (rec) {
+        const applied = applyOfficial(fundamentals, rec, rawQuote?.marketCap ?? null);
+        fundamentals = applied.fundamentals;
+        provenance = applied.provenance;
+        if (financialSector) fundamentals = { ...fundamentals, fcfYield: null, fcfPerShare: null };
+        notes.push(describeProvenance(provenance));
+        for (const f of provenance.flags) notes.push(`Sources disagree. ${f}`);
+      }
+    }
+    const officialApplied = provenance.source === "NSE filings";
+
     // Some quote sources carry no volume. Fill it from the bars we already
     // have: last session's volume and the three-month (63-session) average.
     let quote = rawQuote;
@@ -293,7 +313,7 @@ export async function GET(
     const factorReference = indianListing ? await getPublished("factor-reference.json") : null;
     const factorProfile = computeFactorProfile({
       symbol,
-      fundamentals: currencyMismatch ? { ...fundamentals, fcfYield: null } : fundamentals,
+      fundamentals: currencyMismatch && !officialApplied ? { ...fundamentals, fcfYield: null } : fundamentals,
       closes: longHistory.map((b) => b.adjClose ?? b.close).filter((x): x is number => x !== null && x > 0),
       volatility: risk?.volatility ?? null,
       financialSector,
@@ -326,6 +346,7 @@ export async function GET(
           insiderTransactions,
           composite,
           factorProfile,
+          fundamentalsProvenance: provenance,
           news,
           dcf: assumptions && dcfResult ? { assumptions, result: dcfResult } : null,
           riskFreeRate,

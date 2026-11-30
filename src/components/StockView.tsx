@@ -45,6 +45,7 @@ import type { DcfAssumptions } from "@/analysis/dcf";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { FactorProfileCard } from "@/components/FactorProfileCard";
 import type { FactorProfile } from "@/analysis/factors";
+import type { FundamentalsProvenance } from "@/analysis/official";
 import { DEFAULT_WATCHLIST } from "@/components/DashboardView";
 
 interface StockBundle {
@@ -59,6 +60,7 @@ interface StockBundle {
   insiderTransactions?: InsiderTransaction[];
   composite?: CompositeScore | null;
   factorProfile?: FactorProfile | null;
+  fundamentalsProvenance?: FundamentalsProvenance;
   news?: SentimentData | null;
   dcf?: { assumptions: DcfAssumptions; result: DCFResult } | null;
   riskFreeRate?: { value: number; source: string };
@@ -303,7 +305,10 @@ export function StockView({ initialSymbol = "" }: { initialSymbol?: string }) {
 
             <NotesCard notes={data.notes ?? []} />
 
-            <FactorProfileCard profile={data.factorProfile} />
+            <FactorProfileCard profile={data.factorProfile}
+              sourceNote={data.fundamentalsProvenance?.source === "NSE filings"
+                ? `Value and quality inputs use the company's own NSE results (FY${data.fundamentalsProvenance.fiscalYearEnd?.slice(2, 4)}${data.fundamentalsProvenance.ttmThrough ? `, earnings to ${data.fundamentalsProvenance.ttmThrough}` : ""}), checked against Yahoo.`
+                : undefined} />
 
             <PriceChart
               history={data.priceHistory}
