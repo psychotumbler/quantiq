@@ -4,6 +4,10 @@
  * fixtures/dev.json       200 articles (seed 20261126), the set the rules were tuned on
  * fixtures/heldout1.json  194 articles (seed 20261127), labelled blind before scoring;
  *                         first measured untouched, then also used for tuning
+ * fixtures/heldout2.json  196 articles (seed 20261130), labelled blind; measured
+ *                         untouched on 30 Nov 2026 - its floors are those honest
+ *                         numbers, so it guards against regressions without
+ *                         pretending the engine is better than it is
  *
  * Gold labels were written from the headline/body only, without looking at
  * engine output. If a change drops any
@@ -81,18 +85,20 @@ function score(f: Fixture) {
   };
 }
 
-const FLOORS = {
-  subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.9,
-  amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8,
+const FLOORS: Record<string, Record<string, number>> = {
+  dev: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.9, amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8 },
+  heldout1: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.9, amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8 },
+  // measured untouched by this scorer: 89.7 / 92.0 / 76.5 / 93.1 / 90.0 / 81.8 (%)
+  heldout2: { subjectPrecision: 0.88, subjectRecall: 0.9, eventAccuracy: 0.75, amountAccuracy: 0.92, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 
 describe("NLP accuracy floors", () => {
-  for (const name of ["dev", "heldout1"]) {
+  for (const name of ["dev", "heldout1", "heldout2"]) {
     it(`${name} set stays above floor`, () => {
       const f: Fixture = JSON.parse(readFileSync(join(DIR, `${name}.json`), "utf8"));
       const m = score(f);
       console.log(name, Object.fromEntries(Object.entries(m).map(([k, v]) => [k, `${(v * 100).toFixed(1)}%`])));
-      for (const [k, floor] of Object.entries(FLOORS)) expect(m[k as keyof typeof m], k).toBeGreaterThanOrEqual(floor);
+      for (const [k, floor] of Object.entries(FLOORS[name])) expect(m[k as keyof typeof m], k).toBeGreaterThanOrEqual(floor);
     });
   }
 });
