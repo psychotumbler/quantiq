@@ -56,6 +56,8 @@ jobs:
           name: rows_all
           path: rows_all.json
           retention-days: 14
+      - name: Replay health check
+        run: python3 scripts/eval/diagnose_rows.py rows_all.json
       - name: Publish picks and reference
         run: python3 scripts/eval/monthly_portfolio.py rows_all.json databranch
       - name: Commit
