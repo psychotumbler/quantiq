@@ -20,7 +20,7 @@
 export type EventType =
   | "order-win" | "m&a" | "fundraise" | "earnings" | "approval" | "enforcement"
   | "expansion" | "management" | "debt" | "legal" | "product" | "stake-change"
-  | "guidance" | "policy" | "order-cancel" | "other";
+  | "guidance" | "policy" | "order-cancel" | "deal-off" | "other";
 
 export type Direction = "positive" | "negative" | "mixed" | "neutral";
 
@@ -35,6 +35,12 @@ export interface EventDef {
 }
 
 export const EVENTS: readonly EventDef[] = [
+  // "Tata Steel scraps Rs 28,000-cr APL Apollo asset sale" is a deal falling
+  // apart, not a deal: it must not score like an acquisition.
+  { type: "deal-off", label: "Deal called off", polarity: "negative", weight: 0.95, triggers: [
+    /\b(scrap\w*|call(s|ed|ing)? off|terminat\w+|withdr[ae]w\w*|abandon\w*|cancel\w*|drop(s|ped)?|walk(s|ed)? away from|pull(s|ed)? out of)\b[^.]{0,60}\b(deal|acquisition|merger|asset sale|stake (sale|purchase)|takeover|open offer|buyout)\b/i,
+    /\b(deal|acquisition|merger|asset sale|takeover|open offer|buyout)\b[^.]{0,30}\b(scrapped|called off|terminated|withdrawn|abandoned|cancelled|canceled|falls? through|collapses?)\b/i,
+  ]},
   { type: "order-cancel", label: "Order or contract cancelled", polarity: "negative", weight: 0.9, triggers: [
     /\b(terminat\w+|cancel\w+|scrap\w+|revok\w+|withdraw\w*)\b[^.]{0,50}\b(orders?|contracts?|LoAs?|tenders?|letters? of (award|intent))\b/i,
     /\b(orders?|contracts?|LoA)\b[^.]{0,30}\b(terminated|cancelled|canceled|scrapped|revoked)\b/i,
@@ -53,6 +59,8 @@ export const EVENTS: readonly EventDef[] = [
     /\b(to acquire|has acquired|completes acquisition|signs definitive agreement|share purchase agreement|scheme of arrangement)\b/i,
     /\b(open offer|amalgamation|demerger|slump sale)\b/i,
     /(^|:\s*)Acquisitions?\b|\bacquisition of\b/im,
+    /\b(buy|buys|bought|acquire\w*|pick(s|ed)? up)\b[^.]{0,25}\b\d+(\.\d+)?%\s+(stake\s+)?(of|in)\b/i,
+    /\b(sell|sells|sold|divest\w*|hive\w* off|spin\w* off)\b[^.]{0,40}\b(unit|business|division|arm|subsidiary|plant)\b/i,
     /\binvest(s|ing)?\b[^.]{0,40}\bin\b[^.]{0,50}\b(arm|unit|subsidiary|business|startup)\b/i,
   ]},
   { type: "fundraise", label: "Fundraise", polarity: "mixed", weight: 0.62, triggers: [
@@ -199,7 +207,9 @@ export function extractAmount(text: string): Amount | null {
 
     const before = text.slice(Math.max(0, m.index! - 60), m.index!);
     const after = text.slice(m.index! + raw.length, m.index! + raw.length + 40);
-    if (NOT_MONEY_AFTER.test(after)) continue;
+    // "200 million tonnes" is a count; "Rs 28,000-crore unit" (a business
+    // unit) is money - a currency symbol settles it.
+    if (!symbol && NOT_MONEY_AFTER.test(after)) continue;
     // "150 Billion Rupees", "25 billion rupees" - the currency comes after.
     let currency = symbol;
     const word = /^[\s-]*(rupees?|inr|dollars?|usd|euros?)\b/i.exec(after);
@@ -269,6 +279,13 @@ export function detectEvents(rawText: string): DetectedEvent[] {
   if (/\b(arbitra\w+|tribunal|court)\b/i.test(head)) {
     const i = hits.findIndex((h) => h.type === "order-win");
     if (i >= 0 && hits.some((h) => h.type === "legal")) hits.splice(i, 1);
+  }
+  // A deal called off mentions the deal; it isn't one.
+  if (hits.some((h) => h.type === "deal-off")) {
+    for (const t of ["m&a", "stake-change"]) {
+      const i = hits.findIndex((h) => h.type === t);
+      if (i >= 0) hits.splice(i, 1);
+    }
   }
   // A cancellation mentions the order; it isn't one.
   if (hits.some((h) => h.type === "order-cancel")) {

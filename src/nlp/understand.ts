@@ -87,8 +87,19 @@ export interface UnderstandContext {
   peers?: Map<string, { symbol: string; name: string }[]>;
 }
 
-const fmtUsd = (m: number): string =>
-  m >= 1000 ? `$${(m / 1000).toFixed(m >= 10000 ? 0 : 1)}bn` : `$${m.toFixed(m < 10 ? 1 : 0)}m`;
+const usdText = (m: number): string =>
+  m >= 1000 ? `$${(m / 1000).toLocaleString("en-US", { maximumFractionDigits: m >= 10000 ? 0 : 1 })}bn`
+    : `$${m.toLocaleString("en-US", { maximumFractionDigits: m < 10 ? 1 : 0 })}m`;
+
+/** Rupee-denominated amounts read as crore, with Indian digit grouping. */
+let rupeeContext = false;
+const fmtUsd = (m: number): string => {
+  if (!rupeeContext) return usdText(m);
+  const crore = (m * INR_PER_USD) / 10;
+  const cr = crore.toLocaleString("en-IN", { maximumFractionDigits: crore < 100 ? 2 : 0 });
+  return `₹${cr} cr (≈${usdText(m)})`;
+};
+const INR_PER_USD = 88;
 
 /** How the subject of the story is affected, given the event. */
 function directionFor(event: DetectedEvent | null): Direction {
@@ -193,8 +204,11 @@ function writeSummary(
     case "order-win":
       parts.push(`${who} won an order${amount && !amount.isValuation ? ` worth about ${fmtUsd(amount.usdMillion)}` : ""}${counterparty ? ` from ${counterparty}` : ""}.`);
       break;
+    case "deal-off":
+      parts.push(`A deal involving ${who}${amount ? ` worth about ${fmtUsd(amount.usdMillion)}` : ""} has been called off.`);
+      break;
     case "order-cancel":
-      parts.push(`An order or contract${primary.length ? ` held by ${who}` : ""} was cancelled${amount ? ` (about ${fmtUsd(amount.usdMillion)})` : ""}.`);
+      parts.push(`An order or contract${primary.length ? ` held by ${who}` : ""} was cancelled${amount ? `, worth about ${fmtUsd(amount.usdMillion)}` : ""}.`);
       break;
     case "m&a":
       parts.push(`${who} is involved in an acquisition or stake deal${amount ? ` of about ${fmtUsd(amount.usdMillion)}` : ""}.`);
@@ -274,12 +288,14 @@ export function understand(article: ArticleInput, ctx: UnderstandContext): Artic
   // In a round-up the amount belongs to some company, but we cannot say which.
   // Results, approvals and appointments carry numbers (profit, market size)
   // that are not the size of an event, so we do not pin one.
-  const sized = ["order-win", "fundraise", "m&a", "stake-change", "expansion", "order-cancel"];
+  const sized = ["order-win", "fundraise", "m&a", "stake-change", "expansion", "order-cancel", "deal-off"];
   const amountless = event && ["earnings", "approval", "management", "guidance"].includes(event.type)
     && !events.some((e) => sized.includes(e.type));
   // The headline's figure is the story's; a body often adds year-to-date
   // totals or order books that are bigger but not this event.
   const amount = isRoundup || amountless ? null : (extractAmount(article.title) ?? extractAmount(text));
+  // Show rupees when the story's figure was in rupees.
+  rupeeContext = !!amount && /₹|\brs\b|\binr\b|crore|\bcr\b|lakh|rupee/i.test(amount.raw + " " + article.title);
   const counterparty = event ? extractCounterparty(text, event.trigger) : null;
 
   // Size relative to the company is the difference between "big number" and

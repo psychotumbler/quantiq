@@ -41,3 +41,20 @@ describe("story clustering", () => {
     expect(sameStory(u("KEC International wins Rs 1,407 crore orders"), u("Kalpataru Projects wins Rs 1,407 crore orders"))).toBe(false);
   });
 });
+
+describe("deal stories", () => {
+  it("treats a scrapped deal as called off and keeps its coverage together", () => {
+    const a = u("Tata Steel scraps ₹28,000-cr APL Apollo asset sale after stakeholder pushback", "ET", "2026-12-01T13:00:00Z");
+    const b = u("Tata Steel scraps ₹28,000-crore asset sale to APL Apollo, cuts stake purchase", "Mint", "2026-12-01T12:30:00Z");
+    const c = u("Tata Steel, APL Apollo boards to weigh investor concerns over $3.47 billion deal", "Reuters", "2026-11-29T17:01:00Z");
+    expect(a.event?.type).toBe("deal-off");
+    expect(b.event?.type).toBe("deal-off");
+    const { stories } = clusterStories([a, b, c].sort((x, y) => y.materiality.score - x.materiality.score));
+    expect(stories).toHaveLength(1);
+    expect(stories[0].coverage?.count).toBe(3);
+  });
+
+  it("still keeps two different deals of the same companies apart when amounts clash", () => {
+    expect(sameStory(u("Tata Steel to buy 10% of APL Apollo for ₹2,000 crore"), u("Tata Steel sells ₹28,000-crore unit to APL Apollo"))).toBe(false);
+  });
+});

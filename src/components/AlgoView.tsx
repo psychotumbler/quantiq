@@ -217,11 +217,11 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
                   <option value="USD">$ USD</option>
                 </select>
                 <input
-                  type="number"
-                  value={capital}
-                  min={1000}
-                  step={10000}
-                  onChange={(e) => setCapital(Number(e.target.value))}
+                  type="text"
+                  inputMode="numeric"
+                  // Shown with commas: Indian grouping for rupees (10,00,000), US for dollars (1,000,000).
+                  value={capital ? capital.toLocaleString(currency === "INR" ? "en-IN" : "en-US") : ""}
+                  onChange={(e) => setCapital(Number(e.target.value.replace(/[^0-9]/g, "")) || 0)}
                   className="w-full rounded-r-md bg-transparent px-3 py-2 font-mono text-sm text-gray-100 outline-none"
                 />
               </div>

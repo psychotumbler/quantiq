@@ -66,15 +66,24 @@ export function sameStory(a: ArticleUnderstanding, b: ArticleUnderstanding): boo
   if (ta !== null && tb !== null && Math.abs(ta - tb) > WINDOW_MS) return false;
 
   const sim = jaccard(words(a.title), words(b.title));
+  const xa = amountOf(a), xb = amountOf(b);
+  const amountsClash = xa !== null && xb !== null && (xa / xb < 0.8 || xa / xb > 1.25);
+
+  // A deal between two named companies is one story however each outlet
+  // words it ("scraps asset sale", "cuts stake purchase", "boards weigh
+  // concerns over the deal"): same pair of companies, same window, and no
+  // clash in the amount.
+  const sb = new Set(b.primary.map((p) => p.symbol));
+  const shared = a.primary.filter((p) => sb.has(p.symbol)).length;
+  if (amountsClash) return false;
+  if (shared >= 2) return true;
+
   const ea = a.event?.type ?? null, eb = b.event?.type ?? null;
-  if (ea && eb && ea !== eb) return false;
+  const DEAL = new Set(["m&a", "stake-change", "deal-off"]);
+  if (ea && eb && ea !== eb && !(DEAL.has(ea) && DEAL.has(eb))) return false;
   if (!ea || !eb) return sim >= 0.4;
 
-  const xa = amountOf(a), xb = amountOf(b);
-  if (xa !== null && xb !== null) {
-    const r = xa / xb;
-    return r >= 0.8 && r <= 1.25;
-  }
+  if (xa !== null && xb !== null) return !amountsClash;
   // Same company and event type but no amount to compare: two different
   // orders in one week are common, so ask for some shared wording.
   return sim >= 0.2;

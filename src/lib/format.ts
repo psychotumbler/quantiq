@@ -81,3 +81,17 @@ export function withSign(value: number | null | undefined): string {
 export function fiscalYear(date: string): string {
   return date ? date.slice(0, 4) : NA;
 }
+
+/**
+ * Market value the way each market quotes it: rupees in crore with Indian
+ * grouping ("₹13,36,224 cr"), dollars with a B/T suffix and commas.
+ */
+export function formatMarketCap(value: number | null | undefined, currency: string): string {
+  if (!isUsable(value)) return NA;
+  if (currency?.toUpperCase() === "INR") {
+    return `₹${Math.round(value / 1e7).toLocaleString("en-IN")} cr`;
+  }
+  if (value >= 1e12) return `$${(value / 1e12).toLocaleString("en-US", { maximumFractionDigits: 2 })}T`;
+  if (value >= 1e9) return `$${(value / 1e9).toLocaleString("en-US", { maximumFractionDigits: 1 })}B`;
+  return `$${Math.round(value / 1e6).toLocaleString("en-US")}M`;
+}

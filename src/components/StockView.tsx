@@ -44,6 +44,7 @@ import type { Filing, HoldingQuarter } from "@/services/nse";
 import type { DcfAssumptions } from "@/analysis/dcf";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { FactorProfileCard } from "@/components/FactorProfileCard";
+import { formatMarketCap } from "@/lib/format";
 import type { FactorProfile } from "@/analysis/factors";
 import type { FundamentalsProvenance } from "@/analysis/official";
 import { DEFAULT_WATCHLIST } from "@/components/DashboardView";
@@ -548,7 +549,7 @@ function StatGrid({
   currency: string;
 }) {
   const stats: [string, string][] = [
-    ["Market Cap", formatNumber(quote?.marketCap)],
+    ["Market Cap", formatMarketCap(quote?.marketCap, currency)],
     ["P/E Ratio", formatRatio(quote?.peRatio)],
     ["EPS", formatRatio(quote?.eps)],
     ["52W High", formatPrice(quote?.high52Week, currency)],
