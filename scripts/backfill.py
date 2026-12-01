@@ -472,24 +472,7 @@ def nseindustry(out):
         except Exception as e:
             return getattr(e, "code", str(e)), b""
 
-    print("home", raw("https://www.nseindia.com/")[0])
-    if only:
-        sym = syms[0]
-        page = f"https://www.nseindia.com/get-quotes/equity?symbol={sym}"
-        print("quote page", raw(page)[0])
-        for u in [f"https://www.nseindia.com/api/quote-equity?symbol={sym}",
-                  f"https://www.nseindia.com/api/quote-equity?symbol={sym}&section=trade_info",
-                  f"https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol={sym}",
-                  f"https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getMetaData&symbol={sym}",
-                  f"https://www.nseindia.com/api/equity-meta-info?symbol={sym}"]:
-            st_, b = raw(u, page)
-            print("PROBE", st_, u, "|", b[:200])
-            txt = b.decode("utf8", "replace")
-            for key in ("ndustr", "ector", "macro"):
-                for mm in re.finditer(key, txt):
-                    print("   ", key, "->", txt[max(0, mm.start() - 60):mm.start() + 120].replace("\n", " "))
-                    break
-
+    print("home", raw("https://www.nseindia.com/")[0], "quote page", raw("https://www.nseindia.com/get-quotes/equity?symbol=SBIN")[0])
     def fetch(url, tries=3):
         sym_ = urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("symbol", [""])[0]
         page = f"https://www.nseindia.com/get-quotes/equity?symbol={sym_}"
@@ -515,14 +498,30 @@ def nseindustry(out):
             continue
         if time.time() - started > 150 * 60:
             print("time budget reached; rerun to resume"); break
-        body = fetch(f"https://www.nseindia.com/api/quote-equity?symbol={urllib.parse.quote(sym)}")
-        try:
-            info = (json.loads(body) if body else {}).get("industryInfo") or {}
-        except Exception:
-            info = {}
-        levels = [info.get(k) or "" for k in ("macro", "sector", "industry", "basicIndustry")]
+        found = {}
+
+        def walk(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ("macro", "sector", "industryInfo", "basicIndustry") and isinstance(v, str) and k not in found:
+                        found[k] = v.strip()
+                    else:
+                        walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        for series in ("EQ", "BE", "SM", "ST", "BZ"):   # SME and trade-to-trade stocks
+            body = fetch("https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData"
+                         f"&marketType=N&series={series}&symbol={urllib.parse.quote(sym)}")
+            try:
+                walk(json.loads(body) if body else {})
+            except Exception:
+                pass
+            if any(found.values()):
+                break
+        levels = [found.get(k, "") for k in ("macro", "sector", "industryInfo", "basicIndustry")]
         if only:
-            print(sym, levels, "| metadata:", json.dumps((json.loads(body) if body else {}).get("metadata", {}))[:200] if body else None)
+            print(sym, levels)
         if any(levels):
             result[f"{sym}.NS"] = levels
         else:
@@ -533,7 +532,7 @@ def nseindustry(out):
     if only:
         return
     json.dump({"generatedAt": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-               "source": "NSE quote-equity industryInfo",
+               "source": "NSE getSymbolData industry classification",
                "levels": ["macro", "sector", "industry", "basicIndustry"],
                "symbols": dict(sorted(result.items()))}, open(path, "w"), separators=(",", ":"))
     print("wrote", len(result), "classifications;", miss, "missing")
