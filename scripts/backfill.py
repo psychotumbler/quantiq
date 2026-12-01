@@ -446,6 +446,56 @@ def nsefin(out):
         open("NSEFIN_CONTINUE", "w").write(str(len(remaining)))
 
 
+def nseindustry(out):
+    """NSE's own four-level industry classification (macro / sector / industry /
+    basic industry) for every listed equity. The Nifty 500 list carries the
+    sector level; the other ~2,100 stocks had none, which left them out of
+    sector-relative value. Writes data/portfolio/industries.json.
+    NSEFIN_SYMBOLS=A,B restricts to those symbols (testing; prints, no write)."""
+    rows = json.load(open("src/nlp/eval/fixtures/universe.json"))
+    syms = sorted(r[0][:-3] for r in rows if r[3] == "IN" and r[0].endswith(".NS"))
+    only = os.environ.get("NSEFIN_SYMBOLS")
+    if only:
+        syms = [x for x in only.split(",") if x]
+    fetch = _nse_session()
+    path = os.path.join(out, "data", "portfolio", "industries.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    result = {}
+    if os.path.exists(path) and not only:
+        try:
+            result = json.load(open(path)).get("symbols", {})
+        except Exception:
+            result = {}
+    started, miss = time.time(), 0
+    for i, sym in enumerate(syms):
+        if f"{sym}.NS" in result and not only:
+            continue
+        if time.time() - started > 150 * 60:
+            print("time budget reached; rerun to resume"); break
+        body = fetch(f"https://www.nseindia.com/api/quote-equity?symbol={urllib.parse.quote(sym)}")
+        try:
+            info = (json.loads(body) if body else {}).get("industryInfo") or {}
+        except Exception:
+            info = {}
+        levels = [info.get(k) or "" for k in ("macro", "sector", "industry", "basicIndustry")]
+        if only:
+            print(sym, levels, "| metadata:", json.dumps((json.loads(body) if body else {}).get("metadata", {}))[:200] if body else None)
+        if any(levels):
+            result[f"{sym}.NS"] = levels
+        else:
+            miss += 1
+        if i % 200 == 0:
+            print(f"{i}/{len(syms)} classified {len(result)} missing {miss}", flush=True)
+        time.sleep(0.25)
+    if only:
+        return
+    json.dump({"generatedAt": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "source": "NSE quote-equity industryInfo",
+               "levels": ["macro", "sector", "industry", "basicIndustry"],
+               "symbols": dict(sorted(result.items()))}, open(path, "w"), separators=(",", ":"))
+    print("wrote", len(result), "classifications;", miss, "missing")
+
+
 def algocheck(base):
     """The factor-portfolio bot as the live API runs it."""
     payload = json.dumps({"bots": [{"id": "chk", "name": "check", "strategy": "factor-vm", "symbols": [],
@@ -507,6 +557,8 @@ if __name__ == "__main__":
         prices(a.out, a.range)
     elif part == "apicheck":
         apicheck()
+    elif part == "nseindustry":
+        nseindustry(a.out)
     elif part == "nsefin":
         nsefin(a.out)
     elif part == "nseprobe":
