@@ -46,6 +46,15 @@ def main(rows_path, data_dir):
     forward = old.get("forward", [])
 
     replay = [m for m in ps.run([r for r in rows if r["d"] < FORWARD_START], "B")]
+    # A published month is final, with one exception: REPLACE_ASOF=<date> re-ranks
+    # that month if no trade has happened yet, keeping the old list on record.
+    # Used once, for 2026-11-30, whose ranking ran before NSE sector tags existed.
+    replace = os.environ.get("REPLACE_ASOF")
+    revisions = old.get("revisions", [])
+    if replace and forward and forward[-1]["asOf"] == replace == latest:
+        gone = forward.pop()
+        revisions.append({"asOf": replace, "replacedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                          "reason": os.environ.get("REPLACE_REASON", ""), "previous": gone})
     if latest >= FORWARD_START and (not forward or forward[-1]["asOf"] < latest):
         elig = sorted([r for r in rows if r["d"] == latest and r["B"] is not None], key=lambda r: -r["B"])
         # Never publish a broken month: on 1 Dec 2026 Yahoo's market-cap series
@@ -78,6 +87,7 @@ def main(rows_path, data_dir):
         "replay": [{"asOf": m["d"], "picks": m["picks"], "ret": round(m["ret"], 5), "bench": round(m["bench"], 5),
                     "turnover": round(m["turnover"], 3)} for m in replay],
         "forward": forward,
+        "revisions": revisions,
         # The newest month-end's ranking, published or not: a preview only.
         "latestRanking": latest_ranking,
     }, open(path, "w"), indent=0)

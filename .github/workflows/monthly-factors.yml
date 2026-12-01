@@ -10,7 +10,16 @@ on:
     # GitHub drops some scheduled runs, so try three times a day; a month that
     # is already published is skipped.
     - cron: "40 5,11,17 1-5 * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      replace_asof:
+        description: "Re-rank an already published month before its first trade (YYYY-MM-DD); empty = normal run"
+        required: false
+        default: ""
+      replace_reason:
+        description: "Why the month is re-ranked (kept in schedule.json revisions)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -90,6 +99,9 @@ jobs:
         run: python3 scripts/eval/diagnose_rows.py rows_all.json
       - name: Publish picks and reference
         if: steps.gate.outputs.skip != '1'
+        env:
+          REPLACE_ASOF: ${{ github.event.inputs.replace_asof }}
+          REPLACE_REASON: ${{ github.event.inputs.replace_reason }}
         run: python3 scripts/eval/monthly_portfolio.py rows_all.json databranch
       - name: Commit
         if: steps.gate.outputs.skip != '1'
