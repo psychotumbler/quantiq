@@ -890,9 +890,11 @@ export function buildCompany(
   currencies: Map<string, string>,
   market: Market,
   now: Date,
+  /** Last close, for price x shares when Yahoo's market-cap series is empty. */
+  lastClose: number | null = null,
 ): YahooCompany {
   const statementCurrency = currencies.get(TS.revenue) ?? null;
-  const capCurrency = currencies.get(VALUATION_TS.marketCap) ?? null;
+  let capCurrency = currencies.get(VALUATION_TS.marketCap) ?? null;
 
   // Only the fiscal-period series define statement periods; the valuation
   // series are dated daily and would otherwise appear as bogus "periods".
@@ -903,7 +905,16 @@ export function buildCompany(
   const periods = periodsDescending(annual);
   const base = buildFundamentals(annual, market);
 
-  const marketCap = fresh(series.get(VALUATION_TS.marketCap), now);
+  const sharesNow = periods[0] ? at(annual, TS.shares, periods[0]) : null;
+  const listingCurrency = market === "IN" ? "INR" : market === "US" ? "USD" : null;
+  let marketCap = fresh(series.get(VALUATION_TS.marketCap), now);
+  // Yahoo stopped returning trailingMarketCap on 1 Dec 2026. Without a market
+  // cap, FCF yield and Altman Z went blank; price x shares stands in, priced in
+  // the listing's currency.
+  if (marketCap === null && listingCurrency && sharesNow && sharesNow > 0 && lastClose && lastClose > 0) {
+    marketCap = sharesNow * lastClose;
+    capCurrency = listingCurrency;
+  }
   // An ADR can report in one currency and trade in another (TSM: TWD
   // statements, USD price). Mixing them would scale fcfYield and Altman's X4
   // by the exchange rate, so the price-dependent metrics are dropped instead.
@@ -1010,7 +1021,13 @@ export function getYahooCompany(symbol: string): Promise<YahooCompany | null> {
       }
 
       if (!series.has(TS.revenue) && !series.has(TS.netIncome)) return null;
-      return buildCompany(series, currencies, marketFromSymbol(symbol), new Date());
+      const now = new Date();
+      let lastClose: number | null = null;
+      if (fresh(series.get(VALUATION_TS.marketCap), now) === null) {
+        const bars = await getPriceHistory(symbol, "5d").catch(() => []);
+        lastClose = bars.length ? bars[bars.length - 1].close : null;
+      }
+      return buildCompany(series, currencies, marketFromSymbol(symbol), now, lastClose);
     } catch (error) {
       logFailure("getYahooCompany", symbol, error);
       companyCache.delete(symbol);

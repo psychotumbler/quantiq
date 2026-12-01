@@ -13,6 +13,7 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  buildCompany,
   TS,
   buildFundamentals,
   buildStatements,
@@ -396,5 +397,26 @@ describe("TS type-name map", () => {
   it("has no duplicate type names", () => {
     const names = Object.values(TS);
     expect(new Set(names).size).toBe(names.length);
+  });
+});
+
+describe("buildCompany market-cap fallback (Yahoo outage, 1 Dec 2026)", () => {
+  it("prices shares x last close so Altman Z and FCF yield still compute", () => {
+    const d = "2026-03-31";
+    const s = (v: number) => new Map([[d, v]]);
+    const series = new Map([
+      ["annualTotalRevenue", s(1000)], ["annualNetIncome", s(100)], ["annualEBIT", s(150)],
+      ["annualTotalAssets", s(2000)], ["annualTotalLiabilitiesNetMinorityInterest", s(800)],
+      ["annualCurrentAssets", s(600)], ["annualCurrentLiabilities", s(300)],
+      ["annualRetainedEarnings", s(500)], ["annualFreeCashFlow", s(80)],
+      ["annualStockholdersEquity", s(1200)], ["annualBasicAverageShares", s(10)],
+    ]);
+    const currencies = new Map([["annualTotalRevenue", "INR"]]);
+    const without = buildCompany(series as any, currencies, "IN", new Date("2026-12-01"));
+    const withClose = buildCompany(series as any, currencies, "IN", new Date("2026-12-01"), 120);
+    expect(without.marketCap).toBeNull();
+    expect(withClose.marketCap).toBe(1200);
+    expect(withClose.fundamentals.fcfYield).toBeCloseTo(80 / 1200, 6);
+    expect(withClose.fundamentals.altmanZScore).not.toBeNull();
   });
 });

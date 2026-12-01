@@ -487,7 +487,7 @@ def apicheck():
         fp = d.get("factorProfile") or {}
         q = d.get("quote") or {}
         print(sym, "mcap_cr", round(q["marketCap"] / 1e7) if q.get("marketCap") else None,
-              {k: (round(f[k], 4) if isinstance(f.get(k), float) else f.get(k)) for k in ("roe", "peRatio", "priceToBook", "fcfYield", "debtToEquity", "netMargin")})
+              {k: (round(f[k], 4) if isinstance(f.get(k), float) else f.get(k)) for k in ("roe", "peRatio", "priceToBook", "fcfYield", "debtToEquity", "netMargin", "altmanZScore")})
         print("   provenance:", json.dumps(d.get("fundamentalsProvenance"))[:600])
         print("   factors:", [(x["key"], x["percentile"]) for x in fp.get("factors", [])])
         print("   notes:", [n[:160] for n in d.get("notes", []) if "NSE" in n or "disagree" in n])
