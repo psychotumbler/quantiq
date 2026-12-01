@@ -50,6 +50,12 @@ jobs:
           SB_IN: work/data/backfill/history
           SB_OUT: rows_all.json
         run: npx vitest run src/analysis/eval/score-backtest
+      - name: Keep the replay for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: rows_all
+          path: rows_all.json
+          retention-days: 14
       - name: Publish picks and reference
         run: python3 scripts/eval/monthly_portfolio.py rows_all.json databranch
       - name: Commit
