@@ -483,7 +483,12 @@ def nseindustry(out):
                   f"https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getMetaData&symbol={sym}",
                   f"https://www.nseindia.com/api/equity-meta-info?symbol={sym}"]:
             st_, b = raw(u, page)
-            print("PROBE", st_, u, "|", b[:400])
+            print("PROBE", st_, u, "|", b[:200])
+            txt = b.decode("utf8", "replace")
+            for key in ("ndustr", "ector", "macro"):
+                for mm in re.finditer(key, txt):
+                    print("   ", key, "->", txt[max(0, mm.start() - 60):mm.start() + 120].replace("\n", " "))
+                    break
 
     def fetch(url, tries=3):
         sym_ = urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("symbol", [""])[0]
