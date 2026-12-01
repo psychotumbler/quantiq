@@ -267,6 +267,17 @@ function looksLikeRoundup(title: string, body: string, primaryCount: number): bo
   return primaryCount >= 4 && body.length < 400;
 }
 
+function isSameCompany(name: string, e: ResolvedEntity): boolean {
+  const norm = (x: string) => x.toLowerCase().replace(/\b(ltd|limited|inc|corp|corporation|plc|co)\b|[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+  const n = norm(name), full = norm(e.name);
+  if (!n) return false;
+  if (full === n || full.startsWith(n + " ") || n.startsWith(full)) return true;
+  const base = e.symbol.replace(/\.(NS|BO)$/i, "").toLowerCase();
+  if (n.replace(/ /g, "") === base) return true;
+  const initials = full.split(" ").filter(Boolean).map((w) => w[0]).join("");
+  return initials.length >= 2 && (n === initials || n === initials + "l");
+}
+
 export function understand(article: ArticleInput, ctx: UnderstandContext): ArticleUnderstanding {
   const body = article.body ?? "";
   const text = `${article.title}\n${body}`;
@@ -296,7 +307,9 @@ export function understand(article: ArticleInput, ctx: UnderstandContext): Artic
   const amount = isRoundup || amountless ? null : (extractAmount(article.title) ?? extractAmount(text));
   // Show rupees when the story's figure was in rupees.
   rupeeContext = !!amount && /₹|\brs\b|\binr\b|crore|\bcr\b|lakh|rupee/i.test(amount.raw + " " + article.title);
-  const counterparty = event ? extractCounterparty(text, event.trigger) : null;
+  let counterparty = event ? extractCounterparty(text, event.trigger) : null;
+  // "Bharat Dynamics won an order from BDL": the counterparty is the company itself.
+  if (counterparty && primary.some((p) => isSameCompany(counterparty!, p))) counterparty = null;
 
   // Size relative to the company is the difference between "big number" and
   // "big deal". A Rs 500 crore order is routine for Reliance and transformative

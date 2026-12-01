@@ -249,7 +249,7 @@ export interface DetectedEvent {
 
 /** Counterparty: who the order came from, who is being acquired, who acted. */
 const COUNTERPARTY_RE =
-  /\b(?:from|by|with|for|against|awarded by|received from)\s+((?:the\s+)?(?:[A-Z][\w&.'-]*(?:\s+(?:of|the|and|&)?\s*)?){1,5})/;
+  /\b(?:[Ff]rom|[Bb]y|[Ww]ith|[Aa]gainst|[Aa]warded [Bb]y|[Rr]eceived [Ff]rom)\s+((?:the\s+)?(?:[A-Z][\w&.'-]*(?:\s+(?:of|the|and|&)?\s*)?){1,5})/;
 
 export function detectEvents(rawText: string): DetectedEvent[] {
   // Triggers use [^.] to stay inside one sentence; decimals ("Rs 11.65 crore")
@@ -309,6 +309,9 @@ export function detectEvents(rawText: string): DetectedEvent[] {
 const NOT_A_COUNTERPARTY =
   /^(January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Q[1-4]|FY\d*|The|This|That|Its|His|Her|Their|Rs|INR|USD|About|Around|Over|Nearly|Last|Next|Now|Today|Yesterday|Tomorrow|Year|Month|Week|Analysts?|Investors?|Shares?|Markets?)$/i;
 
+const PRODUCT_TAIL =
+  /\b(pipes?|systems?|vehicles?|projects?|supply|supplies|construction|plants?|units?|works|equipment|services|solutions|tubes?|cables?|wagons?|coaches|trains?|turbines?|modules?|panels?|ships?|vessels?|missiles?|rockets?|radars?|engines?|parts|components|materials?|products?)$/i;
+
 export function extractCounterparty(text: string, trigger: string): string | null {
   const at = text.indexOf(trigger);
   const window = at >= 0 ? text.slice(at, at + 220) : text.slice(0, 220);
@@ -318,6 +321,9 @@ export function extractCounterparty(text: string, trigger: string): string | nul
   // Drop a leading article ("the Ministry of Defence" -> "Ministry of Defence")
   // before the checks below, which test the first real word.
   name = name.replace(/^(the|a|an)\s+/i, "").trim();
+  // Title-case headlines capitalise every word, so the capture runs on into
+  // the next phrase ("NTPC For Solar Plant", "Coal India Worth Rs").
+  name = name.replace(/\s+(For|By|With|From|In|At|To|On|Worth|Rs|Cr|Crore|Order|Orders|Contract|Contracts|Deal|After|Amid|As|Via)\b.*$/, "").trim();
   // Trim a trailing stop-word the greedy capture pulled in.
   name = name.replace(/\s+(the|a|an|of|and|&|to|for|in|on|at)$/i, "").trim();
 
@@ -325,6 +331,8 @@ export function extractCounterparty(text: string, trigger: string): string | nul
   // A counterparty starting with a month/date word is a date phrase.
   if (NOT_A_COUNTERPARTY.test(name.split(/\s+/)[0])) return null;
   if (/^\d/.test(name)) return null;
+  // "with LSAW Pipes" names the product, not who placed the order.
+  if (/^with$/i.test(m[0].split(/\s+/)[0]) && PRODUCT_TAIL.test(name)) return null;
 
   return name.length >= 3 && name.length <= 60 ? name : null;
 }
