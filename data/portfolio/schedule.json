@@ -8,7 +8,7 @@
 "rebalance": "monthly; trades at the first close after the picks are published"
 },
 "forwardStart": "2026-11-30",
-"generatedAt": "2026-12-01T18:45:20+00:00",
+"generatedAt": "2026-12-01T19:12:13+00:00",
 "replay": [
 {
 "asOf": "2023-06-30",
@@ -1134,148 +1134,148 @@
 "forward": [
 {
 "asOf": "2026-11-30",
-"published": "2026-12-01T18:45:20+00:00",
-"eligible": 609,
+"published": "2026-12-01T19:12:13+00:00",
+"eligible": 893,
 "picks": [
 {
 "s": "GVPIL.NS",
-"score": 93.1,
-"value": 94.4,
-"momentum": 91.8,
+"score": 92.4,
+"value": 94.6,
+"momentum": 90.2,
 "ind": "Capital Goods"
-},
-{
-"s": "INDORAMA.NS",
-"score": 91.3,
-"value": 100.0,
-"momentum": 82.6,
-"ind": "Textiles"
 },
 {
 "s": "KTKBANK.NS",
 "score": 89.7,
-"value": 84.8,
-"momentum": 94.7,
+"value": 86.2,
+"momentum": 93.3,
 "ind": "Financial Services"
 },
 {
-"s": "MAYURUNIQ.NS",
-"score": 89.2,
-"value": 92.6,
-"momentum": 85.9,
-"ind": "Consumer Durables"
-},
-{
-"s": "JINDALSAW.NS",
-"score": 88.8,
-"value": 92.3,
-"momentum": 85.2,
-"ind": "Capital Goods"
-},
-{
-"s": "NITINSPIN.NS",
-"score": 88.5,
-"value": 82.1,
-"momentum": 94.9,
+"s": "SPORTKING.NS",
+"score": 89.1,
+"value": 82.5,
+"momentum": 95.7,
 "ind": "Textiles"
 },
 {
-"s": "BODALCHEM.NS",
-"score": 86.0,
-"value": 73.2,
-"momentum": 98.9,
-"ind": "Chemicals"
-},
-{
-"s": "MARKSANS.NS",
-"score": 85.7,
-"value": 81.4,
-"momentum": 90.0,
-"ind": "Healthcare"
-},
-{
-"s": "NATIONALUM.NS",
-"score": 85.4,
-"value": 93.3,
-"momentum": 77.5,
-"ind": "Metals & Mining"
-},
-{
-"s": "AKUMS.NS",
-"score": 85.3,
-"value": 78.0,
-"momentum": 92.6,
-"ind": "Healthcare"
-},
-{
-"s": "CHENNPETRO.NS",
-"score": 84.2,
-"value": 82.0,
-"momentum": 86.3,
-"ind": "Oil Gas & Consumable Fuels"
-},
-{
-"s": "GESHIP.NS",
-"score": 84.1,
-"value": 83.3,
-"momentum": 84.9,
-"ind": "Services"
-},
-{
-"s": "MANINDS.NS",
-"score": 84.0,
-"value": 76.0,
-"momentum": 92.0,
+"s": "JINDALSAW.NS",
+"score": 88.4,
+"value": 93.0,
+"momentum": 83.7,
 "ind": "Capital Goods"
 },
 {
-"s": "DHAMPURSUG.NS",
-"score": 83.4,
-"value": 89.5,
-"momentum": 77.2,
-"ind": "Fast Moving Consumer Goods"
+"s": "INDORAMA.NS",
+"score": 88.1,
+"value": 95.0,
+"momentum": 81.1,
+"ind": "Textiles"
 },
 {
-"s": "JAYNECOIND.NS",
-"score": 82.5,
-"value": 93.4,
-"momentum": 71.7,
-"ind": "Capital Goods"
-},
-{
-"s": "IDEA.NS",
-"score": 81.5,
-"value": 91.7,
-"momentum": 71.4,
-"ind": "Telecommunication"
-},
-{
-"s": "NRBBEARING.NS",
-"score": 80.6,
-"value": 70.6,
-"momentum": 90.5,
+"s": "UNIPARTS.NS",
+"score": 87.3,
+"value": 89.1,
+"momentum": 85.5,
 "ind": "Automobile and Auto Components"
 },
 {
-"s": "IBULLSLTD.NS",
-"score": 80.2,
-"value": 72.9,
-"momentum": 87.5,
-"ind": "Services"
+"s": "UTTAMSUGAR.NS",
+"score": 87.0,
+"value": 94.6,
+"momentum": 79.4,
+"ind": "Fast Moving Consumer Goods"
 },
 {
-"s": "BEPL.NS",
-"score": 79.5,
-"value": 84.1,
-"momentum": 74.9,
+"s": "MAYURUNIQ.NS",
+"score": 86.8,
+"value": 89.4,
+"momentum": 84.2,
+"ind": "Consumer Durables"
+},
+{
+"s": "BODALCHEM.NS",
+"score": 85.9,
+"value": 73.4,
+"momentum": 98.5,
 "ind": "Chemicals"
 },
 {
-"s": "KIRLOSENG.NS",
-"score": 79.3,
-"value": 67.3,
-"momentum": 91.3,
+"s": "NITINSPIN.NS",
+"score": 85.7,
+"value": 77.5,
+"momentum": 93.9,
+"ind": "Textiles"
+},
+{
+"s": "AKUMS.NS",
+"score": 85.2,
+"value": 78.8,
+"momentum": 91.5,
+"ind": "Healthcare"
+},
+{
+"s": "MARKSANS.NS",
+"score": 85.0,
+"value": 81.8,
+"momentum": 88.2,
+"ind": "Healthcare"
+},
+{
+"s": "SUNFLAG.NS",
+"score": 84.9,
+"value": 80.7,
+"momentum": 89.2,
 "ind": "Capital Goods"
+},
+{
+"s": "TMB.NS",
+"score": 84.9,
+"value": 81.3,
+"momentum": 88.5,
+"ind": "Financial Services"
+},
+{
+"s": "TBZ.NS",
+"score": 84.8,
+"value": 70.2,
+"momentum": 99.4,
+"ind": "Consumer Durables"
+},
+{
+"s": "CHENNPETRO.NS",
+"score": 84.0,
+"value": 83.3,
+"momentum": 84.7,
+"ind": "Oil Gas & Consumable Fuels"
+},
+{
+"s": "MANINDS.NS",
+"score": 83.3,
+"value": 76.3,
+"momentum": 90.4,
+"ind": "Capital Goods"
+},
+{
+"s": "WHEELS.NS",
+"score": 83.3,
+"value": 68.2,
+"momentum": 98.3,
+"ind": "Automobile and Auto Components"
+},
+{
+"s": "GESHIP.NS",
+"score": 83.1,
+"value": 82.8,
+"momentum": 83.3,
+"ind": "Services"
+},
+{
+"s": "DHAMPURSUG.NS",
+"score": 82.8,
+"value": 90.2,
+"momentum": 75.5,
+"ind": "Fast Moving Consumer Goods"
 }
 ]
 }
@@ -1432,10 +1432,14 @@
 }
 ]
 }
-}
-],
-"latestRanking": {
+},
+{
 "asOf": "2026-11-30",
+"replacedAt": "2026-12-01T19:12:13+00:00",
+"reason": "Republish at 18:45 UTC ranked only 609 stocks: a timing bug dropped stocks whose 1 Dec bar was not yet available. Fixed and re-ranked before the first trade.",
+"previous": {
+"asOf": "2026-11-30",
+"published": "2026-12-01T18:45:20+00:00",
 "eligible": 609,
 "picks": [
 {
@@ -1577,6 +1581,154 @@
 "value": 67.3,
 "momentum": 91.3,
 "ind": "Capital Goods"
+}
+]
+}
+}
+],
+"latestRanking": {
+"asOf": "2026-11-30",
+"eligible": 893,
+"picks": [
+{
+"s": "GVPIL.NS",
+"score": 92.4,
+"value": 94.6,
+"momentum": 90.2,
+"ind": "Capital Goods"
+},
+{
+"s": "KTKBANK.NS",
+"score": 89.7,
+"value": 86.2,
+"momentum": 93.3,
+"ind": "Financial Services"
+},
+{
+"s": "SPORTKING.NS",
+"score": 89.1,
+"value": 82.5,
+"momentum": 95.7,
+"ind": "Textiles"
+},
+{
+"s": "JINDALSAW.NS",
+"score": 88.4,
+"value": 93.0,
+"momentum": 83.7,
+"ind": "Capital Goods"
+},
+{
+"s": "INDORAMA.NS",
+"score": 88.1,
+"value": 95.0,
+"momentum": 81.1,
+"ind": "Textiles"
+},
+{
+"s": "UNIPARTS.NS",
+"score": 87.3,
+"value": 89.1,
+"momentum": 85.5,
+"ind": "Automobile and Auto Components"
+},
+{
+"s": "UTTAMSUGAR.NS",
+"score": 87.0,
+"value": 94.6,
+"momentum": 79.4,
+"ind": "Fast Moving Consumer Goods"
+},
+{
+"s": "MAYURUNIQ.NS",
+"score": 86.8,
+"value": 89.4,
+"momentum": 84.2,
+"ind": "Consumer Durables"
+},
+{
+"s": "BODALCHEM.NS",
+"score": 85.9,
+"value": 73.4,
+"momentum": 98.5,
+"ind": "Chemicals"
+},
+{
+"s": "NITINSPIN.NS",
+"score": 85.7,
+"value": 77.5,
+"momentum": 93.9,
+"ind": "Textiles"
+},
+{
+"s": "AKUMS.NS",
+"score": 85.2,
+"value": 78.8,
+"momentum": 91.5,
+"ind": "Healthcare"
+},
+{
+"s": "MARKSANS.NS",
+"score": 85.0,
+"value": 81.8,
+"momentum": 88.2,
+"ind": "Healthcare"
+},
+{
+"s": "SUNFLAG.NS",
+"score": 84.9,
+"value": 80.7,
+"momentum": 89.2,
+"ind": "Capital Goods"
+},
+{
+"s": "TMB.NS",
+"score": 84.9,
+"value": 81.3,
+"momentum": 88.5,
+"ind": "Financial Services"
+},
+{
+"s": "TBZ.NS",
+"score": 84.8,
+"value": 70.2,
+"momentum": 99.4,
+"ind": "Consumer Durables"
+},
+{
+"s": "CHENNPETRO.NS",
+"score": 84.0,
+"value": 83.3,
+"momentum": 84.7,
+"ind": "Oil Gas & Consumable Fuels"
+},
+{
+"s": "MANINDS.NS",
+"score": 83.3,
+"value": 76.3,
+"momentum": 90.4,
+"ind": "Capital Goods"
+},
+{
+"s": "WHEELS.NS",
+"score": 83.3,
+"value": 68.2,
+"momentum": 98.3,
+"ind": "Automobile and Auto Components"
+},
+{
+"s": "GESHIP.NS",
+"score": 83.1,
+"value": 82.8,
+"momentum": 83.3,
+"ind": "Services"
+},
+{
+"s": "DHAMPURSUG.NS",
+"score": 82.8,
+"value": 90.2,
+"momentum": 75.5,
+"ind": "Fast Moving Consumer Goods"
 }
 ]
 }
