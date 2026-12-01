@@ -48,6 +48,13 @@ describe.skipIf(!IN)("score backtest replay", () => {
     const universe: [string, string, string, string, number][] =
       JSON.parse(readFileSync(join(__dirname, "..", "..", "nlp", "eval", "fixtures", "universe.json"), "utf8"));
     const industry = new Map(universe.map((r) => [r[0], r[2]]));
+    // NSE's own classification (data/portfolio/industries.json) fills the ~2,100
+    // stocks outside the Nifty 500, whose list file is the only other source.
+    // Sector level, the same level the Nifty 500 file uses.
+    if (process.env.SB_INDUSTRY) {
+      const nse = JSON.parse(readFileSync(process.env.SB_INDUSTRY, "utf8")).symbols as Record<string, string[]>;
+      for (const [sym, levels] of Object.entries(nse)) if (!industry.get(sym) && levels[1]) industry.set(sym, levels[1]);
+    }
     const rows: Record<string, unknown>[] = [];
     let stocks = 0;
 

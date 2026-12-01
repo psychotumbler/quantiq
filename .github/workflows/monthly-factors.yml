@@ -7,7 +7,9 @@ name: monthly-factors
 # weekend or holiday 1st still gets picked up; a month is published only once.
 on:
   schedule:
-    - cron: "40 11 1-4 * *"
+    # GitHub drops some scheduled runs, so try three times a day; a month that
+    # is already published is skipped.
+    - cron: "40 5,11,17 1-5 * *"
   workflow_dispatch: {}
 
 permissions:
@@ -37,7 +39,20 @@ jobs:
           git fetch --depth=1 origin data
           git worktree add databranch origin/data
           cd databranch && git checkout -q -B data
+      - name: Already published this month?
+        id: gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, json, os
+          prev = (dt.date.today().replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
+          p = "databranch/data/portfolio/schedule.json"
+          fwd = json.load(open(p)).get("forward", []) if os.path.exists(p) else []
+          done = bool(fwd) and fwd[-1]["asOf"][:7] >= prev
+          print("skip=" + ("1" if done and os.environ.get("GITHUB_EVENT_NAME") == "schedule" else "0"))
+          PY
+          cat "$GITHUB_OUTPUT"
       - name: Refresh history (all NSE stocks)
+        if: steps.gate.outputs.skip != '1'
         env:
           PART: history
           HISTORY_REFRESH: "1"
@@ -45,27 +60,39 @@ jobs:
         # history every month would bloat the repository.
         run: python3 scripts/backfill.py --out work
       - name: Share counts from NSE filings
+        if: steps.gate.outputs.skip != '1'
         run: |
           python3 scripts/eval/nse_fundamentals.py databranch/data/backfill/nsefin nse_std.json
           python3 -c "import json; d=json.load(open('nse_std.json')); json.dump({s: [f['shares'] for f in fs if f.get('shares')][-1] for s, fs in d.items() if any(f.get('shares') for f in fs)}, open('shares.json', 'w'))"
-      - name: Replay scores point-in-time
+      - name: Industry tags for new listings (NSE classification)
+        if: steps.gate.outputs.skip != '1'
         env:
+          PART: nseindustry
+        run: python3 scripts/backfill.py --out databranch
+      - name: Replay scores point-in-time
+        if: steps.gate.outputs.skip != '1'
+        env:
+          SB_INDUSTRY: databranch/data/portfolio/industries.json
           SB_SHARES: shares.json
           SB_ALL: "1"
           SB_IN: work/data/backfill/history
           SB_OUT: rows_all.json
         run: npx vitest run src/analysis/eval/score-backtest
       - name: Keep the replay for inspection
+        if: steps.gate.outputs.skip != '1'
         uses: actions/upload-artifact@v4
         with:
           name: rows_all
           path: rows_all.json
           retention-days: 14
       - name: Replay health check
+        if: steps.gate.outputs.skip != '1'
         run: python3 scripts/eval/diagnose_rows.py rows_all.json
       - name: Publish picks and reference
+        if: steps.gate.outputs.skip != '1'
         run: python3 scripts/eval/monthly_portfolio.py rows_all.json databranch
       - name: Commit
+        if: steps.gate.outputs.skip != '1'
         run: |
           cd databranch
           git add -A

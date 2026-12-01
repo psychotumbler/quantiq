@@ -11,6 +11,7 @@
  * the news engine to recognise companies and their industries.
  */
 
+import { getPublished } from "@/services/published";
 import axios from "axios";
 import { splitCsvLine } from "@/lib/portfolioCsv";
 
@@ -156,9 +157,10 @@ export function getUniverse(): Promise<ListedCompany[]> {
   };
 
   const value = (async () => {
-    const [nifty500Csv, allCsv] = await Promise.all([
+    const [nifty500Csv, allCsv, nseIndustries] = await Promise.all([
       download(NIFTY500_URL),
       download(ALL_LISTED_URL),
+      getPublished<{ symbols?: Record<string, string[]> }>("industries.json"),
     ]);
     let core = parseNseList(nifty500Csv);
     if (core.length <= 50) {
@@ -169,6 +171,10 @@ export function getUniverse(): Promise<ListedCompany[]> {
     }
     const known = new Set(core.map((c) => c.symbol));
     const tail = parseAllListed(allCsv).filter((c) => !known.has(c.symbol));
+    // EQUITY_L.csv carries no industry; NSE's own classification (published
+    // weekly to the data branch) fills it at the Nifty 500 file's sector level.
+    const tags = nseIndustries?.symbols ?? {};
+    for (const c of tail) if (!c.industry && tags[c.symbol]?.[1]) c.industry = tags[c.symbol][1];
     return [...core, ...tail, ...US_LIST];
   })();
 
