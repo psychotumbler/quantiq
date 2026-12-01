@@ -175,7 +175,9 @@ export const liveProvider: DataProvider = {
     if (!quote) return null;
     return {
       ...quote,
-      marketCap: company?.marketCap ?? null,
+      // Yahoo's market-cap series went empty on 1 Dec 2026; price x shares is
+      // the fallback (the stock route refines it with NSE's share count).
+      marketCap: company?.marketCap ?? (company?.shares && quote.price ? company.shares * quote.price : null),
       peRatio: company?.peRatio ?? null,
       eps: company?.eps ?? null,
     };

@@ -446,9 +446,25 @@ def nsefin(out):
         open("NSEFIN_CONTINUE", "w").write(str(len(remaining)))
 
 
+def algocheck(base):
+    """The factor-portfolio bot as the live API runs it."""
+    payload = json.dumps({"bots": [{"id": "chk", "name": "check", "strategy": "factor-vm", "symbols": [],
+                                    "startingCapital": 1000000, "startDate": "2026-11-30", "costBps": 20, "currency": "INR"}]}).encode()
+    req = urllib.request.Request(f"{base}/api/algo", data=payload, headers={"User-Agent": UA, "Content-Type": "application/json"})
+    try:
+        r = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]["results"][0]
+        p = r.get("portfolio") or {}
+        print("algo: forwardMonths", p.get("forwardMonths"), "latest", (p.get("latest") or {}).get("asOf"),
+              "published", (p.get("latest") or {}).get("published"), "trades", len(r.get("trades", [])),
+              "curve", len(r.get("equityCurve", [])), "from", r.get("from"))
+    except Exception as e:
+        print("algo check failed", e)
+
+
 def apicheck():
     """Print key fields from the live stock API for a few symbols (deploy check)."""
     base = os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app").rstrip("/")
+    algocheck(base)
     for sym in (os.environ.get("NSEFIN_SYMBOLS") or "HDFCBANK.NS,TCS.NS,KEC.NS,ADANIPORTS.NS").split(","):
         body = get(f"{base}/api/stock/{sym}")
         if not body:
@@ -456,7 +472,9 @@ def apicheck():
         d = json.loads(body).get("data") or {}
         f = d.get("fundamentals") or {}
         fp = d.get("factorProfile") or {}
-        print(sym, {k: (round(f[k], 4) if isinstance(f.get(k), float) else f.get(k)) for k in ("roe", "peRatio", "priceToBook", "fcfYield", "debtToEquity", "netMargin")})
+        q = d.get("quote") or {}
+        print(sym, "mcap_cr", round(q["marketCap"] / 1e7) if q.get("marketCap") else None,
+              {k: (round(f[k], 4) if isinstance(f.get(k), float) else f.get(k)) for k in ("roe", "peRatio", "priceToBook", "fcfYield", "debtToEquity", "netMargin")})
         print("   provenance:", json.dumps(d.get("fundamentalsProvenance"))[:600])
         print("   factors:", [(x["key"], x["percentile"]) for x in fp.get("factors", [])])
         print("   notes:", [n[:160] for n in d.get("notes", []) if "NSE" in n or "disagree" in n])

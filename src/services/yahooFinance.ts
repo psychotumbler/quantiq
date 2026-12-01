@@ -856,6 +856,8 @@ export interface YahooCompany {
   marketCap: number | null;
   peRatio: number | null;
   eps: number | null;
+  /** Latest annual basic average share count: the fallback for price x shares. */
+  shares: number | null;
   /** Currency the statements are reported in. */
   currency: string | null;
 }
@@ -940,6 +942,7 @@ export function buildCompany(
     marketCap,
     peRatio: fresh(series.get(VALUATION_TS.pe), now),
     eps: latestPeriod ? at(annual, EPS_TYPE, latestPeriod) : null,
+    shares: latestPeriod ? at(annual, TS.shares, latestPeriod) : null,
     currency: statementCurrency,
   };
 }
@@ -1059,13 +1062,22 @@ const mcapCache = new Map<string, { at: number; value: number | null }>();
 
 async function fetchMarketCap(symbol: string): Promise<number | null> {
   try {
-    const { series } = await fetchTimeseries(symbol, [VALUATION_TS.marketCap], 2);
+    const { series } = await fetchTimeseries(symbol, [VALUATION_TS.marketCap, TS.shares], 6);
     // TypeSeries is a Map keyed by period end date; take the most recent.
-    const points = series.get(VALUATION_TS.marketCap);
-    if (!points || points.size === 0) return null;
-    const latestDate = [...points.keys()].sort().pop();
-    const value = latestDate ? points.get(latestDate) ?? null : null;
-    return value !== null && value > 0 ? value : null;
+    const latest = (m: TypeSeries | undefined) => {
+      if (!m || m.size === 0) return null;
+      const d = [...m.keys()].sort().pop();
+      const v = d ? m.get(d) ?? null : null;
+      return v !== null && v > 0 ? v : null;
+    };
+    const reading = latest(series.get(VALUATION_TS.marketCap));
+    if (reading !== null) return reading;
+    // Yahoo stopped returning trailingMarketCap on 1 Dec 2026: price x shares.
+    const shares = latest(series.get(TS.shares));
+    if (shares === null) return null;
+    const bars = await getPriceHistory(symbol, "5d");
+    const last = bars.length ? bars[bars.length - 1].close : null;
+    return last ? shares * last : null;
   } catch {
     return null;
   }

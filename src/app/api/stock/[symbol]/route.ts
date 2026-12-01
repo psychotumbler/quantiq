@@ -232,11 +232,15 @@ export async function GET(
     // Indian listings: replace profit-, equity- and cash-flow-based ratios
     // with the company's own NSE filings, reconciled against Yahoo.
     let provenance: FundamentalsProvenance = { source: "Yahoo", fields: {}, flags: [] };
+    let officialMarketCap: number | null = null;
     if (indianListing) {
       const official = await getPublished<OfficialFile>("fundamentals.json");
       const rec = official?.companies[symbol.replace(/\.BO$/i, ".NS").toUpperCase()];
       if (rec) {
-        const applied = applyOfficial(fundamentals, rec, rawQuote?.marketCap ?? null);
+        // NSE's latest filed share count x price beats Yahoo's annual average.
+        const officialCap = rec.values.shares && rawQuote?.price ? rec.values.shares * rawQuote.price : null;
+        officialMarketCap = officialCap;
+        const applied = applyOfficial(fundamentals, rec, officialCap ?? rawQuote?.marketCap ?? null);
         fundamentals = applied.fundamentals;
         provenance = applied.provenance;
         if (financialSector) fundamentals = { ...fundamentals, fcfYield: null, fcfPerShare: null };
@@ -248,7 +252,7 @@ export async function GET(
 
     // Some quote sources carry no volume. Fill it from the bars we already
     // have: last session's volume and the three-month (63-session) average.
-    let quote = rawQuote;
+    let quote = rawQuote && officialMarketCap ? { ...rawQuote, marketCap: officialMarketCap } : rawQuote;
     if (quote && (quote.volume === null || quote.avgVolume === null)) {
       const volumes = priceHistory
         .map((bar) => bar.volume)
