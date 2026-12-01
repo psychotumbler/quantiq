@@ -457,7 +457,45 @@ def nseindustry(out):
     only = os.environ.get("NSEFIN_SYMBOLS")
     if only:
         syms = [x for x in only.split(",") if x]
-    fetch = _nse_session()
+    import http.cookiejar
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    base_hdr = {"User-Agent": UA, "Accept": "application/json,text/html,*/*", "Accept-Language": "en-US,en;q=0.9"}
+
+    def raw(url, referer=None):
+        h = dict(base_hdr)
+        if referer:
+            h["Referer"] = referer
+        try:
+            with op.open(urllib.request.Request(url, headers=h), timeout=40) as r:
+                return r.status, r.read()
+        except Exception as e:
+            return getattr(e, "code", str(e)), b""
+
+    print("home", raw("https://www.nseindia.com/")[0])
+    if only:
+        sym = syms[0]
+        page = f"https://www.nseindia.com/get-quotes/equity?symbol={sym}"
+        print("quote page", raw(page)[0])
+        for u in [f"https://www.nseindia.com/api/quote-equity?symbol={sym}",
+                  f"https://www.nseindia.com/api/quote-equity?symbol={sym}&section=trade_info",
+                  f"https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol={sym}",
+                  f"https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getMetaData&symbol={sym}",
+                  f"https://www.nseindia.com/api/equity-meta-info?symbol={sym}"]:
+            st_, b = raw(u, page)
+            print("PROBE", st_, u, "|", b[:400])
+
+    def fetch(url, tries=3):
+        sym_ = urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("symbol", [""])[0]
+        page = f"https://www.nseindia.com/get-quotes/equity?symbol={sym_}"
+        for i in range(tries):
+            st_, b = raw(url, page)
+            if st_ == 200 and b:
+                return b
+            if st_ in (401, 403):
+                raw("https://www.nseindia.com/"); raw(page)
+            time.sleep(2 * (i + 1))
+        return None
     path = os.path.join(out, "data", "portfolio", "industries.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     result = {}
