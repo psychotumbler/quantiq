@@ -30,6 +30,8 @@ const IN = process.env.SB_IN;
 /** Indian listed companies must publish annual results within 60 days of year-end; 90 is a safe margin. */
 const LAG_DAYS = 90;
 const RF = 0.068;
+const SHARES: Record<string, number> = process.env.SB_SHARES
+  ? JSON.parse(readFileSync(process.env.SB_SHARES, "utf8")) : {};
 const DAY = 86_400_000;
 
 type Bar = [string, number | null, number | null, number | null, number | null, number | null];
@@ -67,6 +69,13 @@ describe.skipIf(!IN)("score backtest replay", () => {
         .map(([d, v]) => ({ t: Date.parse(d), v, i: dates.findIndex((x) => x >= d) }))
         .filter((r) => r.i >= 0 && r.v > 0);
       const statementCurrency = h.currencies?.annualTotalRevenue ?? null;
+      // When Yahoo's market-cap series is empty (it was for every stock on
+      // 1 Dec 2026), market value = shares outstanding x price. Shares: the
+      // latest NSE filing (SB_SHARES), else Yahoo's basic average shares.
+      // The price series is split-adjusted to today's share basis, so the
+      // latest share count is the consistent one to multiply it by.
+      const yahooShares = (h.series?.annualBasicAverageShares ?? []).slice().sort()[(h.series?.annualBasicAverageShares ?? []).length - 1]?.[1] ?? null;
+      const shares: number | null = SHARES[symbol] ?? yahooShares;
 
       for (const i of monthEnds(dates)) {
         // SB_ALL=1 also keeps recent months with no forward return yet: they
@@ -91,7 +100,8 @@ describe.skipIf(!IN)("score backtest replay", () => {
             // Nearest market-cap reading (earlier preferred), moved to asOf by price.
             const before = capReadings.filter((r) => r.t <= t);
             const ref = before.length ? before[before.length - 1] : capReadings[0];
-            const mcap = ref ? ref.v * (adj[i] / adj[ref.i]) : null;
+            const mcap = ref ? ref.v * (adj[i] / adj[ref.i])
+              : shares && bars[i].close ? shares * (bars[i].close as number) : null;
             const ni = [...(series.get("annualNetIncome") ?? new Map()).entries()].sort().pop()?.[1] ?? null;
             if (mcap) {
               series.set(VALUATION_TS.marketCap, new Map([[asOf, mcap]]));

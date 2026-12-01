@@ -48,6 +48,10 @@ def main(rows_path, data_dir):
     replay = [m for m in ps.run([r for r in rows if r["d"] < FORWARD_START], "B")]
     if latest >= FORWARD_START and (not forward or forward[-1]["asOf"] < latest):
         elig = sorted([r for r in rows if r["d"] == latest and r["B"] is not None], key=lambda r: -r["B"])
+        # Never publish a broken month: on 1 Dec 2026 Yahoo's market-cap series
+        # came back empty, every value score was missing and the list was empty.
+        if len(elig) < 100:
+            raise SystemExit(f"only {len(elig)} stocks could be ranked for {latest}; refusing to publish")
         forward.append({
             "asOf": latest,
             "published": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

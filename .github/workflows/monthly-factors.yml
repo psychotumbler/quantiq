@@ -44,8 +44,13 @@ jobs:
         # Into a scratch folder, not the data branch: re-committing ~60 MB of
         # history every month would bloat the repository.
         run: python3 scripts/backfill.py --out work
+      - name: Share counts from NSE filings
+        run: |
+          python3 scripts/eval/nse_fundamentals.py databranch/data/backfill/nsefin nse_std.json
+          python3 -c "import json; d=json.load(open('nse_std.json')); json.dump({s: [f['shares'] for f in fs if f.get('shares')][-1] for s, fs in d.items() if any(f.get('shares') for f in fs)}, open('shares.json', 'w'))"
       - name: Replay scores point-in-time
         env:
+          SB_SHARES: shares.json
           SB_ALL: "1"
           SB_IN: work/data/backfill/history
           SB_OUT: rows_all.json
