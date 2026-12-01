@@ -531,6 +531,14 @@ def nseindustry(out):
         time.sleep(0.25)
     if only:
         return
+    # A few filers come back in capitals ("AUTOMOBILE", "TEXTILES"); map them onto
+    # the title-case names everyone else uses, so a sector is one bucket.
+    names = {v[1] for v in result.values() if v[1] and not v[1].isupper()}
+    for v in result.values():
+        if v[1].isupper():
+            hit = [n for n in names if n.lower().startswith(v[1].lower())]
+            if hit:
+                v[1] = min(hit, key=len)
     json.dump({"generatedAt": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
                "source": "NSE getSymbolData industry classification",
                "levels": ["macro", "sector", "industry", "basicIndustry"],
