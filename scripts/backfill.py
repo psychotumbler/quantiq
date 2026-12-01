@@ -465,6 +465,19 @@ def apicheck():
     """Print key fields from the live stock API for a few symbols (deploy check)."""
     base = os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app").rstrip("/")
     algocheck(base)
+    try:
+        items = (json.loads(get(f"{base}/api/intel") or "{}").get("data") or {}).get("articles") or []
+        print("intel items", len(items))
+        for it in items:
+            blob = json.dumps(it)
+            if "APL" in blob and "Apollo" in blob:
+                print("  APL:", (it.get("title") or "")[:110], "|", it.get("summary"), "| events",
+                      (it.get("event") or {}).get("type"), "| coverage", json.dumps(it.get("coverage"))[:200],
+                      "| mat", (it.get("materiality") or {}).get("score"))
+        for it in items[:6]:
+            print("  top:", it.get("summary"))
+    except Exception as e:
+        print("intel check failed", e)
     for sym in (os.environ.get("NSEFIN_SYMBOLS") or "HDFCBANK.NS,TCS.NS,KEC.NS,ADANIPORTS.NS").split(","):
         body = get(f"{base}/api/stock/{sym}")
         if not body:
