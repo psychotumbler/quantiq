@@ -37,9 +37,20 @@ const DAY = 86_400_000;
 type Bar = [string, number | null, number | null, number | null, number | null, number | null];
 interface Hist { bars: Bar[]; series: Record<string, [string, number][]> | null; currencies: Record<string, string> | null }
 
-function monthEnds(dates: string[]): number[] {
+function monthEnds(dates: string[], today = new Date().toISOString().slice(0, 10)): number[] {
   const out: number[] = [];
   for (let i = 0; i < dates.length - 1; i++) if (dates[i].slice(0, 7) !== dates[i + 1].slice(0, 7)) out.push(i);
+  // The last bar closes its month too once that month is over: without this a
+  // stock counted as at the 30 Nov month-end only if Yahoo already had its
+  // 1 Dec bar, and on 1 Dec 2026 a run ranked 609 stocks instead of ~890.
+  // Only for the month that just ended, and only a bar in its last week, so a
+  // delisted stock's final day never becomes a stray "month-end" of its own.
+  const last = dates.length - 1;
+  const t = new Date(`${today.slice(0, 7)}-01T00:00:00Z`);
+  t.setUTCDate(0);
+  const prevMonth = t.toISOString().slice(0, 7);
+  if (last >= 0 && dates[last].slice(0, 7) === prevMonth && Number(dates[last].slice(8, 10)) >= t.getUTCDate() - 6
+      && out[out.length - 1] !== last) out.push(last);
   return out;
 }
 

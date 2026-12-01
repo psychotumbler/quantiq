@@ -61,6 +61,11 @@ def main(rows_path, data_dir):
         # came back empty, every value score was missing and the list was empty.
         if len(elig) < 100:
             raise SystemExit(f"only {len(elig)} stocks could be ranked for {latest}; refusing to publish")
+        # A sudden drop in rankable stocks is a data problem, not a market event.
+        prior = [m["eligible"] for m in forward] + [r["previous"]["eligible"] for r in revisions
+                                                    if r["previous"].get("eligible", 0) >= 800]
+        if prior and len(elig) < 0.85 * max(prior[-3:]):
+            raise SystemExit(f"only {len(elig)} stocks ranked for {latest} vs {max(prior[-3:])} before; refusing to publish")
         forward.append({
             "asOf": latest,
             "published": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
