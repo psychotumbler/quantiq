@@ -197,7 +197,7 @@ function writeSummary(
       : "No listed company or corporate event identified.";
   }
 
-  const who = primary.length ? primary[0].name : "An unnamed company";
+  const who = primary.length ? primary[0].name : "A company";
   const parts: string[] = [];
 
   switch (event.type) {
