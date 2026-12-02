@@ -557,6 +557,13 @@ def algocheck(base):
         print("algo: forwardMonths", p.get("forwardMonths"), "latest", (p.get("latest") or {}).get("asOf"),
               "published", (p.get("latest") or {}).get("published"), "trades", len(r.get("trades", [])),
               "curve", len(r.get("equityCurve", [])), "from", r.get("from"))
+        for t in r.get("trades", []):
+            print("  trade", t.get("date"), t.get("side"), t.get("symbol"), "shares", t.get("shares"),
+                  "price", t.get("price"), "value", round(t.get("value") or 0), "fees", round(t.get("fees") or 0, 2))
+        for pt in r.get("equityCurve", [])[-5:]:
+            print("  curve", json.dumps(pt))
+        print("  equity", r.get("equity"), "cash", r.get("cash"), "return", r.get("totalReturn"),
+              "bench", r.get("benchmarkReturn"), "skipped", r.get("skipped"))
     except Exception as e:
         print("algo check failed", e)
 
