@@ -43,18 +43,27 @@ describe("story clustering", () => {
 });
 
 describe("deal stories", () => {
-  it("treats a scrapped deal as called off and keeps its coverage together", () => {
+  it("a partly scrapped deal is a revised deal, and the story says so", () => {
     const a = u("Tata Steel scraps ₹28,000-cr APL Apollo asset sale after stakeholder pushback", "ET", "2026-12-01T13:00:00Z");
     const b = u("Tata Steel scraps ₹28,000-crore asset sale to APL Apollo, cuts stake purchase", "Mint", "2026-12-01T12:30:00Z");
     const c = u("Tata Steel, APL Apollo boards to weigh investor concerns over $3.47 billion deal", "Reuters", "2026-11-29T17:01:00Z");
     expect(a.event?.type).toBe("deal-off");
-    expect(b.event?.type).toBe("deal-off");
-    const { stories } = clusterStories([a, b, c].sort((x, y) => y.materiality.score - x.materiality.score));
+    expect(b.event?.label).toBe("Deal revised"); // "...cuts stake purchase"
+    const d = u("APL Apollo share price jumps 5%, Tata Steel down 1% as deal revised", "Mint", "2026-12-02T05:00:00Z");
+    expect(d.event?.label).toBe("Deal revised");
+    const { stories } = clusterStories([a, b, c, d].sort((x, y) => y.materiality.score - x.materiality.score));
     expect(stories).toHaveLength(1);
-    expect(stories[0].coverage?.count).toBe(3);
+    expect(stories[0].coverage?.count).toBe(4);
+    expect(stories[0].event?.label).toBe("Deal revised");
+    expect(stories[0].summary).toMatch(/has been revised/);
   });
 
   it("still keeps two different deals of the same companies apart when amounts clash", () => {
     expect(sameStory(u("Tata Steel to buy 10% of APL Apollo for ₹2,000 crore"), u("Tata Steel sells ₹28,000-crore unit to APL Apollo"))).toBe(false);
+  });
+
+  it("a deal that is simply called off stays called off, and never says 'An unnamed company'", () => {
+    expect(u("Infosys calls off acquisition of US firm").event?.type).toBe("deal-off");
+    expect(u("Board terminates merger with Acme").summary).toBe("A deal has been called off.");
   });
 });

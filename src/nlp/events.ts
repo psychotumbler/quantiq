@@ -251,6 +251,9 @@ export interface DetectedEvent {
 const COUNTERPARTY_RE =
   /\b(?:[Ff]rom|[Bb]y|[Ww]ith|[Aa]gainst|[Aa]warded [Bb]y|[Rr]eceived [Ff]rom)\s+((?:the\s+)?(?:[A-Z][\w&.'-]*(?:\s+(?:of|the|and|&)?\s*)?){1,5})/;
 
+const DEAL_REVISED =
+  /\b(revis(ed|es|ion|ing)|restructur\w+|renegotiat\w+|rework\w*|re-?jig\w*|scal(ed|es|ing) (back|down)|pare[sd]? (back|down)|trim(s|med)?|cuts? (its |the )?(stake|holding) (purchase|acquisition|buy)|smaller stake|reduced stake|amend(ed|s|ment))\b/i;
+
 export function detectEvents(rawText: string): DetectedEvent[] {
   // Triggers use [^.] to stay inside one sentence; decimals ("Rs 11.65 crore")
   // and abbreviations ("Rs.") would otherwise end the sentence early.
@@ -272,6 +275,16 @@ export function detectEvents(rawText: string): DetectedEvent[] {
     }
   }
 
+  // "...as deal revised": no trigger fires on a revision alone.
+  const DEAL_NOUN = /\b(deal|acquisition|merger|asset sale|stake (sale|purchase)|takeover|open offer|buyout|transaction)\b/i;
+  if (!hits.some((h) => h.type === "m&a" || h.type === "deal-off")) {
+    const m = new RegExp(`${DEAL_NOUN.source}[^.]{0,40}${DEAL_REVISED.source}|${DEAL_REVISED.source}[^.]{0,40}${DEAL_NOUN.source}`, "i").exec(text);
+    if (m) {
+      const ma = EVENTS.find((d) => d.type === "m&a")!;
+      hits.push({ type: "m&a", label: "Deal revised", polarity: "neutral", weight: ma.weight, trigger: m[0].slice(0, 120), confidence: 0 });
+    }
+  }
+
   if (!hits.length) return [];
 
   const head = text.split("\n")[0] ?? "";
@@ -279,6 +292,19 @@ export function detectEvents(rawText: string): DetectedEvent[] {
   if (/\b(arbitra\w+|tribunal|court)\b/i.test(head)) {
     const i = hits.findIndex((h) => h.type === "order-win");
     if (i >= 0 && hits.some((h) => h.type === "legal")) hits.splice(i, 1);
+  }
+  // "Scraps the asset sale, cuts stake purchase" / "as deal revised": part of
+  // the deal goes, the deal stays. That is a revised deal, not a dead one.
+  const off = hits.findIndex((h) => h.type === "deal-off");
+  if (off >= 0 && DEAL_REVISED.test(text)) {
+    const ma = EVENTS.find((d) => d.type === "m&a")!;
+    const trigger = hits[off].trigger;
+    hits.splice(off, 1);
+    const st = hits.findIndex((h) => h.type === "stake-change");
+    if (st >= 0) hits.splice(st, 1);
+    if (!hits.some((h) => h.type === "m&a"))
+      hits.push({ type: "m&a", label: "Deal revised", polarity: "neutral", weight: ma.weight, trigger, confidence: 0 });
+    else for (const h of hits) if (h.type === "m&a") { h.label = "Deal revised"; h.polarity = "neutral"; }
   }
   // A deal called off mentions the deal; it isn't one.
   if (hits.some((h) => h.type === "deal-off")) {

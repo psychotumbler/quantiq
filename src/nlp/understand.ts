@@ -205,12 +205,16 @@ function writeSummary(
       parts.push(`${who} won an order${amount && !amount.isValuation ? ` worth about ${fmtUsd(amount.usdMillion)}` : ""}${counterparty ? ` from ${counterparty}` : ""}.`);
       break;
     case "deal-off":
-      parts.push(`A deal involving ${who}${amount ? ` worth about ${fmtUsd(amount.usdMillion)}` : ""} has been called off.`);
+      parts.push(`A deal${primary.length ? ` involving ${who}` : ""}${amount ? ` worth about ${fmtUsd(amount.usdMillion)}` : ""} has been called off.`);
       break;
     case "order-cancel":
       parts.push(`An order or contract${primary.length ? ` held by ${who}` : ""} was cancelled${amount ? `, worth about ${fmtUsd(amount.usdMillion)}` : ""}.`);
       break;
     case "m&a":
+      if (event.label === "Deal revised") {
+        parts.push(`A deal${primary.length ? ` involving ${who}` : ""} has been revised.${amount ? ` The figure in the headline is about ${fmtUsd(amount.usdMillion)}.` : ""}`);
+        break;
+      }
       parts.push(`${who} is involved in an acquisition or stake deal${amount ? ` of about ${fmtUsd(amount.usdMillion)}` : ""}.`);
       break;
     case "fundraise":

@@ -132,6 +132,13 @@ export function clusterStories(articles: ArticleUnderstanding[]): {
       firstSeen: times.length ? new Date(Math.min(...times)).toISOString() : null,
       others: group.slice(1, 9).map((g) => ({ title: g.title, url: g.url, source: g.source, publishedAt: g.publishedAt })),
     };
+    // One outlet says the deal is off, another (often later) that it was
+    // revised: the revision is the more precise account of what happened.
+    const revised = group.find((g) => g.event?.label === "Deal revised");
+    if (s.event?.type === "deal-off" && revised) {
+      s.event = revised.event;
+      s.summary = revised.summary;
+    }
     applyCoverage(s);
   }
   return { stories, merged: articles.length - stories.length };
