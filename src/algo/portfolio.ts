@@ -84,9 +84,17 @@ function closeAsOf(s: ReturnType<typeof clean>, date: string): number | null {
   return best;
 }
 
-/** IST calendar date of an ISO timestamp. */
-function istDate(iso: string): string {
-  return new Date(Date.parse(iso) + 330 * 60_000).toISOString().slice(0, 10);
+/**
+ * First NSE session whose close (15:30 IST) comes after the publish time.
+ * Published before 15:30 IST trades that day's close; after it, the next
+ * session's. (The old rule always skipped to the next day, so a list published
+ * at 00:42 IST on 2 Dec waited for 3 Dec.)
+ */
+function firstCloseAfter(iso: string, calendar: string[]): string | null {
+  const ist = new Date(Date.parse(iso) + 330 * 60_000).toISOString();
+  const day = ist.slice(0, 10);
+  const beforeClose = ist.slice(11, 16) < "15:30";
+  return calendar.find((d) => (beforeClose ? d >= day : d > day)) ?? null;
 }
 
 export function runPortfolioBot(
@@ -101,7 +109,7 @@ export function runPortfolioBot(
 
   // Calendar: benchmark trading days.
   const calendar = bench.dates;
-  const entryDate = (published: string) => calendar.find((d) => d > istDate(published)) ?? null;
+  const entryDate = (published: string) => firstCloseAfter(published, calendar);
 
   const months = schedule.forward
     .map((m) => ({ ...m, entry: entryDate(m.published) }))

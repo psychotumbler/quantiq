@@ -30,6 +30,15 @@ describe("factor portfolio bot", () => {
     expect(r.from).toBe("2026-12-02");
   });
 
+  it("trades the same day's close when published before 15:30 IST", () => {
+    const at = (published: string) => runPortfolioBot(config,
+      { ...schedule, forward: [{ ...schedule.forward[0], published }] },
+      { "A.NS": bars(100, 1), "B.NS": bars(50, 1) }, bars(1000, 10)).from;
+    expect(at("2026-12-01T19:12:13Z")).toBe("2026-12-02"); // 00:42 IST on 2 Dec
+    expect(at("2026-12-02T09:00:00Z")).toBe("2026-12-02"); // 14:30 IST
+    expect(at("2026-12-02T10:30:00Z")).toBe("2026-12-03"); // 16:00 IST, after the close
+  });
+
   it("swaps only the names that changed, paying costs on each fill", () => {
     const jan = r.trades.filter((t) => t.date === "2027-01-04");
     expect(jan.map((t) => `${t.side} ${t.symbol}`).sort()).toEqual(["BUY C.NS", "SELL A.NS"]);
