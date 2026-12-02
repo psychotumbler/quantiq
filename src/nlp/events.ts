@@ -252,7 +252,7 @@ const COUNTERPARTY_RE =
   /\b(?:[Ff]rom|[Bb]y|[Ww]ith|[Aa]gainst|[Aa]warded [Bb]y|[Rr]eceived [Ff]rom)\s+((?:the\s+)?(?:[A-Z][\w&.'-]*(?:\s+(?:of|the|and|&)?\s*)?){1,5})/;
 
 const DEAL_REVISED =
-  /\b(revis(ed|es|ion|ing)|restructur\w+|renegotiat\w+|rework\w*|re-?jig\w*|scal(ed|es|ing) (back|down)|pare[sd]? (back|down)|trim(s|med)?|cuts? (its |the )?(stake|holding) (purchase|acquisition|buy)|smaller stake|reduced stake|amend(ed|s|ment))\b/i;
+  /\b(revis(ed|es|ion|ing)|restructur\w+|renegotiat\w+|rework\w*|re-?jig\w*|redr[ae]w\w*|scal(ed|es|ing) (back|down)|pare[sd]? (back|down)|trim(s|med)?|cuts? (its |the )?(stake|holding) (purchase|acquisition|buy)|smaller stake|reduced stake|amend(ed|s|ment))\b/i;
 
 export function detectEvents(rawText: string): DetectedEvent[] {
   // Triggers use [^.] to stay inside one sentence; decimals ("Rs 11.65 crore")

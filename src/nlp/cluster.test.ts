@@ -56,6 +56,8 @@ describe("deal stories", () => {
     expect(stories[0].coverage?.count).toBe(4);
     expect(stories[0].event?.label).toBe("Deal revised");
     expect(stories[0].summary).toMatch(/has been revised/);
+    // the redrawn deal's new, smaller figure is the same story
+    expect(sameStory(a, u("Shareholder pressure forces Tata Steel to redraw APL Apollo deal worth ₹6,000 crore", "BS", "2026-12-02T08:00:00Z"))).toBe(true);
   });
 
   it("still keeps two different deals of the same companies apart when amounts clash", () => {

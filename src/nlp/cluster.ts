@@ -75,6 +75,11 @@ export function sameStory(a: ArticleUnderstanding, b: ArticleUnderstanding): boo
   // clash in the amount.
   const sb = new Set(b.primary.map((p) => p.symbol));
   const shared = a.primary.filter((p) => sb.has(p.symbol)).length;
+  // A revised or called-off deal is reported with both the old and the new
+  // figure (₹28,000 cr scrapped, ₹6,000 cr stake kept), so between two named
+  // companies the figures may differ.
+  const reworked = (x: ArticleUnderstanding) => x.event?.type === "deal-off" || x.event?.label === "Deal revised";
+  if (shared >= 2 && (reworked(a) || reworked(b))) return true;
   if (amountsClash) return false;
   if (shared >= 2) return true;
 
