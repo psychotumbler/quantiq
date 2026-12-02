@@ -557,6 +557,23 @@ def algocheck(base):
         print("algo: forwardMonths", p.get("forwardMonths"), "latest", (p.get("latest") or {}).get("asOf"),
               "published", (p.get("latest") or {}).get("published"), "trades", len(r.get("trades", [])),
               "curve", len(r.get("equityCurve", [])), "from", r.get("from"))
+        # Cross-check fills against NSE's own closing prices for that day.
+        nse_close = {}
+        for day in sorted({t.get("date") for t in r.get("trades", []) if t.get("date")}):
+            ymd = day.replace("-", "")
+            body = get(f"https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip",
+                       headers={"Referer": "https://www.nseindia.com/", "Accept": "*/*"})
+            if not body:
+                print("  bhavcopy unavailable for", day); continue
+            import csv as _csv
+            z = zipfile.ZipFile(io.BytesIO(body))
+            for row in _csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode())):
+                if row.get("SctySrs") in ("EQ", "BE", "BZ", "SM", "ST"):
+                    nse_close[(day, row["TckrSymb"] + ".NS")] = float(row["ClsPric"])
+        for t in r.get("trades", []):
+            c = nse_close.get((t.get("date"), t.get("symbol")))
+            if c:
+                print("  vs NSE close", t.get("symbol"), c, "diff %.3f%%" % (100 * ((t.get("price") or 0) / c - 1)))
         for t in r.get("trades", []):
             print("  trade", t.get("date"), t.get("side"), t.get("symbol"), "shares", t.get("shares"),
                   "price", t.get("price"), "value", round(t.get("value") or 0), "fees", round(t.get("fees") or 0, 2))
