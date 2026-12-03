@@ -553,7 +553,7 @@ export function NexusView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
   const officialCount = data.deals.filter((d) => d.official).length;
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       {/* Masthead */}
       <section className="overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-emerald-950/40 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -588,7 +588,7 @@ export function NexusView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
       </section>
 
       {/* Theme strip */}
-      <div className="flex gap-3 overflow-x-auto pb-1">
+      <div className="flex min-w-0 max-w-full gap-3 overflow-x-auto pb-1">
         <button
           type="button"
           onClick={() => { setThemeId(null); setCompany(null); }}

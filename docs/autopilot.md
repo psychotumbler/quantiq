@@ -100,7 +100,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T16. README:** what QuantIQ is, a link to docs/VALIDATION.md, and how to run it locally (no secrets).
 - [x] **T17. CI:** a GitHub Actions workflow that runs `npm test` and a typecheck on every push to main, so a broken commit is flagged even though Vercel deploys anyway.
 - [x] **T18. UI smoke test:** run the app locally on sample data and screenshot the stock page (classification line, Altman Z), Algo tab (corrections panel) and Intel feed with Playwright. Fix anything visibly broken.
-- [ ] **T19. Mobile layout check (390 px wide).** He uses the app on his phone. Screenshot Markets, Analyze, Intel and Algo at phone width on sample data, and fix overflow or cramped elements.
+- [x] **T19. Mobile layout check (390 px wide).** He uses the app on his phone. Screenshot Markets, Analyze, Intel and Algo at phone width on sample data, and fix overflow or cramped elements.
 - [ ] **T20. Amount misses:** list every amount mismatch on the four eval sets plus heldout3. Fix generalisable patterns (lakh, bn, ranges) and check old vs new on the archive.
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
@@ -312,4 +312,12 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   2. The search dropdown reopened over the result after Analyze (a late autocomplete reply).
   3. The Intel empty state said "Nothing matches that filter" even when no source was reachable. It now says which case it is.
 - Docs: VALIDATION.md now also shows the app's re-run replay (test +8.3% vs +10.3%) next to the frozen study (+23.0% vs +20.0%).
+
+### T19 - done 3 Dec
+- At 390 px every page was 648 px wide, so the whole site scrolled sideways on phones. The cause was the 8-tab bar.
+- Fixed:
+  1. The tab bar scrolls on its own and sits on its own row under the logo on small screens. The active tab auto-scrolls into view.
+  2. Panel headers wrap (the watchlist's "Add ticker" form was widening Markets).
+  3. The News Nexus theme strip is contained.
+- All 8 tabs now measure exactly 390 px wide. Desktop layout is unchanged (lg breakpoint).
 

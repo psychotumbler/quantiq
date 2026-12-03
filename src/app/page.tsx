@@ -63,6 +63,12 @@ export default function Home() {
   );
   const { view, symbol } = parseHash(hash);
 
+  // On a phone the tab bar scrolls sideways: keep the current tab in view.
+  useEffect(() => {
+    document.querySelector('nav[aria-label="Views"] [aria-current="page"]')
+      ?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [view]);
+
   const [market, setMarket] = useState<MarketRouteData | null>(null);
   const [marketFailed, setMarketFailed] = useState(false);
 
@@ -119,14 +125,16 @@ export default function Home() {
               </span>
             </button>
 
-            <nav aria-label="Views" className="flex gap-1">
+            {/* On a phone the eight tabs are wider than the screen: let the tab
+                bar scroll sideways on its own instead of widening the page. */}
+            <nav aria-label="Views" className="order-last -mx-1 flex w-full min-w-0 gap-1 overflow-x-auto px-1 lg:order-none [scrollbar-width:none] lg:w-auto lg:overflow-visible [&::-webkit-scrollbar]:hidden">
               {TABS.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => go(tab.id, tab.id === view ? symbol : "")}
                   aria-current={view === tab.id ? "page" : undefined}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
+                  className={`shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition ${
                     view === tab.id
                       ? "bg-emerald-500/15 text-emerald-300"
                       : "text-gray-400 hover:bg-gray-900 hover:text-gray-100"

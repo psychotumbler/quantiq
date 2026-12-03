@@ -16,9 +16,11 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={`rounded-xl border border-gray-800 bg-gray-900 p-5 ${className}`}>
-      <div className="mb-4 flex items-start justify-between gap-4">
-        <div>
+    <section className={`min-w-0 rounded-xl border border-gray-800 bg-gray-900 p-5 ${className}`}>
+      {/* Wraps on a phone so a header action (the watchlist's "Add ticker")
+          drops below the title instead of widening the page. */}
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0">
           <h2 className="text-base font-semibold text-white">{title}</h2>
           {subtitle && <p className="mt-0.5 text-xs text-gray-500">{subtitle}</p>}
         </div>
