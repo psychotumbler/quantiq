@@ -6,9 +6,13 @@ name: intel-collect
 on:
   # GitHub drops scheduled runs when it is busy (only ~2 of 6 fired per day),
   # so ask twice as often at quiet minutes; the collector de-duplicates.
+  # 3 Dec: none fired between 08:11 and 22:30 UTC, so also ask hourly. A run
+  # loops ~5.5 h and the concurrency group keeps one queued, so extra asks
+  # only shorten the gap after a dropped run.
   schedule:
     - cron: "17 */4 * * *"
     - cron: "43 2-23/4 * * *"
+    - cron: "29 * * * *"
   workflow_dispatch:
     inputs:
       kind:
