@@ -62,7 +62,8 @@ const STOP_TOKENS = new Set([
  *  Transport Systems" and "Wealth First Portfolio Managers" are real listed
  *  companies whose names would otherwise match the words "total" and "wealth". */
 const GENERIC = new Set([
-  ...STOP_TOKENS, "asset", "assets", "reconstruction", "transport", "transportation", "wealth",
+  ...STOP_TOKENS, "chennai", "mumbai", "delhi", "kolkata", "bengaluru", "bangalore", "hyderabad",
+  "gujarat", "punjab", "maharashtra", "karnataka", "kerala", "bengal", "rajasthan", "madras", "asset", "assets", "reconstruction", "transport", "transportation", "wealth",
   "portfolio", "managers", "management", "total", "micro", "solar", "green", "digital", "data",
   "network", "networks", "media", "trading", "exports", "agro", "foods", "food", "products",
   "packaging", "logistics", "housing", "realty", "developers", "properties", "metals", "mining",
@@ -202,11 +203,20 @@ export function buildIndex(universe: NamedCompany[], aliases: Record<string, str
       const k = first.toLowerCase();
       if (first.length >= 6 && tokenOwners.get(k) === 1 && !GENERIC.has(k)) brand = first;
     }
-    for (const a of aliases[company.symbol] ?? []) forms.add(a);
-
     const list: Surface[] = [];
+    for (const a of aliases[company.symbol] ?? []) {
+      // "re:<label>|<regex>": a case-sensitive pattern with its own guards
+      // ("Reliance" but not "Reliance Power", "Zydus" but not "Zydus Wellness").
+      if (a.startsWith("re:")) {
+        const bar = a.indexOf("|");
+        const label = a.slice(3, bar);
+        list.push({ text: label, strict: false, caseSensitive: true, pattern: new RegExp(a.slice(bar + 1)) });
+        forms.add(label);
+      } else forms.add(a);
+    }
+
     for (const f of forms) {
-      if (f && f.length >= 2) list.push(makeSurface(f, company));
+      if (f && f.length >= 2 && !list.some((x) => x.text === f)) list.push(makeSurface(f, company));
     }
     // A one-word brand ("UltraTech", "Action") must be written as a name:
     // capitalised, so "enterprise action" is not Action Construction.
@@ -275,7 +285,9 @@ function isParentCompanyStory(companyName: string, matchedAs: string, text: stri
 
 const ORDER_NOUN = /\b(orders?|contracts?|tenders?|projects?|mandates?|LoAs?|letters? of (award|intent))\b/i;
 const WINNER_VERB = /\b(wins?|won|winning|bags?|bagged|bagging|secures?|secured|securing|receives?|received|clinch(es|ed)?|lands?|landed|gets?|got|emerges?)\b/i;
-const PERSON_BEFORE = /\b(CEO|CFO|COO|CTO|MD|chairman|chairperson|founder|co-founder|chief|director|president|Mr|Ms|Mrs|Dr|Shri|Smt)\.?\s+$/i;
+const PERSON_BEFORE = /\b(CEO|CFO|COO|CTO|MD|chairman|chairperson|founder|co-founder|chief|director|president|Mr|Ms|Mrs|Dr|Shri|Smt|succeeds?|succeeding|replaces?|replacing)\.?\s+$/i;
+/** Bangladesh/Pakistan stories: "ACC" there is an anti-corruption body. */
+const FOREIGN_ACRONYM_CONTEXT = /\bTk\s?[\d,.]+|\bBangladesh|\bDhaka\b|\btaka\b|\bPakistan|\bKarachi\b|\bLahore\b/i;
 const SUB_BRAND = /^\s+(Mutual\s+Fund|MF\b|AMC\b|Asset\s+Management|Life\s+Insurance|General\s+Insurance|Cards?\b|Securities\b|Pension\b|Foundation\b)/i;
 
 export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "contained" | "selling-shareholder";
@@ -327,6 +339,8 @@ function demotionFor(title: string, span: [number, number], company: NamedCompan
  * what the story is about; a name in paragraph nine usually is not.
  */
 export function resolveEntities(title: string, body: string, index: EntityIndex): ResolvedEntity[] {
+  // "Tata+likely+to+shift+nexon+ev": a URL slug used as a headline.
+  if (!/\s/.test(title) && title.includes("+")) title = title.replace(/\+/g, " ");
   const text = `${title}\n${body}`;
   const lead = body.slice(0, 220);
   // In an ALL-CAPS headline every word looks like a ticker.
@@ -376,13 +390,22 @@ export function resolveEntities(title: string, body: string, index: EntityIndex)
       if (oneWord && s.text.length <= 4 && !company.core) {
         const longer = index.surfaces[i].some((o) => o !== s && /\s/.test(o.text) && o.pattern.test(text));
         const cue = (src: string, m: RegExpExecArray | null) => !!m &&
-          (/^\s+(shares?|stock|share price|Ltd|Limited|Q[1-4]|IPO|order|wins?|bags?|secures?)\b/i.test(src.slice(m.index + m[0].length)) ||
+          (/^\s+(shares?|stock|share price|Ltd|Limited|Q[1-4]|IPO|order|wins?|bags?|secures?|receives?|gets?|signs?|announces?|reports?|posts?|approves?|appoints?|completes?|acquires?|launches?)\b/i.test(src.slice(m.index + m[0].length)) ||
            /\b(shares of|stock of)\s+$/i.test(src.slice(Math.max(0, m.index - 12), m.index)));
         if (!longer && !cue(title, mTitle)) mTitle = null;
         if (!longer && hitBody && !cue(body, s.pattern.exec(body))) hitBody = false;
       }
-      // "BSE nod", "NSE approval": the exchange acting as regulator.
-      if (mTitle && /^(BSE|NSE|MCX)$/i.test(s.text) && /^\s+(nod|approval|listing|circular|filing|data|notice)/i.test(title.slice(mTitle.index + mTitle[0].length))) mTitle = null;
+      // "BSE nod", "NSE approval": the exchange acting as regulator. "BSE Sensex",
+      // "lists on NSE, BSE": the exchange as a venue or index, not the company.
+      if (/^(BSE|NSE|MCX)$/i.test(s.text)) {
+        const venue = (src: string, m: RegExpExecArray | null) => !!m && (
+          /^\s*(nod|approval|listing|circular|filing|data|notice|Sensex|Smallcap|Small[- ]?cap|Midcap|Mid[- ]?cap|\d|SME|platform|India INX|and NSE|&\s*NSE|,?\s*NSE)/i.test(src.slice(m.index + m[0].length)) ||
+          /\b(on|NSE,?|NSE and|NSE &|listed on|lists? on|debut on|debuts? on|both)\s+$/i.test(src.slice(Math.max(0, m.index - 14), m.index)));
+        if (venue(title, mTitle)) mTitle = null;
+        if (hitBody && venue(body, s.pattern.exec(body))) hitBody = false;
+      }
+      // "ACC launches drive over irregularities in Tk 4,300cr project" (Bangladesh).
+      if (oneWord && s.text.length <= 4 && company.market === "IN" && FOREIGN_ACRONYM_CONTEXT.test(text)) { mTitle = null; hitBody = false; }
       if (!mTitle && !hitBody) continue;
 
       // A strict (short) surface only counts from the headline or the lead,

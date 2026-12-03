@@ -31,3 +31,30 @@ describe("phrasings added 3 Dec 2026", () => {
     "Private Investment Surges 58.5% to Rs 26.6 Lakh Cr in H1 FY27: CII",
   ])("no company event: %s", (t) => expect(["policy", null]).toContain(top(t)));
 });
+
+describe("phrasings added in T2b (3 Dec 2026)", () => {
+  const top = (t: string) => detectEvents(t)[0]?.type ?? null;
+  it.each([
+    ["UAE turns to India for $800 million BrahMos missiles deal", "order-win"],
+    ["Poland Acquires Palantir's Maven AI System in $300 Million Deal", "order-win"],
+    ["Poland signs Palantir Maven AI contract", "order-win"],
+    ["Siemens Energy India commits Rs 3,000 crore for capacity", "expansion"],
+    ["Manaksia Coated Metals Signs Rs 800 Crore Export MoUs with Global OEMs", "expansion"],
+    ["Granules India turns debt-free in Q1FY27", "debt"],
+    ["IIFCL accepts $300 million bids for debut five-year US dollar bond", "debt"],
+    ["Apnar Pharma receives USFDA EIR for Vadodara facility", "approval"],
+    ["Annvrridhhi Ventures Ltd Approves September 2026 Unaudited Results", "earnings"],
+    ["Titagarh Rail Systems targets 200 metro cars in FY27", "guidance"],
+    ["Dialling India from abroad could cost more as Trai raises cap on call charges", "policy"],
+    ["India’s Marico Invests $12M to Boost Majority Stake in Plant Protein Player Cosmix", "stake-change"],
+    ["IKEA India FY26 revenue rises 14% to €190.3 million; targets profitability by FY29", "earnings"],
+    ["LG Electronics India Block Deal: Promoter to sell 2% stake for Rs 2,320 crore", "stake-change"],
+  ])("%s -> %s", (t, want) => expect(top(t)).toBe(want));
+  it.each([
+    ["Larsen & Toubro shares: Elara Capital raises its target on a Rs 2.8 trillion energy order book", ["fundraise"]],
+    ["Ford to halt production at $2 billion EV plant in Germany", ["expansion"]],
+    ["SC Agrotech's digital wellness platform to go live", ["legal"]],
+    ["Stock market outlook today, 27 Nov: Sensex, Nifty prediction-DJIA, S&P, NASDAQ", ["debt"]],
+    ["APL Apollo tanks 22% on Tata Steel deal", ["order-win"]],
+  ])("not %s", (t, not) => expect(not).not.toContain(top(t)));
+});

@@ -60,7 +60,7 @@ Every tick reads it first and updates it before finishing.
   before running the engine. Then measure once, untouched, and record the
   numbers here and in regression.test.ts (floors = measured minus a small
   margin).
-- [~] **T2b. Tune on the heldout3 misses** (then heldout3 is a tuning set too; draw heldout4 around 10 Dec). Subjects:
+- [x] **T2b. Tune on the heldout3 misses** (then heldout3 is a tuning set too; draw heldout4 around 10 Dec). Subjects:
   - False positives: "Chennai" -> CHENNPETRO, "BSE Sensex" / "NSE, BSE" -> BSE, "Kalyan Krishnamurthy" -> Kalyan Jewellers, Bangladesh "ACC" -> ACC.
   - Misses: "Jio" -> Reliance, "DEE Fabricom" -> DEE Development, "Zydus'" possessive, "Quality Power" short name, "KCP", URL-style titles ("Tata+likely+...").
   - Events: "$800m BrahMos deal" / "Acquires Palantir's Maven in $300m deal" read as m&a (they are orders); plain regulator or government items (TRAI, GST rules, SEBI code, Centre okays, Moody's on debt); "commits ₹X cr for capacity"; "Approves results"; "targets 200 metro cars".
@@ -96,6 +96,7 @@ Every tick reads it first and updates it before finishing.
 - Price-check ("already moved?") on news: measure how often it is right
   using bhavcopy closes.
 - News engine: SME stocks (SM/ST series) entity coverage.
+- **heldout4** (fresh blind sample) around 10 Dec, now that heldout2 and heldout3 are both tuning sets.
 - Algo tab: show the forward test's revisions log to users (transparency).
 
 ## Parked for Aryaveer
@@ -143,4 +144,31 @@ Every tick reads it first and updates it before finishing.
 
   The honest event gain from T1 is about +5 points, not the +19 seen on the tuned set. Floors set a little under the measurement.
 - Miss list moved to T2b.
+
+### T2b - done 3 Dec
+- **Companies:**
+  - City names can no longer be one-word brands (Chennai -> CHENNPETRO is gone).
+  - BSE/NSE as a venue or index ("BSE Sensex", "on NSE, BSE") is no longer the company.
+  - "succeed Kalyan Krishnamurthy" is read as a person.
+  - Acronyms in Bangladesh/Pakistan contexts are dropped (ACC).
+  - New aliases: "Reliance"/"Jio" (guarded against Reliance Power, Jio Financial), "Zydus" (not Zydus Wellness), DEE Fabricom, Quality Power.
+  - Short names count when followed by an action verb (KCP Receives...).
+  - URL-slug headlines are normalised.
+- **Events:**
+  - Defence or systems "deals" are orders; "signs ... contract" is an order.
+  - EIR counts as an approval; "debt-free", dollar/AT1 bonds and rating actions count as debt.
+  - "Unaudited results" counts as earnings.
+  - "Targets N in FY27" counts as guidance.
+  - Regulator rules and caps count as policy; "commits ₹X cr for capacity" and "expand capacity" count as expansion.
+  - An analyst "raises target" is no longer a fundraise; "halt production" is no longer capex.
+- Tuned numbers (heldout3 is now a tuning set too):
+
+  | Set | Subj P | Subj R | Events |
+  |---|---|---|---|
+  | heldout3 | 92.1% -> 98.7% | 87.7% -> 96.9% | 81.7% -> 93.9% |
+  | heldout2 | 89.7% -> 90.7% | 92.0% -> 93.3% | 95.9% -> 94.4% |
+
+  dev and heldout1 are unchanged.
+- Checked old vs new on 5,133 archived headlines and fixed the regressions that showed up: "tanks" as a verb, "outlook ... S&P", "deal for Rs 2,320 crore", "raises funding to expand", and results headlines with a forward target.
+- Added 30 new unit tests (320 in total).
 

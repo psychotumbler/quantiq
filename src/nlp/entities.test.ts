@@ -1,0 +1,34 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ALIASES_FOR_NLP, type NamedCompany } from "@/analysis/themes";
+import { buildIndex, resolveEntities } from "@/nlp/entities";
+
+const rows: [string, string, string, string, number][] = JSON.parse(readFileSync(join(__dirname, "eval", "fixtures", "universe.json"), "utf8"));
+const index = buildIndex(rows.map(([symbol, name, industry, market, core]) => ({ symbol, name, industry, market: market as "IN" | "US", core: !!core })) as NamedCompany[], ALIASES_FOR_NLP);
+const primary = (t: string) => resolveEntities(t, "", index).filter((e) => e.role === "primary").map((e) => e.symbol);
+
+describe("entity fixes from heldout3 (3 Dec 2026)", () => {
+  it.each([
+    ["Today’s Gold Rate in India December 3: Gold prices up in Delhi, Mumbai, Kolkata, Chennai, Bengaluru", []],
+    ["Why is the Stock Market Up Today? BSE Sensex Soars Over 750 Points; Nifty 50 Above 25,800", []],
+    ["Who is Rohit Bhagat? Flipkart names new CEO to succeed Kalyan Krishnamurthy", []],
+    ["ACC launches drive over allegations of irregularities in Tk 4,300cr ASSET project", []],
+  ])("no false company: %s", (t, want) => expect(primary(t)).toEqual(want));
+  it.each([
+    ["Reliance and Jio to invest Rs 10 lakh crore over seven years for India’s AI transformation", "RELIANCE.NS"],
+    ["Mukesh Ambani's Jio, Accenture launch $480 million AI venture", "RELIANCE.NS"],
+    ["DEE Fabricom India wins Rs 74 crore wind tower supply order", "DEEDEV.NS"],
+    ["Zydus’ saroglitazar US application hit with complete response letter", "ZYDUSLIFE.NS"],
+    ["Quality Power closes QIP with Rs 570 crore share allocation", "QPOWER.NS"],
+    ["KCP Receives Approval for Gati Shakti Cargo Terminal at Muktyala Cement Plant", "KCP.NS"],
+    ["BSE shares rise 3% after SEBI approval for MSCI India Index derivatives", "BSE.NS"],
+    ["Mahanadi Coalfields IPO Listing: Coal India Subsidiary Makes Disappointing Debut On NSE, BSE", "COALINDIA.NS"],
+  ])("finds the company: %s", (t, sym) => expect(primary(t)).toContain(sym));
+  it("keeps sibling companies apart", () => {
+    expect(primary("Reliance Power shares jump 5% on new order")).not.toContain("RELIANCE.NS");
+    expect(primary("Jio Financial Services Q2 profit rises")).toEqual(["JIOFIN.NS"]);
+    expect(primary("Zydus Wellness Q2 results: profit up 10%")).not.toContain("ZYDUSLIFE.NS");
+    expect(primary("Mahanadi Coalfields listing on NSE, BSE")).not.toContain("BSE.NS");
+  });
+});
