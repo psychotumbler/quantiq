@@ -155,3 +155,18 @@ Read with care:
 4. Sectors use today's NSE classification.
 
 The Yahoo replay's IC over the same months was declared as a diagnostic, but the replay rows are kept as a GitHub artifact this session cannot download, so it is not reported.
+
+---
+
+## Pre-registered 3 Dec 2026 (second): Quality and Low-risk within sector on official NSE data (autopilot T9)
+
+Committed before running. Same data, universe, ₹1 cr floor, split (design up to 2023-12, test 2024-01 onwards) and verdict rule as the Value study above.
+
+**Factors.**
+- **Quality** = mean of the within-sector percentiles of ROE and net margin.
+  - ROE = latest full-year net profit to owners / equity from the same filing. Negative or zero equity is excluded.
+  - Net margin = that profit / full-year revenue from operations (total income for banks).
+- **Low risk** = within-sector percentile of minus the annualised volatility of daily dividend-adjusted returns over the past 252 sessions. At least 200 sessions are required.
+- Sectors with fewer than 5 stocks: rank against all stocks, as for Value.
+
+**Declared diagnostics (no verdict attached).** Each Quality component alone, and the market-wide (not within-sector) versions of Quality and Low risk. The market-wide versions are the closest match to the earlier "weak" Yahoo results.

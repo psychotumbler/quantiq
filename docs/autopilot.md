@@ -91,6 +91,8 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   filing (broadcast) dates instead of the 90-day lag, history back as far as
   the NSE data goes (target 2019). Does value-within-sector still hold?
   Report honestly, whichever way it goes.
+- [~] **T9. Quality and Low-risk within sector on official NSE data** (pre-register first). They were "weak" market-wide on the Yahoo replay. Do sector-relative versions hold up? Same method, split and verdict rule as T8. If they hold up, *park* a proposal to change the factor card: it is his scoring model.
+- [ ] **T10. Algo tab: show the forward test's revisions** (the replaced Nov lists and the reasons) so the correction is visible to users.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
   chat (no artifact unless it's long).
@@ -99,8 +101,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 
 - Quality / low-risk factors are "weak": test sector-relative versions
   (pre-register first).
-- Price-check ("already moved?") on news: measure how often it is right
-  using bhavcopy closes.
+- Price-check ("already moved?") on news: measure how often it is right. Deferred: the price bars end 27 Nov and the timed news archive starts 25 Nov, so there is nothing to measure until the mid-January Tier 2 review.
 - News engine: SME stocks (SM/ST series) entity coverage.
 - **heldout4** (fresh blind sample) around 10 Dec, now that heldout2 and heldout3 are both tuning sets.
 - Algo tab: show the forward test's revisions log to users (transparency).
