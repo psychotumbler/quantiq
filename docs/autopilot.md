@@ -82,7 +82,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   data/portfolio/industries.json, levels macro/sector/industry/basic.
   Read-across ("peers may move") should use the industry level, not the
   broad sector. Check it doesn't flood the feed.
-- [ ] **T6. Show NSE industry and basic industry on the stock page** (factor card
+- [x] **T6. Show NSE industry and basic industry on the stock page** (factor card
   "compared with" line and the header).
 - [ ] **T7. Weekly NSE fundamentals job.** Check its first scheduled run (Sun
   6 Dec 22:23 UTC, i.e. Mon about 04:00 IST): run green, fundamentals.json
@@ -212,4 +212,9 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   | KTKBANK | none | banks |
 
 - Coverage: 530 -> 2,636 stocks have peers. Still capped at 5 per story, so the feed doesn't flood.
+
+### T6 - done 3 Dec
+- /api/stock returns `classification` (NSE macro / sector / industry / basic industry) for NSE listings, from industries.json.
+- The stock page header shows "sector › industry › basic industry" under the name, with repeated levels collapsed.
+- The factor card already says what Value is ranked against ("<sector> stocks (n)").
 

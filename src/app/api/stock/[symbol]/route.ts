@@ -81,6 +81,8 @@ export interface StockRouteData {
   factorProfile: FactorProfile | null;
   /** Where the fundamentals came from: NSE filings (reconciled) or Yahoo. */
   fundamentalsProvenance: FundamentalsProvenance;
+  /** NSE's own industry classification (macro > sector > industry > basic). NSE listings only. */
+  classification: { macro: string; sector: string; industry: string; basicIndustry: string } | null;
   /** Recent headlines with word-list tone scores. */
   news: SentimentData | null;
   /** Starting DCF assumptions and the value they imply; `null` without positive FCF. */
@@ -314,7 +316,13 @@ export async function GET(
       now: timestamp,
     });
 
-    const factorReference = indianListing ? await getPublished("factor-reference.json") : null;
+    const [factorReference, industries] = indianListing
+      ? await Promise.all([getPublished("factor-reference.json"), getPublished<{ symbols?: Record<string, string[]> }>("industries.json")])
+      : [null, null];
+    const lv = industries?.symbols?.[symbol.replace(/\.BO$/, ".NS")];
+    const classification = lv && lv.some(Boolean)
+      ? { macro: lv[0] ?? "", sector: lv[1] ?? "", industry: lv[2] ?? "", basicIndustry: lv[3] ?? "" }
+      : null;
     const factorProfile = computeFactorProfile({
       symbol,
       fundamentals: currencyMismatch && !officialApplied ? { ...fundamentals, fcfYield: null } : fundamentals,
@@ -351,6 +359,7 @@ export async function GET(
           composite,
           factorProfile,
           fundamentalsProvenance: provenance,
+          classification,
           news,
           dcf: assumptions && dcfResult ? { assumptions, result: dcfResult } : null,
           riskFreeRate,

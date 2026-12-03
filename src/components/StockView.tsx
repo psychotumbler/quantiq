@@ -62,6 +62,7 @@ interface StockBundle {
   composite?: CompositeScore | null;
   factorProfile?: FactorProfile | null;
   fundamentalsProvenance?: FundamentalsProvenance;
+  classification?: { macro: string; sector: string; industry: string; basicIndustry: string } | null;
   news?: SentimentData | null;
   dcf?: { assumptions: DcfAssumptions; result: DCFResult } | null;
   riskFreeRate?: { value: number; source: string };
@@ -282,7 +283,7 @@ export function StockView({ initialSymbol = "" }: { initialSymbol?: string }) {
 
         {!loading && data && (
           <div className="mt-10 space-y-6">
-            <QuoteHeader quote={data.quote} symbol={data.symbol} />
+            <QuoteHeader quote={data.quote} symbol={data.symbol} classification={data.classification ?? null} />
 
             <div className="-mt-3 flex justify-end">
               <button
@@ -485,9 +486,11 @@ function Card({
 function QuoteHeader({
   quote,
   symbol,
+  classification,
 }: {
   quote: QuoteData | null;
   symbol: string;
+  classification: StockBundle["classification"];
 }) {
   if (!quote) {
     return (
@@ -518,6 +521,13 @@ function QuoteHeader({
           <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             {quote.name}
           </h2>
+          {classification && (
+            <p className="mt-1 text-xs text-gray-400" title="NSE industry classification: sector › industry › basic industry">
+              {[classification.sector, classification.industry, classification.basicIndustry]
+                .filter((x, i, a) => x && a.indexOf(x) === i)
+                .join(" › ")}
+            </p>
+          )}
         </div>
 
         <div className="text-right">

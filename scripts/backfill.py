@@ -617,6 +617,8 @@ def apicheck():
               {k: (round(f[k], 4) if isinstance(f.get(k), float) else f.get(k)) for k in ("roe", "peRatio", "priceToBook", "fcfYield", "debtToEquity", "netMargin", "altmanZScore")})
         print("   provenance:", json.dumps(d.get("fundamentalsProvenance"))[:600])
         print("   factors:", [(x["key"], x["percentile"]) for x in fp.get("factors", [])])
+        print("   classification:", d.get("classification"), "| value ranked against:",
+              next((x.get("rankedAgainst") for x in fp.get("factors", []) if x.get("key") == "value"), None))
         print("   notes:", [n[:160] for n in d.get("notes", []) if "NSE" in n or "disagree" in n])
 
 
