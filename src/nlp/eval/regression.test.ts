@@ -5,9 +5,10 @@
  * fixtures/heldout1.json  194 articles (seed 20261127), labelled blind before scoring;
  *                         first measured untouched, then also used for tuning
  * fixtures/heldout2.json  196 articles (seed 20261130), labelled blind; measured
- *                         untouched on 30 Nov 2026 - its floors are those honest
- *                         numbers, so it guards against regressions without
- *                         pretending the engine is better than it is
+ *                         untouched on 30 Nov 2026 (events 76.5%). On 3 Dec its
+ *                         event misses were used to tune the engine, so it is
+ *                         now a tuning set like heldout1; heldout3 (written
+ *                         after) is the next untouched measurement
  *
  * Gold labels were written from the headline/body only, without looking at
  * engine output. If a change drops any
@@ -86,10 +87,11 @@ function score(f: Fixture) {
 }
 
 const FLOORS: Record<string, Record<string, number>> = {
-  dev: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.9, amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8 },
-  heldout1: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.9, amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8 },
+  dev: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.94, amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8 },
+  heldout1: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.94, amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8 },
   // measured untouched by this scorer: 89.7 / 92.0 / 76.5 / 93.1 / 90.0 / 81.8 (%)
-  heldout2: { subjectPrecision: 0.88, subjectRecall: 0.9, eventAccuracy: 0.75, amountAccuracy: 0.92, roundupRecall: 0.85, roundupPrecision: 0.8 },
+  // events 95.4% after tuning on its misses (3 Dec), so no longer untouched
+  heldout2: { subjectPrecision: 0.88, subjectRecall: 0.9, eventAccuracy: 0.93, amountAccuracy: 0.92, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 
 describe("NLP accuracy floors", () => {

@@ -49,7 +49,7 @@ Every tick reads it first and updates it before finishing.
 
 ## Queue
 
-- [~] **T1. News-event gaps.** Fix phrasings the engine misses: "Gets ₹X cr
+- [x] **T1. News-event gaps.** Fix phrasings the engine misses: "Gets ₹X cr
   Order", "declared L1 / lowest bidder", capital raises (QIP, rights issue,
   preferential issue, fund raise, NCDs), MoUs, policy phrasings. heldout2 has
   now been measured, so its misses may be used for tuning (note this in
@@ -100,3 +100,31 @@ Every tick reads it first and updates it before finishing.
   of disagreements.
 
 ## Log
+
+### T1 - done 3 Dec (IST evening)
+- New phrasings recognised:
+  - **Order wins:** "gets ₹X cr order", "named lowest bidder / L1", "wins ₹X cr MoD deal to supply", "Govt signs deal with BEL", NSE filing titles ("Awarding of order(s)/contract(s)"), "₹X cr order from Y".
+  - **Guidance:** "targets ₹X cr revenue by FY29", "EBITDA guided at", "raises revenue guidance".
+  - **Fundraise:** "capital raise", "plans ₹X cr fundraise".
+  - **Expansion:** MoUs with an amount, "~30 MTPA expansion", "first store / expand presence".
+  - **Policy:** government or regulator at the start of a headline, state governments, Fed/OPEC/RBI actions, FTAs/cooperation, "new law".
+- False alarms fixed:
+  - Market-wide statistics (FPI inflows, "industry to invest", "NBFCs raise across IPOs") are no longer company events.
+  - "Raising the stakes" is no longer a stake change.
+  - Small % stake sales (LG 2%, MPS) count as stake changes, not acquisitions.
+  - Block deals stay block deals.
+  - A defence-ministry "₹X cr deal with HAL" is an order win.
+- Event accuracy:
+
+  | Set | Before | After | Note |
+  |---|---|---|---|
+  | dev | 94.0% | 97.0% | |
+  | heldout1 | 92.8% | 97.9% | |
+  | heldout2 | 76.5% | 95.9% | Tuned on, so no longer untouched; heldout3 (T2) is the honest number. |
+
+  Subject and amount metrics are unchanged. Event floors were raised: dev and heldout1 to 0.94, heldout2 to 0.93.
+- Checked on 5,133 real archived headlines (25 Nov - 3 Dec), old vs new. Every changed group was reviewed by eye. Known leftovers:
+  - SEBI open-offer extensions now read "policy" rather than m&a or approval.
+  - "Xiamen to buy Boeing jets in $7.4bn deal" reads m&a (it is Boeing's order).
+- Ops note: the data branch is fine (my local ref was stale). GitHub fires only 2-5 of the 12 daily intel-collect crons, but each run gets about 1,000 headlines and removes duplicates.
+

@@ -34,6 +34,10 @@ export interface EventDef {
   weight: number;
 }
 
+/** Weak m&a cues: they only count when nothing more specific fired. */
+const LONE_MERGER = /\bmerger\b/i;
+const MONEY_DEAL = /\b(crore|cr|billion|bn|million)\s+(?:(?!block\b|bulk\b)\w+\s+){0,2}deal\b(?!\s+(to|for)\s+(supply|build|deliver|provide|manufacture|install))/i;
+
 export const EVENTS: readonly EventDef[] = [
   // "Tata Steel scraps Rs 28,000-cr APL Apollo asset sale" is a deal falling
   // apart, not a deal: it must not score like an acquisition.
@@ -53,11 +57,19 @@ export const EVENTS: readonly EventDef[] = [
     /\b(contracts?|deals?) signed\b/i,
     /\bemerge(s|d)? as (the )?(lowest bidder|L1)\b/i,
     /\b(declared|emerges?|is|as) L1\b|\bL1 (bid|bidder)\b/,
+    /\b(lowest bidder|L-?1 bidder)\b/i,
+    /\b(gets?|got|obtain\w*|bags?)\b[^.]{0,40}\b(orders?|contracts?|LoA|letter of award)\b/i,
+    /\b(win\w*|won|bag\w*|secur\w+|sign\w*|clinch\w*)\b[^.]{0,60}\bdeals?\b[^.]{0,20}\b(to|for) (supply|build|deliver|provide|manufacture|install)\b/i,
+    /\bsign(s|ed|ing)?\b[^.]{0,50}\bcontracts?\b[^.]{0,10}\bwith\b/i,
+    /\b(awarding|bagging|receiving|receipt) of (export |work )?orders?\b|\border\(s\)\s*\/\s*contract\(s\)/i,
+    /\b(crore|cr|million|billion|bn|mn)\b[^.]{0,10}\b(orders?|contracts?)\s+from\b/i,
   ]},
   { type: "m&a", label: "Acquisition, merger or stake", polarity: "mixed", weight: 0.9, triggers: [
     /\b(acquir(e|es|ed|ing)|acquisition|takeover|merge(r|s|d)?|buy(s|out)?|to buy)\b[^.]{0,50}\b(stake|shares|business|unit|company|arm|subsidiary|assets)\b/i,
     /\b(to acquire|has acquired|completes acquisition|signs definitive agreement|share purchase agreement|scheme of arrangement)\b/i,
     /\b(open offer|amalgamation|demerger|slump sale)\b/i,
+    LONE_MERGER,
+    MONEY_DEAL,
     /(^|:\s*)Acquisitions?\b|\bacquisition of\b/im,
     /\b(buy|buys|bought|acquire\w*|pick(s|ed)? up)\b[^.]{0,25}\b\d+(\.\d+)?%\s+(stake\s+)?(of|in)\b/i,
     /\b(sell|sells|sold|divest\w*|hive\w* off|spin\w* off)\b[^.]{0,40}\b(unit|business|division|arm|subsidiary|plant)\b/i,
@@ -69,6 +81,7 @@ export const EVENTS: readonly EventDef[] = [
     /\bboard (approves|approved|to consider)\b[^.]{0,40}\b(fund rais|raising|issue of (equity|shares))/i,
     /\b(secur\w+|rais\w+|bag\w*|gets?|receiv\w+)\b[^.]{0,30}\b(funding|investment from|from (\w+\s+){0,3}investors)\b/i,
     /\banchor (book|investors?|investment|round|portion)\b|\bcorpus\b|\blaunch\w* fund\b|\bfund (launch|close)\b/i,
+    /\b(capital|equity|fund)[- ]?rais(e|es|ing)\b|\bfundrais(e|es|ing)\b/i,
   ]},
   { type: "earnings", label: "Results", polarity: "mixed", weight: 0.7, triggers: [
     /\b(Q[1-4](\s?FY\d{2})?|quarter(ly)?|half[- ]year|annual|FY\d{2})\b[^.]{0,40}\b(results?|profit|revenue|earnings|PAT|EBITDA|net (profit|loss)|topline|bottomline|orders|order inflow|sales)\b/i,
@@ -93,6 +106,10 @@ export const EVENTS: readonly EventDef[] = [
     /\b(plans?|eyes|announc\w+|unveil\w+)\b[^.]{0,30}\bexpansion\b/i,
     /\b(surpass\w*|cross\w*|reach\w*|eyes|target\w*|boost\w*)\b[^.]{0,30}\b(mtpa|capacity|million tonnes)\b/i,
     /\bopen(s|ed)?\b[^.]{0,30}\b(plant|facility|factory|manufacturing unit)\b/i,
+    /\b(MTPA|MW|GW|TPA|tonnes)\b[^.]{0,15}\bexpansion\b/i,
+    /\b(crore|cr|billion|bn|million)\b[^.]{0,40}\b(MoU|memorandum of understanding|pact)\b|\b(MoU|pact)\b[^.]{0,40}\b(crore|cr|billion|bn)\b/i,
+    /\b(expand\w*|open\w*|launch\w*)\b[^.]{0,40}\b(first|new|flagship)\b[^.]{0,30}\b(store|showroom|outlet|office|campus)\b/i,
+    /\bexpand\w*\b[^.]{0,30}\b(retail )?(presence|footprint)\b/i,
   ]},
   { type: "management", label: "Management change", polarity: "neutral", weight: 0.64, triggers: [
     /\b(appoint\w+|nam(es|ed)|elevat\w+|resign\w+|step(s|ping) down|quit(s)?|exits?|take(s)? over as)\b[^.]{0,40}\b(CEO|CFO|MD|managing director|chairman|chairperson|director|CTO|COO|president)\b/i,
@@ -119,6 +136,8 @@ export const EVENTS: readonly EventDef[] = [
   { type: "guidance", label: "Guidance or outlook", polarity: "mixed", weight: 0.6, triggers: [
     /\b(guidance|outlook|forecast|target)\b[^.]{0,40}\b(rais\w+|cut(s)?|lower\w+|upgrad\w+|downgrad\w+|maintain\w+|reiterat\w+)\b/i,
     /\b(expects?|sees?|projects?)\b[^.]{0,30}\b(revenue|growth|margin|demand)\b[^.]{0,30}\b(\d+%|\d+ per cent)/i,
+    /\b(targets?|eyes|aims?|looks?|sees|guid\w+|expects?|projects?)\b[^.]{0,40}\b(revenue|EBITDA|profit|PAT|sales|turnover|margins?)\b[^.]{0,40}\b(FY\d{2}|by 20\d\d|growth)\b/i,
+    /\b(revenue|EBITDA|profit|PAT|margins?|sales)\b[^.]{0,30}\bguid(ed|ance)\b/i,
   ]},
   { type: "policy", label: "Policy or government action", polarity: "mixed", weight: 0.5, triggers: [
     /\b(cabinet|government|ministry|parliament|budget|GST council|RBI policy|MPC)\b[^.]{0,50}\b(approv\w+|announc\w+|clear\w+|notifi\w+|scheme|incentive|subsid\w+|duty|tariff|rate)\b/i,
@@ -128,6 +147,12 @@ export const EVENTS: readonly EventDef[] = [
     /\ballocat\w+\b[^.]{0,50}\bbudget\b|\bbudget\b[^.]{0,40}\ballocat\w+/i,
     /\b(tariffs?|levies|customs duty)\b/i,
     /\b(RBI|SEBI|PNGRB|TRAI|CERC|IRDAI|DGFT|MeitY)\b[^.]{0,40}\b(eases?|tightens?|proposes?|sets?|caps?|mandates?|allows?|issues?|norms|rules|framework|guidelines)\b/,
+    /(?<![A-Z][\w&.]*\s)\b(India|Centre|Govt|Government)\b(?!\s+(Ltd|Limited|Inc)\b)[^.]{0,30}\b(approves?|pushes|orders|extends|announces?|notif\w+|mandates?|explores?|proposes?|launch\w*|to deepen)\b/,
+    /\b(Karnataka|Maharashtra|Tamil Nadu|Gujarat|Haryana|Assam|Kerala|Punjab|Rajasthan|Odisha|Telangana|Andhra Pradesh|Uttar Pradesh|West Bengal|Bihar|Madhya Pradesh|Delhi)(?=\s+(govt|government|cabinet|Govt|Government|Cabinet|CM|[Aa]nnounc\w*|[Aa]pprov\w*|[Ss]ign\w*|[Ii]nk\w*|[Tt]o|[Ee]xplor\w*|[Ll]aunch\w*|[Pp]lans?|[a-z])|,|’|')[^.]{0,30}\b(government|govt|cabinet|announces?|approves?|explores?)\b/,
+    /\b(RBI|SEBI|Sebi|Fed|Federal Reserve|ECB|OPEC\+?|central bank)\b[^.]{0,60}\b(auction|rate (hike|cut)|hike|production targets?|rules?|rulebook|norms|repo|liquidity|targets)\b/,
+    /\b(votes?|moves?) to (ease|tighten|ban|allow|scrap|relax)\b/i,
+    /\b(bilateral|free[- ]trade (deals?|agreements?|pacts?)|FTAs?)\b|\bto deepen cooperation\b|\bcooperation in\b/i,
+    /\b(new|draft|proposed|takedown|amended)\s+(\w+\s+)?(law|bill|rules|ordinance)\b/i,
   ]},
 ];
 
@@ -252,12 +277,22 @@ const COUNTERPARTY_RE =
   /\b(?:[Ff]rom|[Bb]y|[Ww]ith|[Aa]gainst|[Aa]warded [Bb]y|[Rr]eceived [Ff]rom)\s+((?:the\s+)?(?:[A-Z][\w&.'-]*(?:\s+(?:of|the|and|&)?\s*)?){1,5})/;
 
 const DEAL_REVISED =
-  /\b(revis(ed|es|ion|ing)|restructur\w+|renegotiat\w+|rework\w*|re-?jig\w*|redr[ae]w\w*|scal(ed|es|ing) (back|down)|pare[sd]? (back|down)|trim(s|med)?|cuts? (its |the )?(stake|holding) (purchase|acquisition|buy)|smaller stake|reduced stake|amend(ed|s|ment))\b/i;
+  /\b(revis(ed|es|ion|ing)|restructur\w+|renegotiat\w+|rework\w*|re-?jig\w*|redr[ae]w\w*|tweak\w*|scal(ed|es|ing) (back|down)|pare[sd]? (back|down)|trim(s|med)?|cuts? (its |the )?(stake|holding) (purchase|acquisition|buy)|smaller stake|reduced stake|amend(ed|s|ment))\b/i;
+
+/** Headlines whose subject is the market or an industry, not a company. */
+const AGGREGATE_HEAD =
+  /^\W*(FPIs?|FIIs?|DIIs?|Foreign (portfolio )?investors?|NBFCs|Banks (and financials|lead)|Listed (cos|companies)|Private [Ii]nvestment|Indian capital markets?|India(’|')s equity market|Mutual funds?|MFs|Corporates|Indian (companies|firms|startups)|[A-Z][a-z]+ industry|[A-Z][a-z]+ sector)\b/;
+/** Headlines that open with a government, regulator or official. */
+const GOV_HEAD =
+  /^\W*(India(’|')s [A-Z]\w* (PLI|policy|scheme)|Centre|Centre(’|')s|Govt|Government|Cabinet|Parliament|Ministry|RBI|SEBI|Sebi|Fed|Fed(’|')s|Federal Reserve|OPEC\+?|DIPAM|Switzerland|[A-Z]\w+ (Minister|Secretary|governor)|(Karnataka|Maharashtra|Tamil Nadu|Gujarat|Haryana|Assam|Kerala|Punjab|Rajasthan|Odisha|Telangana|Uttar Pradesh)(?=\s+(govt|government|cabinet|Govt|Government|Cabinet|CM|[Aa]nnounc\w*|[Aa]pprov\w*|[Ss]ign\w*|[Ii]nk\w*|[Tt]o|[Ee]xplor\w*|[Ll]aunch\w*|[Pp]lans?|[a-z])|,|’|'))\b(?![^.]{0,25}\b(Ltd|Limited)\b)/;
 
 export function detectEvents(rawText: string): DetectedEvent[] {
   // Triggers use [^.] to stay inside one sentence; decimals ("Rs 11.65 crore")
   // and abbreviations ("Rs.") would otherwise end the sentence early.
-  const text = rawText.replace(/(\d)\.(\d)/g, "$1,$2").replace(/\b(Rs|No|Ltd|Co|Inc|Pvt|St|Mr|Ms|Dr)\./gi, "$1");
+  const text = rawText.replace(/(\d)\.(\d)/g, "$1,$2").replace(/\b(Rs|No|Ltd|Co|Inc|Pvt|St|Mr|Ms|Dr)\./gi, "$1")
+    // idioms and names that only look like events
+    .replace(/\b(rais\w*|up(s|ped)?|high) the stakes\b|\bstakes are high\b/gi, " ")
+    .replace(/\b(Infrastructure |Infra )?Investment Trust\b/g, "Trust");
   const hits: DetectedEvent[] = [];
   for (const def of EVENTS) {
     for (const re of def.triggers) {
@@ -288,6 +323,51 @@ export function detectEvents(rawText: string): DetectedEvent[] {
   if (!hits.length) return [];
 
   const head = text.split("\n")[0] ?? "";
+  const drop = (...types: EventType[]) => {
+    for (const t of types) { const i = hits.findIndex((h) => h.type === t); if (i >= 0) hits.splice(i, 1); }
+  };
+  const COMPANY_EVENTS: EventType[] = ["fundraise", "expansion", "m&a", "stake-change", "earnings", "order-win", "product", "debt"];
+  const lead = head.replace(/^[^:]{1,22}:\s+(?=\S)/, ""); // "Budget 2027: Aluminium industry..."
+  // Market-wide statistics ("FPI inflows hit record", "NBFCs raise ₹635 bn
+  // across 24 IPOs", "cement industry to invest") are not a company's event.
+  if (AGGREGATE_HEAD.test(head) || AGGREGATE_HEAD.test(lead)) drop(...COMPANY_EVENTS);
+  // A government or regulator doing something is policy, even when it
+  // involves crores ("Karnataka announces ₹700 crore skill centres").
+  // A government signing a contract with a company is that company's order.
+  if (GOV_HEAD.test(head)) {
+    drop(...COMPANY_EVENTS.filter((t) => t !== "order-win"));
+    if (!hits.length || (hits.every((h) => h.type !== "policy") && !hits.some((h) => h.type === "order-win"))) {
+      const pol = EVENTS.find((d) => d.type === "policy")!;
+      hits.push({ type: "policy", label: pol.label, polarity: pol.polarity, weight: pol.weight, trigger: head.slice(0, 80), confidence: 0 });
+    }
+  }
+  // Weak m&a cues ("merger" alone, "₹X crore deal") give way to anything
+  // more specific: "NCLT approves merger" is an approval, "₹2,312 crore deal
+  // with HAL for Dornier aircraft" an order, "₹3,188 crore block deal" a block deal.
+  const ma = hits.find((h) => h.type === "m&a");
+  if (ma && (LONE_MERGER.test(ma.trigger) && ma.trigger.trim().length <= 8 || MONEY_DEAL.test(ma.trigger))
+      && hits.some((h) => h.type !== "m&a")) drop("m&a");
+  // "Raises FY27 revenue guidance to ₹950 crore" is guidance, not a fundraise.
+  if (/\b(guidance|outlook|forecast)\b/i.test(head)) drop("fundraise");
+  // Forward-looking numbers are guidance, not results.
+  if (hits.some((h) => h.type === "guidance") && !/\b(results?|reported|posts?|posted|quarter)\b|\bQ[1-4]/i.test(head)) drop("earnings");
+  // "Plans ₹5,000 crore QIP to cut government stake": the QIP is the event.
+  if (hits.some((h) => h.type === "fundraise") && /\b(QIP|preferential|rights issue|fundrais\w*|capital rais\w*)\b/i.test(head)) drop("stake-change");
+  // Selling a few percent to meet public-shareholding norms is a stake sale,
+  // not an acquisition.
+  const pct = /\b(sell\w*|sale|offload\w*|divest\w*)\b[^.]{0,25}?(\d+(\.\d+)?)%\s*stake/i.exec(text);
+  if (pct && Number(pct[2]) < 26 && hits.some((h) => h.type === "m&a")) {
+    drop("m&a");
+    if (!hits.some((h) => h.type === "stake-change")) {
+      const sc = EVENTS.find((d) => d.type === "stake-change")!;
+      hits.push({ type: "stake-change", label: sc.label, polarity: sc.polarity, weight: sc.weight, trigger: pct[0], confidence: 0 });
+    }
+  }
+  // "To invest ₹1,000 crore in Tamil Nadu ... to boost EV business" is capex.
+  if (hits.some((h) => h.type === "expansion")) {
+    const inv = hits.find((h) => h.type === "m&a");
+    if (inv && /^invest/i.test(inv.trigger) && /\b(MoU|pact|plant|facility|state|Nadu|Pradesh|Gujarat|Maharashtra|Karnataka)\b/i.test(text)) drop("m&a");
+  }
   // "wins arbitration award" is a legal outcome, not an order.
   if (/\b(arbitra\w+|tribunal|court)\b/i.test(head)) {
     const i = hits.findIndex((h) => h.type === "order-win");
