@@ -860,6 +860,11 @@ export interface YahooCompany {
   shares: number | null;
   /** Currency the statements are reported in. */
   currency: string | null;
+  /**
+   * Latest annual inputs to the derived ratios, so a caller with a better
+   * market cap (NSE shares x price) can compute the price-dependent ones.
+   */
+  inputs?: FundamentalInputs;
 }
 
 /** Most recent value of a dated series, if it is recent enough. Exported for tests. */
@@ -955,6 +960,7 @@ export function buildCompany(
     eps: latestPeriod ? at(annual, EPS_TYPE, latestPeriod) : null,
     shares: latestPeriod ? at(annual, TS.shares, latestPeriod) : null,
     currency: statementCurrency,
+    inputs,
   };
 }
 

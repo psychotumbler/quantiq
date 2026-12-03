@@ -10,6 +10,8 @@
 
 import { applyOfficial, describeProvenance, type FundamentalsProvenance, type OfficialFile } from "@/analysis/official";
 import { getPublished } from "@/services/published";
+import { getYahooCompany } from "@/services/yahooFinance";
+import { altmanZScore } from "@/analysis/fundamentals";
 import { computeFactorProfile, type FactorProfile } from "@/analysis/factors";
 import type {
   AnalystConsensus,
@@ -251,6 +253,18 @@ export async function GET(
       }
     }
     const officialApplied = provenance.source === "NSE filings";
+
+    // Altman Z needs the market value of equity. Yahoo stopped sending both
+    // its market cap (1 Dec 2026) and the annual share count (3 Dec), so for
+    // NSE listings use the filed share count x price with Yahoo's statement
+    // figures. Banks and NBFCs are skipped: the model doesn't fit lenders.
+    if (indianListing && officialMarketCap && fundamentals.altmanZScore === null && !currencyMismatch && !financialSector) {
+      const company = await getYahooCompany(symbol).catch(() => null);
+      if (company?.inputs) {
+        const z = altmanZScore(company.inputs, { market: "IN", marketCap: officialMarketCap, marketsWithoutProvider: [] });
+        if (z.status === "ok") fundamentals = { ...fundamentals, altmanZScore: z.value };
+      }
+    }
 
     // Some quote sources carry no volume. Fill it from the bars we already
     // have: last session's volume and the three-month (63-session) average.
