@@ -1,0 +1,91 @@
+{
+ "months": {
+  "first": "2022-07-29",
+  "last": "2026-09-30",
+  "design": 19,
+  "test": 33
+ },
+ "primary": {
+  "design": {
+   "months": 9,
+   "ic": 0.0386,
+   "t": 2.01,
+   "hit": 0.778,
+   "topExcess": 0.006,
+   "topT": 1.5,
+   "stocksPerMonth": 876
+  },
+  "test": {
+   "months": 33,
+   "ic": 0.0223,
+   "t": 3.16,
+   "hit": 0.758,
+   "topExcess": 0.0022,
+   "topT": 1.65,
+   "stocksPerMonth": 1140
+  },
+  "verdict": "holds up"
+ },
+ "diagnostics": {
+  "ey": {
+   "design": {
+    "months": 9,
+    "ic": 0.0367,
+    "t": 2.08,
+    "hit": 0.778,
+    "topExcess": 0.0078,
+    "topT": 2.71,
+    "stocksPerMonth": 876
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.0157,
+    "t": 1.93,
+    "hit": 0.697,
+    "topExcess": 0.0015,
+    "topT": 0.87,
+    "stocksPerMonth": 1140
+   }
+  },
+  "fcfy": {
+   "design": {
+    "months": 9,
+    "ic": 0.0187,
+    "t": 1.11,
+    "hit": 0.667,
+    "topExcess": 0.0095,
+    "topT": 3.27,
+    "stocksPerMonth": 876
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.018,
+    "t": 2.66,
+    "hit": 0.727,
+    "topExcess": 0.0008,
+    "topT": 0.54,
+    "stocksPerMonth": 1106
+   }
+  },
+  "value_5cr": {
+   "design": {
+    "months": 9,
+    "ic": 0.0456,
+    "t": 2.33,
+    "hit": 0.889,
+    "topExcess": 0.008,
+    "topT": 1.95,
+    "stocksPerMonth": 537
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.0143,
+    "t": 1.57,
+    "hit": 0.636,
+    "topExcess": 0.0011,
+    "topT": 0.74,
+    "stocksPerMonth": 763
+   }
+  }
+ }
+}

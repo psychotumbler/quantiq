@@ -87,7 +87,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [ ] **T7. Weekly NSE fundamentals job.** Check its first scheduled run (Sun
   6 Dec 22:23 UTC, i.e. Mon about 04:00 IST): run green, fundamentals.json
   updated, counts sane. Fix it if broken.
-- [~] **T8. Score backtest on official NSE filings.** Pre-register first. Real
+- [x] **T8. Score backtest on official NSE filings.** Pre-register first. Real
   filing (broadcast) dates instead of the 90-day lag, history back as far as
   the NSE data goes (target 2019). Does value-within-sector still hold?
   Report honestly, whichever way it goes.
@@ -106,6 +106,8 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - Algo tab: show the forward test's revisions log to users (transparency).
 
 ## Parked for Aryaveer
+
+- **Strategy question (T8):** on official NSE data, Value holds up across all stocks with at least ₹1 cr/day of trading (IC t 3.16) but is only "mixed" among the more liquid ones at ₹5 cr/day (t 1.57), which is the bot's floor. Options: keep ₹5 cr (tradability), drop to ₹1-2 cr (signal), or test the floor explicitly with a pre-registered study. Not changed: it is his strategy rule.
 
 - His 30-label news spot-check: still waiting on his "all ok" or his list
   of disagreements.
@@ -221,4 +223,10 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   1. Value was ranked against all NSE stocks for non-Nifty-500 names (KTKBANK, AKUMS). The published reference mapped only 501 symbols. The route now falls back to the NSE sector, and build_factor_reference maps every ranked stock (takes effect at the January run).
   2. Altman Z was null for every NSE stock. Yahoo has now also dropped annualBasicAverageShares (after trailingMarketCap on 1 Dec), so the price x shares fallback had no shares. Fix: the route computes Z from Yahoo's statement inputs plus NSE filed shares x price. Banks and NBFCs are skipped. Live: TCS 11.28, L&T 2.37, BEL 11.34, AKUMS 5.70, KTKBANK n/a.
   - Added a backfill `ydebug` part that shows exactly which Yahoo series Vercel receives.
+
+### T8 - done 3 Dec
+- Pre-registered first (commit 7e81a34), then ran scripts/eval/official_backtest.py on NSE filings (point-in-time by broadcast) and Yahoo prices.
+- Test period Jan 2024 - Sep 2026 (33 months, about 1,140 stocks a month): Value IC 0.022, t 3.16, hit rate 76%, top-quintile excess +0.22%/month (t 1.65). **Verdict: holds up.**
+- At the ₹5 cr floor: IC 0.014, t 1.57, which is mixed. Parked for Aryaveer.
+- Full numbers: docs/official-value-test.json and the plan doc.
 

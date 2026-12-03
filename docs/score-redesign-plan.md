@@ -129,3 +129,29 @@ Written and committed **before** the script is run. Numbers reported whichever w
 | fails | IC <= 0 |
 
 **Declared diagnostics (no verdict attached).** EY alone, FCF yield alone, the ₹5 cr floor, and the Yahoo replay's IC over the same months, where the replay rows are available.
+
+### Result (run 3 Dec 2026, same day, after the plan above was committed)
+
+Coverage:
+- Usable annual filings with figures begin with FY23 (broadcast around May 2023).
+- The design period therefore has only 9 months with at least 30 stocks (mid-2023 to Dec 2023).
+- The test period has 33 months (Jan 2024 to Sep 2026, the last month with a forward return).
+- About 1,140 stocks per month at the ₹1 crore floor.
+
+| | Months | Mean IC | t | Hit rate | Top-quintile excess / month (t) |
+|---|---|---|---|---|---|
+| **Value, design** | 9 | 0.039 | 2.01 | 78% | +0.60% (1.50) |
+| **Value, test (verdict)** | 33 | **0.022** | **3.16** | 76% | +0.22% (1.65) |
+| EY alone, test | 33 | 0.016 | 1.93 | 70% | +0.15% (0.87) |
+| FCF yield alone, test | 33 | 0.018 | 2.66 | 73% | +0.08% (0.54) |
+| Value at ₹5 cr floor, test | 33 | 0.014 | 1.57 | 64% | +0.11% (0.74) |
+
+**Verdict (pre-registered rule): holds up.** Test IC is positive with t >= 2 and positive top-quintile excess. This matches the Yahoo-based replay (test IC 0.029, t 2.21), now on the companies' own filings with no assumed filing lag.
+
+Read with care:
+1. The signal is in the ranking across the whole universe. The top-quintile excess alone (+0.22%/month) is not significant (t 1.65).
+2. Among the more liquid stocks (₹5 cr/day, the bot's floor) the result is "mixed" (t 1.57), not "holds up". The live bot trades that universe.
+3. The design period is short (9 months) because NSE filing data starts in 2023.
+4. Sectors use today's NSE classification.
+
+The Yahoo replay's IC over the same months was declared as a diagnostic, but the replay rows are kept as a GitHub artifact this session cannot download, so it is not reported.
