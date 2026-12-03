@@ -200,6 +200,8 @@ export interface Amount {
   isValuation: boolean;
   /** Order book, revenue, profit - real money, but not the event's size. */
   isStock?: boolean;
+  /** "₹5,000-10,000 crore": the low end, when the figure is the top of a range. */
+  lowUsdMillion?: number;
 }
 
 const UNIT_MULTIPLIER: [RegExp, number][] = [
@@ -281,7 +283,11 @@ export function extractAmount(text: string): Amount | null {
     const isStock = STOCK_BEFORE.test(before) || STOCK_AFTER.test(after);
 
     const usdMillion = toUsdMillion(value, unit, currency);
-    if (usdMillion > 0) found.push({ raw: raw.trim(), usdMillion, isValuation, isStock });
+    // "₹5,000-10,000 crore": keep the low end so a summary doesn't overstate it.
+    const lowM = /(\d[\d,]*(?:\.\d+)?)\s*(?:-|–|to)\s*$/i.exec(before);
+    const low = lowM ? Number(lowM[1].replace(/,/g, "")) : NaN;
+    const lowUsdMillion = Number.isFinite(low) && low > 0 && low < value ? toUsdMillion(low * (value / Number(num.replace(/,/g, ""))), unit, currency) : undefined;
+    if (usdMillion > 0) found.push({ raw: raw.trim(), usdMillion, isValuation, isStock, ...(lowUsdMillion ? { lowUsdMillion } : {}) });
   }
   if (!found.length) return null;
   const deal = found.filter((f) => !f.isValuation && !f.isStock);

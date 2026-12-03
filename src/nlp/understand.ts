@@ -104,6 +104,14 @@ const fmtUsd = (m: number): string => {
 };
 const INR_PER_USD = 88;
 
+/** The amount as a reader should see it: a range stays a range. */
+const fmtAmount = (a: Amount): string => {
+  if (!a.lowUsdMillion || a.lowUsdMillion >= a.usdMillion) return fmtUsd(a.usdMillion);
+  if (!rupeeContext) return `${usdText(a.lowUsdMillion)}–${usdText(a.usdMillion)}`;
+  const cr = (m: number) => ((m * INR_PER_USD) / 10).toLocaleString("en-IN", { maximumFractionDigits: 0 });
+  return `₹${cr(a.lowUsdMillion)}–${cr(a.usdMillion)} cr (≈${usdText(a.lowUsdMillion)}–${usdText(a.usdMillion)})`;
+};
+
 /** How the subject of the story is affected, given the event. */
 function directionFor(event: DetectedEvent | null): Direction {
   return event ? event.polarity : "neutral";
@@ -156,7 +164,7 @@ function scoreMateriality(
   } else if (amount && !amount.isValuation) {
     const sizePts = Math.min(22, Math.log10(amount.usdMillion + 1) * 8);
     score += sizePts;
-    drivers.push(`Amount ${fmtUsd(amount.usdMillion)} (market cap unknown)`);
+    drivers.push(`Amount ${fmtAmount(amount)} (market cap unknown)`);
   }
 
   if (primary.length === 1) {
@@ -219,35 +227,35 @@ function writeSummary(
 
   switch (event.type) {
     case "order-win":
-      parts.push(`${who} won an order${amount && !amount.isValuation ? ` worth about ${fmtUsd(amount.usdMillion)}` : ""}${counterparty ? ` from ${counterparty}` : ""}.`);
+      parts.push(`${who} won an order${amount && !amount.isValuation ? ` worth about ${fmtAmount(amount)}` : ""}${counterparty ? ` from ${counterparty}` : ""}.`);
       break;
     case "deal-off":
-      parts.push(`A deal${primary.length ? ` involving ${who}` : ""}${amount ? ` worth about ${fmtUsd(amount.usdMillion)}` : ""} has been called off.`);
+      parts.push(`A deal${primary.length ? ` involving ${who}` : ""}${amount ? ` worth about ${fmtAmount(amount)}` : ""} has been called off.`);
       break;
     case "order-cancel":
-      parts.push(`An order or contract${primary.length ? ` held by ${who}` : ""} was cancelled${amount ? `, worth about ${fmtUsd(amount.usdMillion)}` : ""}.`);
+      parts.push(`An order or contract${primary.length ? ` held by ${who}` : ""} was cancelled${amount ? `, worth about ${fmtAmount(amount)}` : ""}.`);
       break;
     case "m&a":
       if (event.label === "Deal revised") {
-        parts.push(`A deal${primary.length ? ` involving ${who}` : ""} has been revised.${amount ? ` The figure in the headline is about ${fmtUsd(amount.usdMillion)}.` : ""}`);
+        parts.push(`A deal${primary.length ? ` involving ${who}` : ""} has been revised.${amount ? ` The figure in the headline is about ${fmtAmount(amount)}.` : ""}`);
         break;
       }
-      parts.push(`${who} is involved in an acquisition or stake deal${amount ? ` of about ${fmtUsd(amount.usdMillion)}` : ""}.`);
+      parts.push(`${who} is involved in an acquisition or stake deal${amount ? ` of about ${fmtAmount(amount)}` : ""}.`);
       break;
     case "fundraise":
-      parts.push(`${who} is raising${amount ? ` about ${fmtUsd(amount.usdMillion)}` : " capital"}.`);
+      parts.push(`${who} is raising${amount ? ` about ${fmtAmount(amount)}` : " capital"}.`);
       break;
     case "approval":
       parts.push(`${who} received a regulatory approval${counterparty ? ` from ${counterparty}` : ""}.`);
       break;
     case "enforcement":
-      parts.push(`${who} faces regulatory action${amount ? ` involving ${fmtUsd(amount.usdMillion)}` : ""}.`);
+      parts.push(`${who} faces regulatory action${amount ? ` involving ${fmtAmount(amount)}` : ""}.`);
       break;
     case "earnings":
       parts.push(`${who} reported results.`);
       break;
     case "expansion":
-      parts.push(`${who} is expanding capacity or investing${amount ? ` about ${fmtUsd(amount.usdMillion)}` : ""}.`);
+      parts.push(`${who} is expanding capacity or investing${amount ? ` about ${fmtAmount(amount)}` : ""}.`);
       break;
     case "policy":
       parts.push(`A policy or government action affecting ${primary.length ? who : "the sector"}.`);

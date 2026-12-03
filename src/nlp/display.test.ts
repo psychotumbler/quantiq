@@ -25,3 +25,14 @@ describe("small amounts (4 Dec 2026)", () => {
     expect(a.summary).not.toMatch(/\$0m/);
   });
 });
+
+describe("amount ranges (4 Dec 2026)", () => {
+  it("a range stays a range in the summary", async () => {
+    const { understand } = await import("@/nlp/understand");
+    const { buildIndex } = await import("@/nlp/entities");
+    const a = understand({ id: "r", title: "L&T bags ₹5,000-10,000 crore order for Bengaluru airport’s Terminal-2 expansion", source: "s", url: "u" }, { index: buildIndex([]) });
+    expect(a.summary).toMatch(/₹5,000–10,000 cr/);
+    const b = understand({ id: "r2", title: "Acme wins Rs 1,407 crore order", source: "s", url: "u" }, { index: buildIndex([]) });
+    expect(b.summary).toMatch(/₹1,407 cr \(≈\$160m\)/);
+  });
+});
