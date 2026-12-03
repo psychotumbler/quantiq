@@ -610,6 +610,13 @@ def intelsize(base):
         sample = [a.get(sub) for a in arts if a.get(sub)]
         if sample:
             print(f"SAMPLE {sub}:", json.dumps(sample[0])[:600])
+    try:
+        req = urllib.request.Request(f"{base}/api/intel", headers={"User-Agent": UA, "Accept-Encoding": "br, gzip"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            raw = r.read()
+            print("WIRE encoding", r.headers.get("content-encoding"), "bytes", len(raw))
+    except Exception as e:
+        print("WIRE failed", e)
     comp = d.get("companies") or []
     if comp:
         print("SAMPLE companies[0]:", json.dumps(comp[0])[:800])
