@@ -569,6 +569,20 @@ def smelist(out):
     print("wrote", len(sme), "SME listings; e.g.", sme[:5])
 
 
+def timing(base):
+    """Wall-clock time of the main API routes, three calls each (first is often cold)."""
+    paths = ["/api/stock/HDFCBANK.NS", "/api/stock/AAPL", "/api/intel", "/api/market", "/api/nexus",
+             "/api/quotes?symbols=RELIANCE.NS,TCS.NS,INFY.NS", "/api/search?q=tata"]
+    for p in paths:
+        times = []
+        for _ in range(3):
+            t = time.time()
+            body = get(f"{base}{p}", attempts=1)
+            times.append(round(time.time() - t, 2))
+        print(f"TIME {p:45s}", times, "bytes", len(body or b""))
+    t = time.time(); algocheck(base); print("TIME /api/algo (factor bot)", round(time.time() - t, 2))
+
+
 def ydebug(base):
     """What Yahoo returns for a few symbols (through Vercel): which series exist and their latest points."""
     syms = os.environ.get("NSEFIN_SYMBOLS") or "TCS.NS,LT.NS"
@@ -678,6 +692,8 @@ if __name__ == "__main__":
         apicheck()
     elif part == "smelist":
         smelist(a.out)
+    elif part == "timing":
+        timing(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "ydebug":
         ydebug(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "nseindustry":

@@ -102,7 +102,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T18. UI smoke test:** run the app locally on sample data and screenshot the stock page (classification line, Altman Z), Algo tab (corrections panel) and Intel feed with Playwright. Fix anything visibly broken.
 - [x] **T19. Mobile layout check (390 px wide).** He uses the app on his phone. Screenshot Markets, Analyze, Intel and Algo at phone width on sample data, and fix overflow or cramped elements.
 - [x] **T20. Amount misses:** list every amount mismatch on the four eval sets plus heldout3. Fix generalisable patterns (lakh, bn, ranges) and check old vs new on the archive.
-- [ ] **T21. Speed:** time the live APIs (/api/stock for an NSE stock, /api/intel, /api/algo, /api/market) cold and warm from a GitHub runner. If any page takes more than about 5 s warm, find the slow step and cache or parallelise it.
+- [~] **T21. Speed:** time the live APIs (/api/stock for an NSE stock, /api/intel, /api/algo, /api/market) cold and warm from a GitHub runner. If any page takes more than about 5 s warm, find the slow step and cache or parallelise it.
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
