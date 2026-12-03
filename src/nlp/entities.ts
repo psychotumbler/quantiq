@@ -63,7 +63,7 @@ const STOP_TOKENS = new Set([
  *  companies whose names would otherwise match the words "total" and "wealth". */
 const GENERIC = new Set([
   ...STOP_TOKENS, "chennai", "mumbai", "delhi", "kolkata", "bengaluru", "bangalore", "hyderabad",
-  "gujarat", "punjab", "maharashtra", "karnataka", "kerala", "bengal", "rajasthan", "madras", "asset", "assets", "reconstruction", "transport", "transportation", "wealth",
+  "gujarat", "punjab", "maharashtra", "karnataka", "kerala", "bengal", "rajasthan", "madras", "taiwan", "japan", "korea", "china", "singapore", "investment", "trust", "asset", "assets", "reconstruction", "transport", "transportation", "wealth",
   "portfolio", "managers", "management", "total", "micro", "solar", "green", "digital", "data",
   "network", "networks", "media", "trading", "exports", "agro", "foods", "food", "products",
   "packaging", "logistics", "housing", "realty", "developers", "properties", "metals", "mining",
@@ -299,6 +299,8 @@ const SUB_BRAND = /^\s+(Mutual\s+Fund|MF\b|AMC\b|Asset\s+Management|Life\s+Insur
 export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "contained" | "selling-shareholder" | "analyst";
 
 /** "Jefferies, CLSA, Nuvama see up to 50% rise": brokers giving a view. */
+const BROKER = /^(Goldman Sachs|Goldman|Morgan Stanley|JPMorgan|JP Morgan|J\.P\. Morgan|Jefferies|CLSA|Nomura|Citi|Citigroup|UBS|BofA|Bank of America|Macquarie|Bernstein|HSBC|Barclays|Deutsche Bank|Motilal Oswal|Kotak Institutional Equities|Nuvama|ICICI Securities|Emkay|Elara|Ambit|Axis Capital)$/i;
+const BROKER_VIEW = /^[^.;:|?]{0,30}?\b(flags?|warns?|expects?|predicts?|forecasts?|sees?|estimates?|projects?|rates?|upgrades?|downgrades?|maintains?|bullish|bearish|cuts?|raises?)\b(?![^.;:|?]{0,30}\b(stake|shares in|profit|results|Q[1-4])\b)/i;
 const ANALYST_AFTER = /^[^.;:|?]{0,60}?\b(see|sees|says?|rates?|raise[sd]? (its |their |the )?(price )?targets?|cuts? (its |their |the )?(price )?targets?|upgrades?|downgrades?|maintains?|initiates? coverage|recommends?|bullish|bearish|turn (cautious|bullish|bearish)|target price)\b/i;
 
 /**
@@ -322,6 +324,10 @@ function demotionFor(title: string, span: [number, number], company: NamedCompan
   const named = /^\s*(?:'s\s+)?((?:[\w-]+\s+){0,2}?)(orders?|contracts?|tenders?)\b(?!\s*(book|backlog|inflow|wins?))/i.exec(after);
   if (named && !WINNER_VERB.test(named[1]) && WINNER_VERB.test(title.slice(0, span[0]))) return "customer";
 
+  // "IPO allotment: how to check status on KFin Technologies": the registrar.
+  if (/\b(IPO|allotment)\b/i.test(title) && /\b(check\w*\s+(\w+\s+){0,3}(on|at|via)|status on|registrar,?)\s+$/i.test(before)) return "source";
+  // "Goldman Sachs flags 2028 risks", "Jefferies sees 30% upside": a broker's view.
+  if (BROKER.test(matched) && BROKER_VIEW.test(after)) return "analyst";
   // "...profitability under pressure: Crisil" - the report's source.
   const lastDelim = Math.max(title.lastIndexOf(":"), title.lastIndexOf(" | "), title.lastIndexOf(" - "));
   if (lastDelim >= 0 && span[0] > lastDelim && title.slice(lastDelim + 1).trim().split(/\s+/).length <= 4) return "source";
@@ -411,7 +417,7 @@ export function resolveEntities(title: string, body: string, index: EntityIndex)
       if (/^(BSE|NSE|MCX)$/i.test(s.text)) {
         const venue = (src: string, m: RegExpExecArray | null) => !!m && (
           /^\s*(nod|approval|listing|circular|filing|data|notice|Sensex|Smallcap|Small[- ]?cap|Midcap|Mid[- ]?cap|\d|SME|platform|India INX|and NSE|&\s*NSE|,?\s*NSE)/i.test(src.slice(m.index + m[0].length)) ||
-          /\b(on|NSE,?|NSE and|NSE &|listed on|lists? on|debut on|debuts? on|both)\s+$/i.test(src.slice(Math.max(0, m.index - 14), m.index)));
+          /(\bon\s+|\bNSE,?\s*|\bNSE and\s+|\bNSE &\s*|\blisted on\s+|\blists? on\s+|\bdebut on\s+|\bdebuts? on\s+|\bboth\s+)$/i.test(src.slice(Math.max(0, m.index - 14), m.index)));
         if (venue(title, mTitle)) mTitle = null;
         if (hitBody && venue(body, s.pattern.exec(body))) hitBody = false;
       }

@@ -101,7 +101,8 @@ const FLOORS: Record<string, Record<string, number>> = {
   // tuned on its misses 3 Dec (T2b): 98.7 / 96.9 / 93.9 - heldout4 is next untouched
   // 4 Dec (T30, after T26-T29): 98.7 / 96.9 / 95.4 / 97.9 / 84.6 / 91.7
   heldout3: { subjectPrecision: 0.97, subjectRecall: 0.95, eventAccuracy: 0.94, amountAccuracy: 0.97, roundupRecall: 0.8, roundupPrecision: 0.9 },
-  heldout2: { subjectPrecision: 0.9, subjectRecall: 0.92, eventAccuracy: 0.93, amountAccuracy: 0.94, roundupRecall: 0.85, roundupPrecision: 0.8 },
+  // 4 Dec (T31): subjects 90.7 / 93.3 -> 97.6 / 96.0 after registrar, broker, Taiwan, Royal Enfield, TMPV fixes
+  heldout2: { subjectPrecision: 0.96, subjectRecall: 0.95, eventAccuracy: 0.93, amountAccuracy: 0.94, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 
 describe("NLP accuracy floors", () => {

@@ -216,6 +216,8 @@ const ALIASES: Record<string, string[]> = {
   "MARUTI.NS": ["Maruti Suzuki", "Maruti"], "RELIANCE.NS": ["Reliance Industries", "RIL", "Reliance Jio", "Jio Platforms",
     "re:Reliance|(?<![\\w])Reliance(?![\\w])(?!\\s+(Power|Infra\\w*|Capital|Home|Communications|General|Nippon|Securities|Consumer Finance|Mutual|MF|Big|Entertainment|Naval))",
     "re:Jio|(?<![\\w])Jio(?![\\w])(?!\\s+Financial)"],
+  "EICHERMOT.NS": ["Royal Enfield"],
+  "TMPV.NS": ["re:Tata Motors PV|Tata Motors(?:\\s+|['’]s\\s+)(?:PV|Passenger Vehicles?)\\b", "TMPV"],
   "SWSOLAR.NS": ["re:SWREL|\\bSWREL\\b", "Sterling & Wilson", "Sterling and Wilson"],
   "ZYDUSLIFE.NS": ["Zydus Life", "re:Zydus|(?<![\\w])Zydus(?![\\w])(?!\\s+Wellness)"],
   "DEEDEV.NS": ["DEE Fabricom", "DEE Piping", "DEE Development"], "QPOWER.NS": ["Quality Power"],

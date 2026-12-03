@@ -64,3 +64,17 @@ describe("customer after 'for' (4 Dec 2026)", () => {
   it("the company the order is for is the customer", () =>
     expect(primary("KSB secures Rs 1.17 billion boiler feed pump order for JSW Energy project")).toEqual(["KSB.NS"]));
 });
+
+describe("heldout2 misses (4 Dec 2026)", () => {
+  it.each([
+    ["Foodlink F&B Holdings (India) IPO Allotment Status: Check Online on MUFG Intime, NSE,BSE for Live Updates", "BSE.NS"],
+    ["Mahanadi Coalfields IPO allotment today: How to check status on KFin Technologies, BSE, NSE", "KFINTECH.NS"],
+    ["AI spending slowdown could hit memory companies as Goldman Sachs flags 2028 risks", "GS"],
+    ["Stock market outlook today,30 Nov:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues", "TSM"],
+  ])("not the subject: %s", (t, sym) => expect(primary(t)).not.toContain(sym));
+  it.each([
+    ["Royal Enfield to invest ₹1,000 crore in Tamil Nadu: 7-year pact to boost EV business", "EICHERMOT.NS"],
+    ["S&P downgrades Tata Motors PV on JLRs weak performance", "TMPV.NS"],
+    ["JPMorgan Chase says temporary software bug is affecting consumer banking", "JPM"],
+  ])("finds the company: %s", (t, sym) => expect(primary(t)).toContain(sym));
+});
