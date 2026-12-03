@@ -1,0 +1,155 @@
+# QuantIQ: what has been measured, and how well it held up
+
+Status as of 3 Dec 2026. Every number below was measured, not assumed. Where a result is
+weak or failed, it says so. Each line names its method and where it is recorded.
+
+**How the testing is kept honest:**
+- **Blind labels:** news accuracy is scored on articles labelled by hand from the
+  headline/body only, before the engine was run on them. Labels are committed to git
+  first.
+- **One untouched score per set:** each blind set is scored once, untouched. After that it
+  may be used for tuning, and a new blind set replaces it.
+- **Pre-registered backtests:** every backtest's factor, universe, split and pass/fail rule
+  is committed before it is run (`docs/score-redesign-plan.md`). Results are appended
+  whichever way they go.
+- **Design/test split:** each study has a design period (where choices are made) and a
+  later test period (run once).
+
+---
+
+## 1. News engine (headline -> company, event, amount)
+
+**Untouched blind sets** (each measured once, before any tuning on it):
+
+| Set (date drawn, size) | Company precision | Company recall | Event correct | Amount correct | Round-up recall / precision |
+|---|---|---|---|---|---|
+| heldout1 (27 Nov, 194) | 87.7% | 87.4% | 83% | 93.9% | n/a |
+| heldout2 (30 Nov, 196) | 89.7% | 92.0% | 76.5% | 93.1% | 90.0% / 81.8% |
+| heldout3 (3 Dec, 197) | 92.1% | 87.7% | **81.7%** | **97.2%** | 84.6% / 91.7% |
+
+- **Headline figures:** event correct **~82%**, amount correct **~97%**, from the most
+  recent untouched set.
+- **Tuning sets don't count:** after tuning on a set, its scores rise sharply (heldout3:
+  events 93.9%, company precision 98.7%). Those are tuning results, not accuracy claims.
+  The next untouched set (heldout4) is scheduled after 6 Dec.
+- **Regression floors:** every change must keep all four sets above fixed floors
+  (`src/nlp/eval/regression.test.ts`).
+- **Archive check:** every engine change is also diffed against about 5,000 real archived
+  headlines before it ships.
+- **Sources:** `src/nlp/eval/fixtures/heldout*.json`, `docs/autopilot.md` (T2).
+
+## 2. Do news events move prices? (Tier 2 event study)
+
+- **Sample:** 2,680 detected events over 6 months, priced with NSE bhavcopy closes against
+  same-date peers.
+- **Order wins:** they rise on the news day: **+1.35%** (t 7.5).
+- **Materiality score:** it ranks reactions in the right order. Low +0.5%, mid +0.7%,
+  high +1.5%.
+- **No trading edge:** after the headline, the move partly reverses (about **-0.7%** over
+  5 days vs peers). Trading the headline after it appears is not profitable. The engine
+  is useful for understanding news, not for chasing it.
+- **Script:** `scripts/eval/event_study.py`.
+
+## 3. Data quality
+
+| Check | Result |
+|---|---|
+| Yahoo adjusted daily returns vs NSE official closes | match on **99.95%** of stock-days (`scripts/eval/price_audit.py`) |
+| NSE filings vs Yahoo, net profit | within 1% for **92.3%** of company-years (`scripts/eval/compare_sources.py`) |
+| NSE filings vs Yahoo, equity | within 1% for **96.2%** of company-years |
+| Bot fills vs NSE closing prices (2 Dec) | all 20 fills match NSE's closes |
+
+The fundamentals in the app are the companies' own NSE filings, reconciled against Yahoo
+(2,278 companies). After Yahoo stopped publishing market cap and share counts (1 and 3 Dec
+2026), the app switched to NSE share counts.
+
+## 4. The stock score (factor profile)
+
+### 4a. Old composite score
+
+- Rank IC +0.036 (t 2.2) over the full period, but not robust across the split.
+- It was replaced by a factor profile.
+
+### 4b. Factor tests, Yahoo-based replay
+
+- Data: 2,130 NSE stocks, Dec 2022 - Jul 2026, 90-day filing lag.
+- Design up to Dec 2024; test Jan 2025 - Jul 2026.
+
+| Factor | Test IC | t | Label in app |
+|---|---|---|---|
+| Value within sector | +0.029 | 2.21 | held up |
+| Momentum 12-1 | +0.043 | 1.43 | mixed |
+| Low risk (market-wide) | +0.057 | 1.32 | weak |
+| Quality (market-wide) | +0.031 | 1.59 | weak |
+
+Source: `docs/score-redesign-plan.md`, `docs/score-redesign-test.txt`, and the evidence block in the published `factor-reference.json`.
+
+### 4c. The same tests on official NSE filings
+
+- Point-in-time by each filing's broadcast time; no assumed lag.
+- Test Jan 2024 - Sep 2026: 33 months, about 1,100 stocks a month.
+
+| Factor | Test IC | t | Months right | Top-fifth excess / month | Pre-registered verdict |
+|---|---|---|---|---|---|
+| **Value within sector** | +0.022 | 3.16 | 76% | +0.22% (t 1.65) | **holds up** |
+| Quality within sector | +0.031 | 2.21 | 64% | +0.13% (t 0.57) | holds up, but see caveat |
+| Low risk within sector | +0.068 | 2.51 | 70% | +0.05% (t 0.11) | holds up, but see caveat |
+
+**Caveat on Quality and Low risk:** both were negative in the 2023 design months, and the
+best-ranked fifth earned about nothing extra. Their signal comes from the worst stocks doing
+badly, which looks more like a 2024-25 regime than a durable edge. The app keeps them
+labelled "weak".
+
+**Value** is the one factor that has held up in both data sources.
+
+Sources: `docs/official-value-test.json`, `docs/official-quality-lowrisk-test.json`,
+`scripts/eval/official_backtest.py`.
+
+## 5. The Algo factor portfolio (value + momentum, top 20, monthly)
+
+**Yahoo-based replay** (chosen on design, test run once, Jan 2025 - Jul 2026):
+
+| | Portfolio | Benchmark | Excess / month | Months ahead |
+|---|---|---|---|---|
+| Value + momentum | **+23.0%** | +20.0% equal-weight | +0.09% (t 0.08) | 53% |
+
+The portfolio matched the market; it did not reliably beat it.
+
+**On official NSE data, by liquidity floor** (Jan 2024 - Sep 2026, after 0.4% round-trip
+costs):
+
+| Floor (median daily turnover) | Portfolio | Benchmark | Excess / month (t) |
+|---|---|---|---|
+| ₹1 crore | +14.1% | +5.2% | +0.26% (0.45) |
+| ₹2 crore | +15.8% | +5.5% | +0.29% (0.48) |
+| ₹5 crore (live bot) | **-13.3%** | +9.0% | -0.68% (-1.00) |
+
+- By the pre-registered rule, the floor matters.
+- No version shows a statistically reliable edge.
+- Survivorship (only currently listed stocks have price history) flattered the low floors.
+
+Source: `docs/official-portfolio-floor-test.json`.
+
+**Live forward test:**
+- Running since 2 Dec 2026: 20 stocks at the ₹5 cr floor.
+- Picks are published before trading, and the record is append-only.
+- One correction was made before the first trade (a data-tagging error, then a timing
+  bug). It is shown openly on the Algo tab and in `schedule.json`.
+
+## 6. What this does and doesn't claim
+
+**Claims:**
+- The news engine reads Indian financial headlines with about 82% event accuracy and
+  about 97% amount accuracy on unseen articles.
+- Its materiality ranking orders real price reactions.
+- Value-within-sector has a small, repeatable cross-sectional signal on two independent
+  data sources.
+
+**Doesn't claim:**
+- A trading edge from news, or a portfolio that beats the market after costs.
+- That any backtest number will repeat. The live forward test exists to find out.
+
+**Open items:**
+- heldout4, the next untouched news score.
+- The mid-January review of timed news data.
+- The liquidity-floor decision for the live bot.
