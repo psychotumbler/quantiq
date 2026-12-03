@@ -115,6 +115,12 @@ Sources: `docs/official-value-test.json`, `docs/official-quality-lowrisk-test.js
 
 The portfolio matched the market; it did not reliably beat it.
 
+The app's Algo tab shows the replay **as re-run each month with current data**. After the
+1 Dec rerun with NSE sector tags and NSE share counts, it reads: design (to Dec 2024)
++142.2% vs +65.5%; **test (2025-26) +8.3% vs +10.3%**. Same conclusion, a slightly
+weaker test period. The pre-registered study above is the frozen record; the app shows
+the live one.
+
 **On official NSE data, by liquidity floor** (Jan 2024 - Sep 2026, after 0.4% round-trip
 costs):
 

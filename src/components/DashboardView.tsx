@@ -50,13 +50,15 @@ function QuoteRow({
       <button
         type="button"
         onClick={onClick}
+        title={sub ? `${label} · ${sub}` : label}
         className="min-w-0 flex-1 text-left transition hover:text-emerald-300"
       >
-        <span className="block truncate text-sm font-medium text-gray-100">{label}</span>
+        {/* Two lines rather than "NIFTY…": "Nifty 50" and "Nifty 500" must stay distinguishable. */}
+        <span className="line-clamp-2 break-words text-sm font-medium leading-tight text-gray-100">{label}</span>
         {sub && <span className="block truncate text-xs text-gray-500">{sub}</span>}
       </button>
-      <Sparkline values={spark} width={72} height={24} />
-      <div className="w-24 text-right">
+      <Sparkline values={spark} width={56} height={24} />
+      <div className="w-20 shrink-0 text-right">
         <span className="block font-mono text-sm text-white">
           {formatLevel(price)}
           {unit === "%" ? "%" : ""}

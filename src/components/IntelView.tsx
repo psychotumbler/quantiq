@@ -332,7 +332,13 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
 
             <div className="space-y-3">
               {visible.length === 0 ? (
-                <p className="py-8 text-center text-sm text-gray-500">Nothing matches that filter.</p>
+                <p className="py-8 text-center text-sm text-gray-500">
+                  {s && s.feedsOk === 0
+                    ? "No news sources could be reached on this load. Try again in a minute."
+                    : (data?.articles.length ?? 0) === 0
+                      ? "No stories in the sources right now."
+                      : "Nothing matches that filter."}
+                </p>
               ) : (
                 visible.map((a) => <StoryCard key={a.id} a={a} onAnalyze={onAnalyze} />)
               )}

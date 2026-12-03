@@ -108,6 +108,9 @@ export function StockView({ initialSymbol = "" }: { initialSymbol?: string }) {
   const searchRef = useRef<HTMLDivElement>(null);
   /** Identifies the latest analyse request so stale responses are ignored. */
   const requestIdRef = useRef(0);
+  // The query just analysed: a late autocomplete reply for it must not reopen
+  // the dropdown over the result.
+  const analyzedRef = useRef<string | null>(null);
 
   /* --- autocomplete: debounced 300ms ------------------------------- */
   useEffect(() => {
@@ -130,7 +133,7 @@ export function StockView({ initialSymbol = "" }: { initialSymbol?: string }) {
         const body: APIResponse<SearchResult[]> = await res.json();
         if (body.success) {
           setSuggestions(body.data);
-          setShowDropdown(body.data.length > 0);
+          setShowDropdown(body.data.length > 0 && term.toUpperCase() !== analyzedRef.current);
         }
       } catch {
         // An aborted or failed autocomplete is not worth surfacing — the
@@ -159,6 +162,7 @@ export function StockView({ initialSymbol = "" }: { initialSymbol?: string }) {
   const analyze = useCallback(async (rawSymbol: string) => {
     const symbol = rawSymbol.trim().toUpperCase();
     if (!symbol) return;
+    analyzedRef.current = symbol;
 
     const requestId = ++requestIdRef.current;
     setLoading(true);

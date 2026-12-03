@@ -99,7 +99,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T15. Shadow forward tests at ₹1 cr and ₹2 cr floors.** The monthly job also publishes schedule-1cr.json and schedule-2cr.json, append-only from the January rebalance. They are **not** shown in the app or traded by the live bot. If he picks option (b), they start with real out-of-sample history. Research data only.
 - [x] **T16. README:** what QuantIQ is, a link to docs/VALIDATION.md, and how to run it locally (no secrets).
 - [x] **T17. CI:** a GitHub Actions workflow that runs `npm test` and a typecheck on every push to main, so a broken commit is flagged even though Vercel deploys anyway.
-- [ ] **T18. UI smoke test:** run the app locally on sample data and screenshot the stock page (classification line, Altman Z), Algo tab (corrections panel) and Intel feed with Playwright. Fix anything visibly broken.
+- [x] **T18. UI smoke test:** run the app locally on sample data and screenshot the stock page (classification line, Altman Z), Algo tab (corrections panel) and Intel feed with Playwright. Fix anything visibly broken.
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
@@ -301,4 +301,13 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - .github/workflows/ci.yml runs the typecheck and vitest on every push to main and on pull requests.
 - `next typegen` runs first, so route types exist.
 - It is green on main: 326 tests passed.
+
+### T18 - done 3 Dec
+- Ran the production build locally on sample data, with headless Chrome via Playwright.
+- No page errors. Verified: the classification line under the company name, and the corrections panel on the Algo tab with the full picks.
+- Fixed:
+  1. Market tiles truncated names to "NIFTY…" / "BANK …", so Nifty 50 and Nifty 500 were indistinguishable. They now wrap to two lines and have a tooltip.
+  2. The search dropdown reopened over the result after Analyze (a late autocomplete reply).
+  3. The Intel empty state said "Nothing matches that filter" even when no source was reachable. It now says which case it is.
+- Docs: VALIDATION.md now also shows the app's re-run replay (test +8.3% vs +10.3%) next to the frozen study (+23.0% vs +20.0%).
 
