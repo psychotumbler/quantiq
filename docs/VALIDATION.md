@@ -29,13 +29,27 @@ weak or failed, it says so. Each line names its method and where it is recorded.
 
 - **Headline figures:** event correct **~82%**, amount correct **~97%**, from the most
   recent untouched set.
-- **Tuning sets don't count:** after tuning on a set, its scores rise sharply (heldout3:
-  events 93.9%, company precision 98.7%). Those are tuning results, not accuracy claims.
-  The next untouched set (heldout4) is scheduled after 6 Dec.
+- **Tuning sets don't count:** after tuning on a set, its scores rise sharply. Those are
+  tuning results, not accuracy claims. For transparency, here they are as of 4 Dec 2026
+  (after the fixes in `docs/autopilot.md` T26-T31). **These sets were tuned on, so these
+  are not held-out results:**
+
+  | Set (tuned on) | Company precision | Company recall | Event correct | Amount correct | Round-up recall / precision |
+  |---|---|---|---|---|---|
+  | dev | 100% | 97.6% | 97.0% | 99.0% | 100% / 100% |
+  | heldout1 | 100% | 95.8% | 97.9% | 99.4% | 100% / 100% |
+  | heldout2 | 97.6% | 96.0% | 94.4% | 95.8% | 90.0% / 81.8% |
+  | heldout3 | 98.7% | 96.9% | 95.4% | 97.9% | 84.6% / 91.7% |
+
+  The gap between these and the untouched rows above is roughly how much tuning flatters
+  a set. The next honest number is **heldout4**, a fresh blind sample of news published
+  after 4 Dec, drawn after 6 Dec and scored once before any tuning on it.
 - **Regression floors:** every change must keep all four sets above fixed floors
   (`src/nlp/eval/regression.test.ts`).
 - **Archive check:** every engine change is also diffed against about 5,000 real archived
   headlines before it ships.
+- **Story merging:** duplicate headlines are merged into one story with its coverage. On a
+  9,134-article archive this gives 3,797 stories (spot-checked; `src/nlp/eval/clusterdiff.test.ts`).
 - **Sources:** `src/nlp/eval/fixtures/heldout*.json`, `docs/autopilot.md` (T2).
 
 ## 2. Do news events move prices? (Tier 2 event study)
