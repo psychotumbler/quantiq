@@ -217,4 +217,8 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - /api/stock returns `classification` (NSE macro / sector / industry / basic industry) for NSE listings, from industries.json.
 - The stock page header shows "sector › industry › basic industry" under the name, with repeated levels collapsed.
 - The factor card already says what Value is ranked against ("<sector> stocks (n)").
+- **Found while verifying T6:**
+  1. Value was ranked against all NSE stocks for non-Nifty-500 names (KTKBANK, AKUMS). The published reference mapped only 501 symbols. The route now falls back to the NSE sector, and build_factor_reference maps every ranked stock (takes effect at the January run).
+  2. Altman Z was null for every NSE stock. Yahoo has now also dropped annualBasicAverageShares (after trailingMarketCap on 1 Dec), so the price x shares fallback had no shares. Fix: the route computes Z from Yahoo's statement inputs plus NSE filed shares x price. Banks and NBFCs are skipped. Live: TCS 11.28, L&T 2.37, BEL 11.34, AKUMS 5.70, KTKBANK n/a.
+  - Added a backfill `ydebug` part that shows exactly which Yahoo series Vercel receives.
 
