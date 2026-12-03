@@ -91,13 +91,16 @@ function score(f: Fixture) {
 }
 
 const FLOORS: Record<string, Record<string, number>> = {
-  dev: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.94, amountAccuracy: 0.97, roundupRecall: 0.8, roundupPrecision: 0.8 },
-  heldout1: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.94, amountAccuracy: 0.97, roundupRecall: 0.8, roundupPrecision: 0.8 },
+  // raised 4 Dec 2026 (T30) to just under the measured 100 / 97.6 / 97.0 / 99.0 / 100 / 100
+  dev: { subjectPrecision: 0.98, subjectRecall: 0.96, eventAccuracy: 0.95, amountAccuracy: 0.98, roundupRecall: 0.95, roundupPrecision: 0.95 },
+  // raised 4 Dec 2026 (T30) to just under the measured 100 / 95.8 / 97.9 / 99.4 / 100 / 100
+  heldout1: { subjectPrecision: 0.98, subjectRecall: 0.94, eventAccuracy: 0.96, amountAccuracy: 0.98, roundupRecall: 0.95, roundupPrecision: 0.95 },
   // measured untouched by this scorer: 89.7 / 92.0 / 76.5 / 93.1 / 90.0 / 81.8 (%)
   // events 95.4% after tuning on its misses (3 Dec), so no longer untouched
   // measured untouched 3 Dec 2026: 92.1 / 87.7 / 81.7 / 97.2 / 84.6 / 91.7 (%)
   // tuned on its misses 3 Dec (T2b): 98.7 / 96.9 / 93.9 - heldout4 is next untouched
-  heldout3: { subjectPrecision: 0.97, subjectRecall: 0.95, eventAccuracy: 0.92, amountAccuracy: 0.96, roundupRecall: 0.8, roundupPrecision: 0.85 },
+  // 4 Dec (T30, after T26-T29): 98.7 / 96.9 / 95.4 / 97.9 / 84.6 / 91.7
+  heldout3: { subjectPrecision: 0.97, subjectRecall: 0.95, eventAccuracy: 0.94, amountAccuracy: 0.97, roundupRecall: 0.8, roundupPrecision: 0.9 },
   heldout2: { subjectPrecision: 0.9, subjectRecall: 0.92, eventAccuracy: 0.93, amountAccuracy: 0.94, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 
