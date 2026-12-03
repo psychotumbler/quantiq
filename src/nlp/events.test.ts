@@ -74,3 +74,15 @@ describe("amounts (T20, 3 Dec 2026)", () => {
     expect(usd("capacity expansion to require USD 350-400 billion investment")).toBe(400000);
   });
 });
+
+describe("live-feed misreads (4 Dec 2026)", () => {
+  const top = (t: string) => detectEvents(t)[0]?.type ?? null;
+  it("a government contract mid-headline is the company's order", () =>
+    expect(top("Indian Army To Get Indigenously Developed Self-Propelled Mine Buriers As Defence Ministry Signs Rs 767 Crore Deal With BEML")).toBe("order-win"));
+  it("an ECB or loan facility is debt, not capex", () => {
+    expect(top("IREDA signs USD 100 million undrawn five-year ECB facility")).toBe("debt");
+    expect(top("Power Grid Board to consider up to $600 million loan facility")).toBe("debt");
+  });
+  it("an order book is not the order", () =>
+    expect(extractAmount("Skipper Limited Wins ₹1,143 Crore Orders, Book Tops ₹11,000 Crore")?.raw).toMatch(/1,143/));
+});

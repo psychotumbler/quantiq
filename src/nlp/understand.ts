@@ -186,6 +186,20 @@ function scoreMateriality(
   };
 }
 
+/** "SKY GOLD AND DIAMONDS LIMITED" -> "Sky Gold and Diamonds Limited"; short acronyms stay. */
+export function displayName(name: string): string {
+  const letters = name.replace(/[^A-Za-z]/g, "");
+  if (letters.length < 8 || letters !== letters.toUpperCase() || name.trim().split(/\s+/).length < 2) return name;
+  return name.split(/(\s+)/).map((w) => {
+    if (/^\s+$/.test(w)) return w;
+    if (/^(AND|OF|THE|FOR)$/.test(w)) return w.toLowerCase();
+    const core = w.replace(/[^A-Za-z]/g, "");
+    if (core.length <= 3 && !/[AEIOUY]/.test(core)) return w; // NCC, KPR
+    if (core.length <= 2) return w;
+    return w.charAt(0) + w.slice(1).toLowerCase();
+  }).join("");
+}
+
 function writeSummary(
   event: DetectedEvent | null,
   primary: ResolvedEntity[],
@@ -199,7 +213,7 @@ function writeSummary(
       : "No listed company or corporate event identified.";
   }
 
-  const who = primary.length ? primary[0].name : "A company";
+  const who = primary.length ? displayName(primary[0].name) : "A company";
   const parts: string[] = [];
 
   switch (event.type) {
@@ -249,7 +263,7 @@ function writeSummary(
     );
   }
 
-  return parts.join(" ");
+  return parts.join(" ").replace(/\.{2,}/g, ".");
 }
 
 

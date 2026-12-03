@@ -45,3 +45,12 @@ describe("SME listings (T12)", () => {
     expect(p("Remus Pharma (NSE:REMUS) Q2 results")).toContain("REMUS.NS");
   });
 });
+
+describe("live-feed misreads (4 Dec 2026)", () => {
+  it("the foreign parent is not the listed Indian arm", () =>
+    expect(primary("Hyundai Motor opens $2 billion EV factory in South Korea")).not.toContain("HYUNDAI.NS"));
+  it("a longer company name is another company", () =>
+    expect(primary("Trident Techlabs Limited bags new supply orders")).not.toContain("TRIDENT.NS"));
+  it("a group's own arm still points at the listed parent", () =>
+    expect(primary("NLC India Renewables Limited targets 16.2 GW portfolio by 2032")).toContain("NLCINDIA.NS"));
+});

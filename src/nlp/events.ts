@@ -188,7 +188,7 @@ const VALUATION_BEFORE =
 /** "Orders valued at Rs 730 crore" - that's the order size, not a valuation. */
 const DEAL_VALUED = /\b(orders?|contracts?|deals?|projects?|tenders?)\s+(valued at|worth)\s*(?:about|around|nearly|over|roughly)?\s*$/i;
 /** An order book or backlog is a stock, not the size of today's event. */
-const STOCK_BEFORE = /\b(order ?book|orderbook|backlog|order pipeline|AUM|assets under management|revenue|turnover|sales|profit|PAT|EBITDA|net (profit|loss)|loss|market size|annual (US )?sales)\b[^.\d:;|]{0,25}$/i;
+const STOCK_BEFORE = /\b((order ?)?book|orderbook|backlog|order pipeline|AUM|assets under management|revenue|turnover|sales|profit|PAT|EBITDA|net (profit|loss)|loss|market size|annual (US )?sales)\b[^.\d:;|]{0,25}$/i;
 const STOCK_AFTER = /^\s*(order ?book|orderbook|backlog)\b/i;
 /** "200 million tonnes", "2.77 crore shares" - a count, not money. */
 const NOT_MONEY_AFTER = /^\s*(tonnes?|tons?|mt\b|units?|shares?|users?|customers?|subscribers?|people|barrels?|doses?|sq\.? ?ft|square feet|vehicles?|cars?|downloads?|passengers?|households?|accounts?|policies|kwh|mwh)\b/i;
@@ -378,6 +378,23 @@ export function detectEvents(rawText: string): DetectedEvent[] {
   const ma = hits.find((h) => h.type === "m&a");
   if (ma && (LONE_MERGER.test(ma.trigger) && ma.trigger.trim().length <= 8 || MONEY_DEAL.test(ma.trigger))
       && hits.some((h) => h.type !== "m&a")) drop("m&a");
+  // "As Defence Ministry signs Rs 767 crore deal with BEML": a government
+  // contract anywhere in the headline is the company's order, not a deal.
+  const govDeal = /\b(Defen[cs]e Ministry|Ministry of Defen[cs]e|MoD|Centre|Govt|Government|Indian (Army|Navy|Air Force|Railways)|Coast Guard|NHAI|Railways)\b[^.]{0,20}\b(signs?|inks?)\b[^.]{0,40}\b(deal|contract|pact)\s+with\b/i.exec(head);
+  if (govDeal && hits.some((h) => h.type === "m&a") && !hits.some((h) => h.type === "order-win")) {
+    drop("m&a");
+    const ow = EVENTS.find((d) => d.type === "order-win")!;
+    hits.push({ type: "order-win", label: ow.label, polarity: ow.polarity, weight: ow.weight, trigger: govDeal[0], confidence: 0 });
+  }
+  // "Signs USD 100 million ECB facility" is borrowing, not capex.
+  const loan = /\b(ECBs?|external commercial borrowings?|(loan|credit|term loan|revolving) facility|syndicated loan)\b/i.exec(head);
+  if (loan && hits.some((h) => h.type === "expansion")) {
+    drop("expansion");
+    if (!hits.some((h) => h.type === "debt")) {
+      const d = EVENTS.find((e) => e.type === "debt")!;
+      hits.push({ type: "debt", label: d.label, polarity: d.polarity, weight: d.weight, trigger: loan[0], confidence: 0 });
+    }
+  }
   // "Elara raises its target on L&T": an analyst's price target is not a fundraise.
   if (/\brais\w*\s+(its\s+|the\s+)?(price\s+)?(target|estimates?|rating|forecast)/i.test(text)) drop("fundraise");
   // "Ford to halt production at $2 billion EV plant" is not capex.
@@ -453,6 +470,9 @@ export function detectEvents(rawText: string): DetectedEvent[] {
 const NOT_A_COUNTERPARTY =
   /^(January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Q[1-4]|FY\d*|The|This|That|Its|His|Her|Their|Rs|INR|USD|About|Around|Over|Nearly|Last|Next|Now|Today|Yesterday|Tomorrow|Year|Month|Week|Analysts?|Investors?|Shares?|Markets?)$/i;
 
+const NOT_A_NAME_ADJECTIVE =
+  /^(European|American|Asian|African|Australian|Japanese|Chinese|German|French|British|Korean|Middle[- ]Eastern|Gulf|Saudi|Emirati|Reputed|Reputable|Leading|Major|Prominent|Renowned|Global|Large|Private|Foreign|Domestic|Overseas|International|Marquee|Key|Top|Existing|New|Repeat|Prestigious|Fortune)$/i;
+
 const PRODUCT_TAIL =
   /\b(pipes?|systems?|vehicles?|projects?|supply|supplies|construction|plants?|units?|works|equipment|services|solutions|tubes?|cables?|wagons?|coaches|trains?|turbines?|modules?|panels?|ships?|vessels?|missiles?|rockets?|radars?|engines?|parts|components|materials?|products?)$/i;
 
@@ -475,6 +495,9 @@ export function extractCounterparty(text: string, trigger: string): string | nul
   // A counterparty starting with a month/date word is a date phrase.
   if (NOT_A_COUNTERPARTY.test(name.split(/\s+/)[0])) return null;
   if (/^\d/.test(name)) return null;
+  // "from European telecom firm", "from Reputed railway-sector manufacturer":
+  // an adjective describing an unnamed customer, not a name.
+  if (NOT_A_NAME_ADJECTIVE.test(name)) return null;
   // "with LSAW Pipes" names the product, not who placed the order.
   if (/^with$/i.test(m[0].split(/\s+/)[0]) && PRODUCT_TAIL.test(name)) return null;
 

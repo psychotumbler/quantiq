@@ -291,6 +291,9 @@ const WINNER_VERB = /\b(wins?|won|winning|bags?|bagged|bagging|secures?|secured|
 const PERSON_BEFORE = /\b(CEO|CFO|COO|CTO|MD|chairman|chairperson|founder|co-founder|chief|director|president|Mr|Ms|Mrs|Dr|Shri|Smt|succeeds?|succeeding|replaces?|replacing)\.?\s+$/i;
 /** Bangladesh/Pakistan stories: "ACC" there is an anti-corruption body. */
 const FOREIGN_ACRONYM_CONTEXT = /\bTk\s?[\d,.]+|\bBangladesh|\bDhaka\b|\btaka\b|\bPakistan|\bKarachi\b|\bLahore\b/i;
+const FOREIGN_PARENT_CONTEXT = /\b(South Korea|Korea|Korean|Seoul|Germany|German|Japan|Japanese|Tokyo|China|Chinese|U\.S\.|United States|America|Europe|European|globally|worldwide)\b/;
+const INDIA_CONTEXT = /\bIndian?\b|₹|\bRs\.?\s|\bcrores?\b|\blakh\b|\bNSE\b|\bBSE\b|\bSensex\b|\bNifty\b/i;
+const SUBSIDIARY_WORD = /^(Renewables?|Green|Energy|Power|Wealth|Securities|Finance|Financial|Housing|Life|Insurance|Asset|Infra|Infrastructure|Solar|Ports?|Logistics|Retail|Digital|Foods?|Consumer|Healthcare|Pharma|Electric|Motors?|Steel|Cement|Chemicals|Realty|Properties|Hotels?|Airports?|Holdings?|International|Global|Overseas|Mobility|Auto|Agri|Telecom|Media|Bank|AMC|Investments?|Ventures)$/i;
 const SUB_BRAND = /^\s+(Mutual\s+Fund|MF\b|AMC\b|Asset\s+Management|Life\s+Insurance|General\s+Insurance|Cards?\b|Securities\b|Pension\b|Foundation\b)/i;
 
 export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "contained" | "selling-shareholder" | "analyst";
@@ -410,6 +413,23 @@ export function resolveEntities(title: string, body: string, index: EntityIndex)
         if (venue(title, mTitle)) mTitle = null;
         if (hitBody && venue(body, s.pattern.exec(body))) hitBody = false;
       }
+      // "Hyundai Motor opens $2 billion EV factory in South Korea": the foreign
+      // parent, not the listed Indian arm ("Hyundai Motor India").
+      if (/\bIndia\b/i.test(company.name) && !/\bIndia\b/i.test(s.text) && FOREIGN_PARENT_CONTEXT.test(text) && !INDIA_CONTEXT.test(text)) {
+        mTitle = null; hitBody = false;
+      }
+      // "India Cements Capital Limited": a longer name, so another company.
+      const otherCo = (src: string, m: RegExpExecArray | null) => {
+        if (!m) return false;
+        const after = /^\s+((?:[A-Z][A-Za-z&.-]*\s+){1,3})(?:Ltd\b|Limited\b)/.exec(src.slice(m.index + m[0].length));
+        if (!after) return false;
+        const extra = after[1].trim().split(/\s+/).filter((w) => !new RegExp(`\\b${escape(w)}\\b`, "i").test(company.name));
+        // "NLC India Renewables Ltd", "Motilal Oswal Wealth Management Ltd": the
+        // group's own arm, whose news matters for the listed parent.
+        return extra.length > 0 && !SUBSIDIARY_WORD.test(extra[0]);
+      };
+      if (otherCo(title, mTitle)) mTitle = null;
+      if (hitBody && otherCo(body, s.pattern.exec(body))) hitBody = false;
       // "ACC launches drive over irregularities in Tk 4,300cr project" (Bangladesh).
       if (oneWord && s.text.length <= 4 && company.market === "IN" && FOREIGN_ACRONYM_CONTEXT.test(text)) { mTitle = null; hitBody = false; }
       if (!mTitle && !hitBody) continue;
