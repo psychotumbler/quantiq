@@ -285,8 +285,11 @@ export function extractAmount(text: string): Amount | null {
     const usdMillion = toUsdMillion(value, unit, currency);
     // "₹5,000-10,000 crore": keep the low end so a summary doesn't overstate it.
     const lowM = /(\d[\d,]*(?:\.\d+)?)\s*(?:-|–|to)\s*$/i.exec(before);
-    const low = lowM ? Number(lowM[1].replace(/,/g, "")) : NaN;
-    const lowUsdMillion = Number.isFinite(low) && low > 0 && low < value ? toUsdMillion(low * (value / Number(num.replace(/,/g, ""))), unit, currency) : undefined;
+    // "FY2021-13,000 crore": a four-digit year is not the low end of a range.
+    const low = lowM && !/^(19|20)\d\d$/.test(lowM[1]) ? Number(lowM[1].replace(/,/g, "")) : NaN;
+    // The currency must sit before the whole range ("₹5,000-10,000 crore"), so
+    // a figure with its own symbol ("FY21-₹13,000 crore") is no range.
+    const lowUsdMillion = !symbol && Number.isFinite(low) && low > 0 && low < value && low >= value / 10 ? toUsdMillion(low * (value / Number(num.replace(/,/g, ""))), unit, currency) : undefined;
     if (usdMillion > 0) found.push({ raw: raw.trim(), usdMillion, isValuation, isStock, ...(lowUsdMillion ? { lowUsdMillion } : {}) });
   }
   if (!found.length) return null;

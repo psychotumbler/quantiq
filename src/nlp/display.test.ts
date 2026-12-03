@@ -36,3 +36,12 @@ describe("amount ranges (4 Dec 2026)", () => {
     expect(b.summary).toMatch(/₹1,407 cr \(≈\$160m\)/);
   });
 });
+
+describe("not a range (4 Dec 2026)", () => {
+  it("a year before a rupee figure is not the low end", async () => {
+    const { extractAmount } = await import("@/nlp/events");
+    expect(extractAmount("Coal India FY21-₹13,000 crore capex plan")?.lowUsdMillion).toBeUndefined();
+    expect(extractAmount("Coal India to spend 2021-13,000 crore")?.lowUsdMillion).toBeUndefined();
+    expect(extractAmount("L&T bags ₹5,000-10,000 crore order")?.lowUsdMillion).toBeGreaterThan(500);
+  });
+});
