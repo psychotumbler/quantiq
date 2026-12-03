@@ -95,6 +95,8 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T10. Algo tab: show the forward test's revisions** (the replaced Nov lists and the reasons) so the correction is visible to users.
 - [x] **T11. Liquidity-floor study for the factor portfolio** (pre-register first). This is research only, to inform his parked decision; the bot's rules are not changed. Rebuild the value + momentum top-20 portfolio on official NSE data with floors of ₹1 / 2 / 5 cr per day, 0.4% round-trip costs, and an equal-weight eligible benchmark, over the 2024-26 test period.
 - [x] **T12. SME coverage in news:** do SME (SM/ST series) names resolve? Measure on the archive, then fix if cheap.
+- [ ] **T14. docs/VALIDATION.md**: one honest page of every measured result (news accuracy on the blind sets, event study, price audit, factor tests on Yahoo and NSE data, the portfolio and floor results, open caveats). It is pitch material for finance firms. Facts only, each with its source file.
+- [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
   chat (no artifact unless it's long).
