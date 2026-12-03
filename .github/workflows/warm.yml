@@ -1,0 +1,28 @@
+name: warm-after-deploy
+
+# Each Vercel deploy starts with an empty CDN cache, so the first visitor to the
+# Intel tab would pay for a full news sweep (~10-20 s). As soon as Vercel marks a
+# production deploy of main as done, request the slow routes once so the CDN
+# holds them before anyone visits.
+on:
+  status:
+
+permissions:
+  contents: read
+
+jobs:
+  warm:
+    if: github.event.state == 'success' && contains(github.event.context, 'Vercel') && contains(github.event.description, 'completed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the slow routes
+        run: |
+          base=https://quantiq-kappa.vercel.app
+          sleep 20
+          for p in /api/intel /api/nexus /api/market; do
+            t=$(curl -s -o /dev/null -w "%{http_code} %{time_total}" --max-time 90 "$base$p")
+            echo "$p $t"
+          done
+          t=$(curl -s -o /dev/null -w "%{http_code} %{time_total}" --max-time 30 "$base/api/intel")
+          echo "/api/intel again $t"
