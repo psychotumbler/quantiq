@@ -569,7 +569,7 @@ def algocheck(base):
     try:
         r = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]["results"][0]
         p = r.get("portfolio") or {}
-        print("algo: forwardMonths", p.get("forwardMonths"), "latest", (p.get("latest") or {}).get("asOf"),
+        print("algo: forwardMonths", p.get("forwardMonths"), "revisions", [(x.get("previousEligible"), len(x.get("previousPicks") or [])) for x in p.get("revisions") or []], "latest", (p.get("latest") or {}).get("asOf"),
               "published", (p.get("latest") or {}).get("published"), "trades", len(r.get("trades", [])),
               "curve", len(r.get("equityCurve", [])), "from", r.get("from"))
         # Cross-check fills against NSE's own closing prices for that day.
