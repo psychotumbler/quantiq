@@ -59,3 +59,8 @@ describe("live-feed misses, stories 80-200 (4 Dec 2026)", () => {
   it("finds Max Healthcare without 'Institute'", () =>
     expect(primary("Max Healthcare plans Rs 12,682 cr expansion, targets 14,094 beds by FY32")).toContain("MAXHEALTH.NS"));
 });
+
+describe("customer after 'for' (4 Dec 2026)", () => {
+  it("the company the order is for is the customer", () =>
+    expect(primary("KSB secures Rs 1.17 billion boiler feed pump order for JSW Energy project")).toEqual(["KSB.NS"]));
+});

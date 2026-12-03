@@ -313,7 +313,9 @@ function demotionFor(title: string, span: [number, number], company: NamedCompan
   // "order from HAL", "contract awarded by ONGC"
   if (/\b(from|by|of)\s+(the\s+)?$/i.test(before) && ORDER_NOUN.test(before)) return "customer";
   // "order ... for NTPC's battery project"
-  if (/\bfor\s+$/i.test(before) && ORDER_NOUN.test(before) && WINNER_VERB.test(title.slice(0, span[0])) && /^\s*['’]s\b/.test(after)) return "customer";
+  // "KSB secures pump order for JSW Energy project": someone else won it, so
+  // the company after "for" is the customer.
+  if (/\bfor\s+(the\s+)?$/i.test(before) && ORDER_NOUN.test(before) && WINNER_VERB.test(title.slice(0, span[0]))) return "customer";
   // "wins Rs 855 crore SAIL contract" - a company naming the order that
   // someone else just won. Requires the win verb before it, so "HAL order"
   // with no other winner is left alone.
