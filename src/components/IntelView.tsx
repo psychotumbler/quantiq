@@ -270,7 +270,7 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
             <Tile label="Events found" value={s.withEvent.toLocaleString()} />
             <Tile label="Linked to companies" value={s.withCompany.toLocaleString()} />
             <Tile label="High materiality" value={s.highMateriality.toLocaleString()} tone={1} />
-            <Tile label="Sources live" value={`${s.feedsOk}/${s.feedsTried}`} sub={`${(s.elapsedMs / 1000).toFixed(1)}s sweep`} />
+            <Tile label="Sources live" value={`${s.feedsOk}/${s.feedsTried}`} sub={`${(s.elapsedMs / 1000).toFixed(1)}s sweep${data?.generatedAt ? ` · ${sweptAgo(data.generatedAt)}` : ""}`} />
           </div>
         )}
       </section>
@@ -393,4 +393,13 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
       )}
     </div>
   );
+}
+
+/** How old the sweep is, so a cached sweep is never shown as if it were live. */
+function sweptAgo(iso: string): string {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (!Number.isFinite(mins)) return "";
+  if (mins < 2) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  return `${Math.round(mins / 60)} h ago`;
 }

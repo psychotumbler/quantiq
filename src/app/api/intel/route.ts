@@ -79,12 +79,12 @@ async function run(depth: "core" | "full"): Promise<IntelRouteData> {
 /**
  * The sweep, kept in the platform's shared cache so a cold serverless instance
  * does not pay ~10-17 s for it. Refreshed in the background after 10 min;
- * only after 2 h without any request does a caller wait for a new sweep.
+ * a caller only waits for a new sweep after 24 h with no requests (a quiet night still answers at once, with the last sweep, while a fresh one runs).
  * An empty sweep throws, so a failed download is never cached.
  */
 async function sharedSweep(depth: "core" | "full"): Promise<IntelRouteData> {
   "use cache: remote";
-  cacheLife({ stale: 300, revalidate: 600, expire: 7200 });
+  cacheLife({ stale: 300, revalidate: 600, expire: 86400 });
   const data = await run(depth);
   if (data.stats.uniqueHeadlines === 0) throw new EmptySweep(data);
   return data;
