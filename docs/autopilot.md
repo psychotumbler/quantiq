@@ -97,7 +97,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T12. SME coverage in news:** do SME (SM/ST series) names resolve? Measure on the archive, then fix if cheap.
 - [x] **T14. docs/VALIDATION.md**: one honest page of every measured result (news accuracy on the blind sets, event study, price audit, factor tests on Yahoo and NSE data, the portfolio and floor results, open caveats). It is pitch material for finance firms. Facts only, each with its source file.
 - [x] **T15. Shadow forward tests at ₹1 cr and ₹2 cr floors.** The monthly job also publishes schedule-1cr.json and schedule-2cr.json, append-only from the January rebalance. They are **not** shown in the app or traded by the live bot. If he picks option (b), they start with real out-of-sample history. Research data only.
-- [ ] **T16. README:** what QuantIQ is, a link to docs/VALIDATION.md, and how to run it locally (no secrets).
+- [x] **T16. README:** what QuantIQ is, a link to docs/VALIDATION.md, and how to run it locally (no secrets).
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
@@ -291,4 +291,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - Each shadow is wrapped in try/except, so it can never block the live publication.
 - Tested on synthetic rows: it publishes once per month and skips repeats.
 - Pre-registration note added.
+
+### T16 - done 3 Dec
+- README rewritten: what each tab does, how the numbers are kept honest, how to run locally (env variable names only, no values), the data workflows, and a link to VALIDATION.md.
 
