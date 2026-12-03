@@ -314,6 +314,10 @@ const DEAL_REVISED =
 const AGGREGATE_HEAD =
   /^\W*(FPIs?|FIIs?|DIIs?|Foreign (portfolio )?investors?|NBFCs|Banks (and financials|lead)|Listed (cos|companies)|Private [Ii]nvestment|Indian capital markets?|India(’|')s equity market|Mutual funds?|MFs|Corporates|Indian (companies|firms|startups)|[A-Z][a-z]+ industry|[A-Z][a-z]+ sector)\b/;
 /** Headlines that open with a government, regulator or official. */
+/** "MP gets Rs 53,000 crore investment proposals", "TN inks Rs 58,214 crore deals",
+ *  "PLI schemes attract Rs 2.40 lakh crore": a state or a scheme is the subject. */
+const STATE_HEAD = new RegExp(String.raw`^\W*(Andhra Pradesh|AP|Arunachal|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal|Jharkhand|Karnataka|Kerala|Madhya Pradesh|MP|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|TN|Telangana|Tripura|Uttar Pradesh|UP|Uttarakhand|West Bengal|Bengal|Delhi|J&K|Jammu and Kashmir|PLI schemes?|PLI|The Centre|Centre|States?|India)(?:(?:’|')s)?\s+(gets?|got|attracts?|attracted|inks?|inked|signs?|signed|receives?|received|draws?|drew|secures?|secured|bags?|bagged|records?|recorded|clears?|cleared|approves?|approved|targets?|eyes|woos|lures?|announces?|announced|unveils?|plans?|sees?|saw|logs?|logged)\b`);
+
 const GOV_HEAD =
   /^\W*(India(’|')s [A-Z]\w* (PLI|policy|scheme)|Centre|Centre(’|')s|Govt|Government|Cabinet|Parliament|Ministry|RBI|SEBI|Sebi|Fed|Fed(’|')s|Federal Reserve|OPEC\+?|DIPAM|Switzerland|[A-Z]\w+ (Minister|Secretary|governor)|(Karnataka|Maharashtra|Tamil Nadu|Gujarat|Haryana|Assam|Kerala|Punjab|Rajasthan|Odisha|Telangana|Uttar Pradesh)(?=\s+(govt|government|cabinet|Govt|Government|Cabinet|CM|[Aa]nnounc\w*|[Aa]pprov\w*|[Ss]ign\w*|[Ii]nk\w*|[Tt]o|[Ee]xplor\w*|[Ll]aunch\w*|[Pp]lans?|[a-z])|,|’|'))\b(?![^.]{0,25}\b(Ltd|Limited)\b)/;
 
@@ -365,7 +369,7 @@ export function detectEvents(rawText: string): DetectedEvent[] {
   // A government or regulator doing something is policy, even when it
   // involves crores ("Karnataka announces ₹700 crore skill centres").
   // A government signing a contract with a company is that company's order.
-  if (GOV_HEAD.test(head)) {
+  if (GOV_HEAD.test(head) || STATE_HEAD.test(lead)) {
     drop(...COMPANY_EVENTS.filter((t) => t !== "order-win"));
     if (!hits.length || (hits.every((h) => h.type !== "policy") && !hits.some((h) => h.type === "order-win"))) {
       const pol = EVENTS.find((d) => d.type === "policy")!;

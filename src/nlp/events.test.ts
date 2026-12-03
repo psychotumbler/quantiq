@@ -99,3 +99,14 @@ describe("live-feed misreads, stories 80-200 (4 Dec 2026)", () => {
     ["Indian Army to get desi self-propelled mine buriers in Rs 767-cr deal", "order-win"],
   ])("%s", (t, want) => expect(top(t)).toBe(want));
 });
+
+describe("a state or scheme as the subject is policy (4 Dec 2026)", () => {
+  const top = (t: string) => detectEvents(t)[0]?.type ?? null;
+  it.each([
+    ["MP gets Rs 53,000 crore investment proposals during CM Yadav’s UAE visit", "policy"],
+    ["PLI schemes attract over Rs 2.40 lakh crore investment, generate more than 14.15 lakh jobs: Government", "policy"],
+    ["TN inks Rs 58,214 crore new investment deals", "policy"],
+    ["India signs ₹2,312 crore deal with HAL for eight Dornier aircraft for Coast Guard", "order-win"],
+    ["CtrlS to invest ₹10,000 cr to set up 150 MW data centre in Bihar", "expansion"],
+  ])("%s", (t, want) => expect(top(t)).toBe(want));
+});
