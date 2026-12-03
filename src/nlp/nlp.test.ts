@@ -3,6 +3,7 @@ import { buildIndex, resolveEntities, canonical } from "@/nlp/entities";
 import { detectEvents, extractAmount, extractCounterparty } from "@/nlp/events";
 import { understand } from "@/nlp/understand";
 import type { NamedCompany } from "@/analysis/themes";
+import { buildPeerMap } from "@/nlp/pipeline";
 
 const UNIVERSE: NamedCompany[] = [
   { symbol: "HAL.NS", name: "Hindustan Aeronautics Limited", industry: "Defence", market: "IN", core: true },
@@ -277,5 +278,26 @@ describe("tier-1 audit regressions", () => {
     expect(extractAmount("Bharat Electronics Secures Orders Valued At ₹730 Crore")!.isValuation).toBe(false);
     expect(extractAmount("ARCIL IPO: analysts mixed on ₹733-crore offer")!.usdMillion).toBeCloseTo(7330 / 88, 0);
     expect(extractAmount("developer secures $105m from three new investors")!.usdMillion).toBe(105);
+  });
+});
+
+describe("peers at NSE industry level (T5, 3 Dec 2026)", () => {
+  it("uses the finest group with enough companies, core names first", () => {
+    const mk = (symbol: string, industry: string, sub?: string, basic?: string, core = false) =>
+      ({ symbol, name: symbol, industry, subIndustry: sub, basicIndustry: basic, market: "IN" as const, core });
+    const uni = [
+      mk("HDFCBANK.NS", "Financial Services", "Banks", "Private Sector Bank", true),
+      mk("ICICIBANK.NS", "Financial Services", "Banks", "Private Sector Bank", true),
+      mk("AXISBANK.NS", "Financial Services", "Banks", "Private Sector Bank", true),
+      mk("KTKBANK.NS", "", "Banks", "Private Sector Bank"),
+      mk("BAJFINANCE.NS", "Financial Services", "Finance", "NBFC", true),
+      mk("SBIN.NS", "Financial Services", "Banks", "Public Sector Bank", true),
+    ];
+    const peers = buildPeerMap(uni);
+    expect(peers.get("KTKBANK.NS")!.map((p) => p.symbol)).toEqual(["HDFCBANK.NS", "ICICIBANK.NS", "AXISBANK.NS"]);
+    expect(peers.get("KTKBANK.NS")![0].group).toBe("Private Sector Bank");
+    // SBI's basic group is just itself: falls back to "Banks"
+    expect(peers.get("SBIN.NS")!.map((p) => p.symbol)).toContain("HDFCBANK.NS");
+    expect(peers.get("SBIN.NS")!.map((p) => p.symbol)).not.toContain("BAJFINANCE.NS");
   });
 });

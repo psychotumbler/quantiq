@@ -192,6 +192,9 @@ export interface NamedCompany {
   symbol: string;
   name: string;
   industry: string;
+  /** NSE's finer levels ("Banks" / "Private Sector Bank"), when known. */
+  subIndustry?: string;
+  basicIndustry?: string;
   market: "IN" | "US";
   /** Large, widely covered company: may be matched by a one-word name. */
   core?: boolean;

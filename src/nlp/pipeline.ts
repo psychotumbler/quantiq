@@ -102,23 +102,37 @@ export interface SweepOptions {
   rescoreTop?: number;
 }
 
-/** Industry peers, derived from the universe we already have. */
-export function buildPeerMap(universe: NamedCompany[], maxPeers = 8): Map<string, { symbol: string; name: string }[]> {
-  const byIndustry = new Map<string, NamedCompany[]>();
+/**
+ * Industry peers, derived from the universe we already have. Uses the finest
+ * NSE level that still has company (basic industry, then industry, then the
+ * broad sector), so a bank's peers are banks rather than the first eight names
+ * in "Financial Services". Widely covered (core) companies come first.
+ */
+export function buildPeerMap(universe: NamedCompany[], maxPeers = 8, minGroup = 4): Map<string, { symbol: string; name: string; group?: string }[]> {
+  const group = (key: (c: NamedCompany) => string | undefined) => {
+    const m = new Map<string, NamedCompany[]>();
+    for (const c of universe) {
+      const k = key(c);
+      if (!k) continue;
+      const g = `${c.market}|${k}`;
+      if (!m.has(g)) m.set(g, []);
+      m.get(g)!.push(c);
+    }
+    for (const list of m.values()) list.sort((a, b) => Number(!!b.core) - Number(!!a.core));
+    return m;
+  };
+  const levels: [(c: NamedCompany) => string | undefined, Map<string, NamedCompany[]>][] = [
+    (c: NamedCompany) => c.basicIndustry, (c: NamedCompany) => c.subIndustry, (c: NamedCompany) => c.industry,
+  ].map((k) => [k, group(k)]);
+
+  const peers = new Map<string, { symbol: string; name: string; group?: string }[]>();
   for (const c of universe) {
-    if (!c.industry) continue;
-    if (!byIndustry.has(c.industry)) byIndustry.set(c.industry, []);
-    byIndustry.get(c.industry)!.push(c);
-  }
-  const peers = new Map<string, { symbol: string; name: string }[]>();
-  for (const [, list] of byIndustry) {
-    if (list.length < 2) continue;
-    for (const c of list) {
-      peers.set(
-        c.symbol,
-        list.filter((p) => p.symbol !== c.symbol).slice(0, maxPeers)
-            .map((p) => ({ symbol: p.symbol, name: p.name })),
-      );
+    for (const [key, m] of levels) {
+      const k = key(c);
+      const list = k ? m.get(`${c.market}|${k}`) : undefined;
+      if (!list || list.length < Math.min(minGroup, 2) || (list.length < minGroup && key !== levels[2][0])) continue;
+      peers.set(c.symbol, list.filter((p) => p.symbol !== c.symbol).slice(0, maxPeers).map((p) => ({ symbol: p.symbol, name: p.name, group: k })));
+      break;
     }
   }
   return peers;

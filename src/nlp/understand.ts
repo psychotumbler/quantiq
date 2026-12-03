@@ -86,7 +86,7 @@ export interface UnderstandContext {
   /** symbol -> market cap in USD millions, when known. */
   marketCaps?: Map<string, number>;
   /** symbol -> peers in the same industry. */
-  peers?: Map<string, { symbol: string; name: string }[]>;
+  peers?: Map<string, { symbol: string; name: string; group?: string }[]>;
 }
 
 const usdText = (m: number): string =>
@@ -365,8 +365,8 @@ export function understand(article: ArticleInput, ctx: UnderstandContext): Artic
           name: p.name,
           direction: dir,
           why: dir === "negative"
-            ? `Competes with ${subject.name} in ${subject.industry} — a rival win is competitive pressure`
-            : `Same sector as ${subject.name} (${subject.industry}) — likely to read across`,
+            ? `Competes with ${subject.name} in ${p.group ?? subject.industry} — a rival win is competitive pressure`
+            : `Same industry as ${subject.name} (${p.group ?? subject.industry}) — likely to read across`,
           relation: "sector-peer",
           confidence: Number(((event.confidence ?? 0.5) * 0.35).toFixed(3)),
         });

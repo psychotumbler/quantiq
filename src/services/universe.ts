@@ -20,6 +20,9 @@ export interface ListedCompany {
   symbol: string;
   name: string;
   industry: string;
+  /** NSE industry and basic industry (finer than `industry`, the sector). */
+  subIndustry?: string;
+  basicIndustry?: string;
   market: "IN" | "US";
   /**
    * In the Nifty 500 (or the curated US list). Core names are matched in news
@@ -175,6 +178,13 @@ export function getUniverse(): Promise<ListedCompany[]> {
     // weekly to the data branch) fills it at the Nifty 500 file's sector level.
     const tags = nseIndustries?.symbols ?? {};
     for (const c of tail) if (!c.industry && tags[c.symbol]?.[1]) c.industry = tags[c.symbol][1];
+    // Finer NSE levels for everyone, so "peers" means banks for a bank, not
+    // all of Financial Services.
+    for (const c of [...core, ...tail]) {
+      const t = tags[c.symbol];
+      if (t?.[2]) c.subIndustry = t[2];
+      if (t?.[3]) c.basicIndustry = t[3];
+    }
     return [...core, ...tail, ...US_LIST];
   })();
 

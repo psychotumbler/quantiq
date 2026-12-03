@@ -600,6 +600,9 @@ def apicheck():
                       "| mat", (it.get("materiality") or {}).get("score"))
         for it in items[:6]:
             print("  top:", it.get("summary"))
+            peers = [i for i in it.get("implications", []) if i.get("relation") == "sector-peer"]
+            if peers:
+                print("     peers:", ", ".join(p.get("symbol", "") for p in peers), "|", peers[0].get("why"))
     except Exception as e:
         print("intel check failed", e)
     for sym in (os.environ.get("NSEFIN_SYMBOLS") or "HDFCBANK.NS,TCS.NS,KEC.NS,ADANIPORTS.NS").split(","):

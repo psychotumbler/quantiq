@@ -78,7 +78,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   with no named company, so they never join their story (seen with Tata
   Steel / APL Apollo). Attach a single-subject opinion piece to its story as
   coverage, without letting it set the event.
-- [ ] **T5. News peers at NSE industry level.** Data:
+- [x] **T5. News peers at NSE industry level.** Data:
   data/portfolio/industries.json, levels macro/sector/industry/basic.
   Read-across ("peers may move") should use the industry level, not the
   broad sector. Check it doesn't flood the feed.
@@ -197,4 +197,19 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   - Exactly 3 round-up flips: SG Mart, and the two Tata-APL opinion pieces.
   - 2 broker demotions: Motilal Oswal on L&T, JM Financial on Swiggy.
   - Roundup accuracy on all eval sets is unchanged.
+
+### T5 - done 3 Dec
+- Peers now come from NSE's finest level that has at least 4 companies: basic industry, then industry, then sector. Core names come first.
+- The universe carries `subIndustry` and `basicIndustry` from data/portfolio/industries.json.
+- Peer "why" text names the group: "Same industry as X (Private Sector Bank)".
+- Before / after on the fixture universe:
+
+  | Stock | Old peers | New peers |
+  |---|---|---|
+  | BEL | ABB, AIA Eng, APL Apollo | BDL, Data Patterns, GRSE, HAL |
+  | HDFC Bank | 360 ONE, AU, Aadhar HFC | Axis, Bandhan, CUB, Federal, ICICI |
+  | Tata Steel | Adani Ent, Gravita, GMDC | JSW Steel, JSL, Jindal Steel, NMDC Steel |
+  | KTKBANK | none | banks |
+
+- Coverage: 530 -> 2,636 stocks have peers. Still capped at 5 per story, so the feed doesn't flood.
 
