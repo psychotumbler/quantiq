@@ -195,18 +195,34 @@ function scoreMateriality(
   };
 }
 
-/** "SKY GOLD AND DIAMONDS LIMITED" -> "Sky Gold and Diamonds Limited"; short acronyms stay. */
-export function displayName(name: string): string {
+/**
+ * Names as a reader expects them. "SKY GOLD AND DIAMONDS LIMITED" -> "Sky Gold and
+ * Diamonds Limited" (short acronyms stay); "Kec International" -> "KEC International"
+ * when the first word is the ticker; "Corporation Of India" -> "Corporation of India".
+ */
+/** Short first words that are real words, not acronyms ("Oil India", "Den Networks"). */
+const REAL_WORD = /^(oil|den|aye|par|ace|art|sun|sky|gas|tea|zen|one|max|pan|sea|air|ice|key|top|ion|bio|eco|neo|pro|via)$/i;
+
+export function displayName(name: string, symbol?: string): string {
+  let out = name;
   const letters = name.replace(/[^A-Za-z]/g, "");
-  if (letters.length < 8 || letters !== letters.toUpperCase() || name.trim().split(/\s+/).length < 2) return name;
-  return name.split(/(\s+)/).map((w) => {
-    if (/^\s+$/.test(w)) return w;
-    if (/^(AND|OF|THE|FOR)$/.test(w)) return w.toLowerCase();
-    const core = w.replace(/[^A-Za-z]/g, "");
-    if (core.length <= 3 && !/[AEIOUY]/.test(core)) return w; // NCC, KPR
-    if (core.length <= 2) return w;
-    return w.charAt(0) + w.slice(1).toLowerCase();
-  }).join("");
+  if (letters.length >= 8 && letters === letters.toUpperCase() && name.trim().split(/\s+/).length >= 2) {
+    out = name.split(/(\s+)/).map((w) => {
+      if (/^\s+$/.test(w)) return w;
+      if (/^(AND|OF|THE|FOR)$/.test(w)) return w.toLowerCase();
+      const core = w.replace(/[^A-Za-z]/g, "");
+      if (core.length <= 3 && !/[AEIOUY]/.test(core)) return w; // NCC, KPR
+      if (core.length <= 2) return w;
+      return w.charAt(0) + w.slice(1).toLowerCase();
+    }).join("");
+  }
+  const ticker = symbol?.replace(/\.(NS|BO)$/, "");
+  if (ticker && /^[A-Z]{2,5}$/.test(ticker)) {
+    out = out.replace(/^([A-Za-z]+)\b/, (w) =>
+      // Only for acronym-like words: "Kec", "Bcpl" - not "Cipla", "Atul", "Titan".
+      w.toUpperCase() === ticker && w !== ticker && !REAL_WORD.test(w) && (w.length <= 3 || !/[aeiouy]/i.test(w)) ? ticker : w);
+  }
+  return out.replace(/(?<=\S\s)(Of|And|The|For)(?=\s)/g, (w) => w.toLowerCase());
 }
 
 function writeSummary(
@@ -222,7 +238,7 @@ function writeSummary(
       : "No listed company or corporate event identified.";
   }
 
-  const who = primary.length ? displayName(primary[0].name) : "A company";
+  const who = primary.length ? displayName(primary[0].name, primary[0].symbol) : "A company";
   const parts: string[] = [];
 
   switch (event.type) {

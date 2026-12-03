@@ -45,3 +45,24 @@ describe("not a range (4 Dec 2026)", () => {
     expect(extractAmount("L&T bags ₹5,000-10,000 crore order")?.lowUsdMillion).toBeGreaterThan(500);
   });
 });
+
+describe("ticker-cased names (4 Dec 2026)", () => {
+  it("uses the ticker's capitals and lowercases joining words", () => {
+    expect(displayName("Kec International Ltd.", "KEC.NS")).toBe("KEC International Ltd.");
+    expect(displayName("Bcpl Railway Infrastructure Limited", "BCPL.NS")).toBe("BCPL Railway Infrastructure Limited");
+    expect(displayName("Railtel Corporation Of India Ltd.", "RAILTEL.NS")).toBe("Railtel Corporation of India Ltd.");
+    expect(displayName("Larsen & Toubro Ltd.", "LT.NS")).toBe("Larsen & Toubro Ltd.");
+    expect(displayName("The Ramco Cements Ltd.", "RAMCOCEM.NS")).toBe("The Ramco Cements Ltd.");
+  });
+});
+
+describe("ordinary names keep their case (4 Dec 2026)", () => {
+  it("does not shout real words", () => {
+    expect(displayName("Cipla Ltd.", "CIPLA.NS")).toBe("Cipla Ltd.");
+    expect(displayName("Atul Ltd.", "ATUL.NS")).toBe("Atul Ltd.");
+    expect(displayName("Titan Company Ltd.", "TITAN.NS")).toBe("Titan Company Ltd.");
+  });
+});
+describe("short real words stay (4 Dec 2026)", () => {
+  it("Oil India is not OIL India", () => expect(displayName("Oil India Ltd.", "OIL.NS")).toBe("Oil India Ltd."));
+});
