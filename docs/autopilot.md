@@ -98,7 +98,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T14. docs/VALIDATION.md**: one honest page of every measured result (news accuracy on the blind sets, event study, price audit, factor tests on Yahoo and NSE data, the portfolio and floor results, open caveats). It is pitch material for finance firms. Facts only, each with its source file.
 - [x] **T15. Shadow forward tests at ₹1 cr and ₹2 cr floors.** The monthly job also publishes schedule-1cr.json and schedule-2cr.json, append-only from the January rebalance. They are **not** shown in the app or traded by the live bot. If he picks option (b), they start with real out-of-sample history. Research data only.
 - [x] **T16. README:** what QuantIQ is, a link to docs/VALIDATION.md, and how to run it locally (no secrets).
-- [ ] **T17. CI:** a GitHub Actions workflow that runs `npm test` and a typecheck on every push to main, so a broken commit is flagged even though Vercel deploys anyway.
+- [x] **T17. CI:** a GitHub Actions workflow that runs `npm test` and a typecheck on every push to main, so a broken commit is flagged even though Vercel deploys anyway.
 - [ ] **T18. UI smoke test:** run the app locally on sample data and screenshot the stock page (classification line, Altman Z), Algo tab (corrections panel) and Intel feed with Playwright. Fix anything visibly broken.
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
@@ -296,4 +296,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 
 ### T16 - done 3 Dec
 - README rewritten: what each tab does, how the numbers are kept honest, how to run locally (env variable names only, no values), the data workflows, and a link to VALIDATION.md.
+
+### T17 - done 3 Dec
+- .github/workflows/ci.yml runs the typecheck and vitest on every push to main and on pull requests.
 
