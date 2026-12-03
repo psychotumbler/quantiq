@@ -86,3 +86,16 @@ describe("live-feed misreads (4 Dec 2026)", () => {
   it("an order book is not the order", () =>
     expect(extractAmount("Skipper Limited Wins ₹1,143 Crore Orders, Book Tops ₹11,000 Crore")?.raw).toMatch(/1,143/));
 });
+
+describe("live-feed misreads, stories 80-200 (4 Dec 2026)", () => {
+  const top = (t: string) => detectEvents(t)[0]?.type ?? null;
+  it.each([
+    ["Honeywell Automation India (NSE:HONAUT) Receives Customs Duty Order Worth Rs 29.25 Lakh", "enforcement"],
+    ["Bajaj Consumer Care (NSE:BAJAJCON) Receives GST Demand Order on 20 November 2026", "enforcement"],
+    ["Waaree Transpower secures inverter duty transformer order worth over INR 100 crore for NTPC", "order-win"],
+    ["NTPC receives green clearance for Gadarwara project", "approval"],
+    ["Aurobindo Pharma Unit Receives US FDA EIR Confirming Inspection Closure With 2 Observations", "approval"],
+    ["UAE eyes $800 million deal for BrahMos missiles", "order-win"],
+    ["Indian Army to get desi self-propelled mine buriers in Rs 767-cr deal", "order-win"],
+  ])("%s", (t, want) => expect(top(t)).toBe(want));
+});

@@ -90,7 +90,7 @@ export interface UnderstandContext {
 }
 
 const usdText = (m: number): string =>
-  m >= 1000 ? `$${(m / 1000).toLocaleString("en-US", { maximumFractionDigits: m >= 10000 ? 0 : 1 })}bn`
+  m < 1 ? `$${Math.max(1, Math.round(m * 1000))}k` : m >= 1000 ? `$${(m / 1000).toLocaleString("en-US", { maximumFractionDigits: m >= 10000 ? 0 : 1 })}bn`
     : `$${m.toLocaleString("en-US", { maximumFractionDigits: m < 10 ? 1 : 0 })}m`;
 
 /** Rupee-denominated amounts read as crore, with Indian digit grouping. */
@@ -98,6 +98,7 @@ let rupeeContext = false;
 const fmtUsd = (m: number): string => {
   if (!rupeeContext) return usdText(m);
   const crore = (m * INR_PER_USD) / 10;
+  if (crore < 1) return `₹${(crore * 100).toLocaleString("en-IN", { maximumFractionDigits: 2 })} lakh (≈${usdText(m)})`;
   const cr = crore.toLocaleString("en-IN", { maximumFractionDigits: crore < 100 ? 2 : 0 });
   return `₹${cr} cr (≈${usdText(m)})`;
 };

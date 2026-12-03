@@ -54,3 +54,8 @@ describe("live-feed misreads (4 Dec 2026)", () => {
   it("a group's own arm still points at the listed parent", () =>
     expect(primary("NLC India Renewables Limited targets 16.2 GW portfolio by 2032")).toContain("NLCINDIA.NS"));
 });
+
+describe("live-feed misses, stories 80-200 (4 Dec 2026)", () => {
+  it("finds Max Healthcare without 'Institute'", () =>
+    expect(primary("Max Healthcare plans Rs 12,682 cr expansion, targets 14,094 beds by FY32")).toContain("MAXHEALTH.NS"));
+});

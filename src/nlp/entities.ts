@@ -82,7 +82,7 @@ const GENERIC = new Set([
 ]);
 
 /** Trailing words a headline drops: "Astra Microwave Products" -> "Astra Microwave". */
-const TRAILING_DROPPABLE = /^(industries|industry|products|mobility|engineering|systems|microsystems|india|enterprises|ventures|solutions|services|technologies|technology|holdings|international|projects|infraprojects|infrastructure|global|works|manufacturing|electricals|energy|renewable|renewables|tubes|pipes|of|the|and|&)$/i;
+const TRAILING_DROPPABLE = /^(institute|industries|industry|products|mobility|engineering|systems|microsystems|india|enterprises|ventures|solutions|services|technologies|technology|holdings|international|projects|infraprojects|infrastructure|global|works|manufacturing|electricals|energy|renewable|renewables|tubes|pipes|of|the|and|&)$/i;
 
 const ABBREVIATIONS: [RegExp, string][] = [
   [/\bInfrastructure\b/i, "Infra"], [/\bInfraprojects\b/i, "Infra"],

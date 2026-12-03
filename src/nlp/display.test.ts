@@ -16,3 +16,12 @@ describe("summary text (4 Dec 2026)", () => {
     expect(extractCounterparty("Tata Power wins Rs 384 crore work order from SJVN", "wins Rs 384 crore work order")).toBe("SJVN");
   });
 });
+
+describe("small amounts (4 Dec 2026)", () => {
+  it("shows lakh and $k instead of ₹0.29 cr (≈$0m)", async () => {
+    const { understand } = await import("@/nlp/understand");
+    const { buildIndex } = await import("@/nlp/entities");
+    const a = understand({ id: "x", title: "Acme wins Rs 29.25 lakh order", source: "s", url: "u" }, { index: buildIndex([]) });
+    expect(a.summary).not.toMatch(/\$0m/);
+  });
+});

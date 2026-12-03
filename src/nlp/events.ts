@@ -395,6 +395,37 @@ export function detectEvents(rawText: string): DetectedEvent[] {
       hits.push({ type: "debt", label: d.label, polarity: d.polarity, weight: d.weight, trigger: loan[0], confidence: 0 });
     }
   }
+  // "Receives customs duty order worth Rs 29 lakh": a tax demand, not business.
+  const taxOrder = /\b(customs|GST|tax|excise|income[- ]tax)(\s+(duty|demand|drawback|appeal|assessment|recovery|penalty))*\s+orders?\b|\b(demand|assessment|show[- ]cause|penalty)\s+orders?\b/i.exec(head);
+  if (taxOrder && hits.some((h) => h.type === "order-win")) {
+    drop("order-win");
+    if (!hits.some((h) => h.type === "enforcement")) {
+      const e = EVENTS.find((d) => d.type === "enforcement")!;
+      hits.push({ type: "enforcement", label: e.label, polarity: e.polarity, weight: e.weight, trigger: taxOrder[0], confidence: 0 });
+    }
+  }
+  // "NTPC receives green clearance for Gadarwara project": a clearance, not an order.
+  const clearance = /\b(receiv\w*|gets?|got|secur\w*|obtain\w*)\b[^.]{0,30}\b(environment(al)?|green|forest|wildlife|CRZ|statutory)?\s*(clearance|nod)\b/i.exec(head);
+  if (clearance && hits.some((h) => h.type === "order-win") && !/\b(orders?|contracts?|LoA|letter of award)\b/i.test(head)) {
+    drop("order-win");
+    if (!hits.some((h) => h.type === "approval")) {
+      const a = EVENTS.find((d) => d.type === "approval")!;
+      hits.push({ type: "approval", label: a.label, polarity: a.polarity, weight: a.weight, trigger: clearance[0], confidence: 0 });
+    }
+  }
+  // An EIR closes an FDA inspection: "EIR ... with 2 observations" is still the clearance.
+  if (/\bEIR\b|establishment inspection report/i.test(head) && hits.some((h) => h.type === "enforcement")) drop("enforcement");
+  // "UAE eyes $800 million deal for BrahMos missiles", "Army to get mine
+  // buriers in Rs 767-cr deal": buying equipment is an order, not an acquisition.
+  const arms = /\b(missiles?|BrahMos|jets?|fighter|aircraft|helicopters?|drones?|submarines?|frigates?|corvettes?|warships?|tanks?|howitzers?|artillery|radars?|rifles?|ammunition|mine buriers?|launchers?|fire control)\b/i;
+  const maHit = hits.find((h) => h.type === "m&a");
+  if (maHit && arms.test(head) && (MONEY_DEAL.test(maHit.trigger) || /\bdeal\b/i.test(maHit.trigger)) && !/\b(acqui\w+|merger|stake|takeover)\b/i.test(head)) {
+    drop("m&a");
+    if (!hits.some((h) => h.type === "order-win")) {
+      const ow = EVENTS.find((d) => d.type === "order-win")!;
+      hits.push({ type: "order-win", label: ow.label, polarity: ow.polarity, weight: ow.weight, trigger: maHit.trigger, confidence: 0 });
+    }
+  }
   // "Elara raises its target on L&T": an analyst's price target is not a fundraise.
   if (/\brais\w*\s+(its\s+|the\s+)?(price\s+)?(target|estimates?|rating|forecast)/i.test(text)) drop("fundraise");
   // "Ford to halt production at $2 billion EV plant" is not capex.
@@ -474,7 +505,7 @@ const NOT_A_NAME_ADJECTIVE =
   /^(European|American|Asian|African|Australian|Japanese|Chinese|German|French|British|Korean|Middle[- ]Eastern|Gulf|Saudi|Emirati|Reputed|Reputable|Leading|Major|Prominent|Renowned|Global|Large|Private|Foreign|Domestic|Overseas|International|Marquee|Key|Top|Existing|New|Repeat|Prestigious|Fortune)$/i;
 
 const PRODUCT_TAIL =
-  /\b(pipes?|systems?|vehicles?|projects?|supply|supplies|construction|plants?|units?|works|equipment|services|solutions|tubes?|cables?|wagons?|coaches|trains?|turbines?|modules?|panels?|ships?|vessels?|missiles?|rockets?|radars?|engines?|parts|components|materials?|products?)$/i;
+  /\b(batter(y|ies)|storage|pipes?|systems?|vehicles?|projects?|supply|supplies|construction|plants?|units?|works|equipment|services|solutions|tubes?|cables?|wagons?|coaches|trains?|turbines?|modules?|panels?|ships?|vessels?|missiles?|rockets?|radars?|engines?|parts|components|materials?|products?)$/i;
 
 export function extractCounterparty(text: string, trigger: string): string | null {
   const at = text.indexOf(trigger);
