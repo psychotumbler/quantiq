@@ -101,7 +101,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T17. CI:** a GitHub Actions workflow that runs `npm test` and a typecheck on every push to main, so a broken commit is flagged even though Vercel deploys anyway.
 - [x] **T18. UI smoke test:** run the app locally on sample data and screenshot the stock page (classification line, Altman Z), Algo tab (corrections panel) and Intel feed with Playwright. Fix anything visibly broken.
 - [x] **T19. Mobile layout check (390 px wide).** He uses the app on his phone. Screenshot Markets, Analyze, Intel and Algo at phone width on sample data, and fix overflow or cramped elements.
-- [ ] **T20. Amount misses:** list every amount mismatch on the four eval sets plus heldout3. Fix generalisable patterns (lakh, bn, ranges) and check old vs new on the archive.
+- [x] **T20. Amount misses:** list every amount mismatch on the four eval sets plus heldout3. Fix generalisable patterns (lakh, bn, ranges) and check old vs new on the archive.
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
@@ -320,4 +320,23 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   2. Panel headers wrap (the watchlist's "Add ticker" form was widening Markets).
   3. The News Nexus theme strip is contained.
 - All 8 tabs now measure exactly 390 px wide. Desktop layout is unchanged (lg breakpoint).
+
+### T20 - done 3 Dec
+- **No event, no amount:** a figure in a story with no company event ("MF assets touch ₹83 lakh crore", "GTA VI made $3.79bn") is no longer shown as a deal size. Strictly better on all sets; a variant that also dropped policy amounts was worse and was not used.
+- **Counts are not money:** bare "million/billion" with no currency anywhere ("100-million-tonne", "24 million jobs") and "70 lakh Swiggy shares".
+- **New readings:**
+  - "lakh cr"; "10B to 25B Rupees"; won, yen and CHF / Swiss franc.
+  - A currency before a range ("USD 350-400 billion").
+  - "₹15,000 crore investment by 2035" is now an expansion event ("by 2035" is not "by an investor").
+- Amount accuracy:
+
+  | Set | Before | After |
+  |---|---|---|
+  | dev | 96.0% | 99.0% |
+  | heldout1 | 97.6% | 99.4% |
+  | heldout2 | 93.8% | 95.8% |
+  | heldout3 (tuned) | 97.2% | 97.9% |
+
+  Events unchanged or up. Floors raised.
+- Archive check (5,133 headlines): 235 no-event figures dropped (intended); 20 dropped with an event, nearly all counts; 3 lost real amounts (won, CHF, Jindal), all fixed above; 2 added (L&T "B rupees").
 

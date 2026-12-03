@@ -321,7 +321,9 @@ export function understand(article: ArticleInput, ctx: UnderstandContext): Artic
     && !events.some((e) => sized.includes(e.type));
   // The headline's figure is the story's; a body often adds year-to-date
   // totals or order books that are bigger but not this event.
-  const amount = isRoundup || amountless ? null : (extractAmount(article.title) ?? extractAmount(text));
+  // No event, no amount: "MF assets touch ₹83 lakh crore", "GTA VI made $3.79
+  // billion in a day" are figures in the news, not the size of an event.
+  const amount = isRoundup || amountless || !event ? null : (extractAmount(article.title) ?? extractAmount(text));
   // Show rupees when the story's figure was in rupees.
   rupeeContext = !!amount && /₹|\brs\b|\binr\b|crore|\bcr\b|lakh|rupee/i.test(amount.raw + " " + article.title);
   let counterparty = event ? extractCounterparty(text, event.trigger) : null;

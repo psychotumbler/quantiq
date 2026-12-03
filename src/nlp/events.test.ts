@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { detectEvents } from "@/nlp/events";
+import { detectEvents, extractAmount } from "@/nlp/events";
 
 describe("phrasings added 3 Dec 2026", () => {
   const top = (t: string) => detectEvents(t)[0]?.type ?? null;
@@ -57,4 +57,20 @@ describe("phrasings added in T2b (3 Dec 2026)", () => {
     ["Stock market outlook today, 27 Nov: Sensex, Nifty prediction-DJIA, S&P, NASDAQ", ["debt"]],
     ["APL Apollo tanks 22% on Tata Steel deal", ["order-win"]],
   ])("not %s", (t, not) => expect(not).not.toContain(top(t)));
+});
+
+describe("amounts (T20, 3 Dec 2026)", () => {
+  const usd = (t: string) => extractAmount(t)?.usdMillion ?? null;
+  it("counts are not money", () => {
+    expect(usd("Shree Cement targets 100-million-tonne capacity")).toBeNull();
+    expect(usd("AI could displace 24 million knowledge-worker jobs")).toBeNull();
+    expect(usd("Accel sells 70 lakh Swiggy shares, cuts stake to 2.23%")).toBeNull();
+  });
+  it("reads lakh cr, B rupees ranges, won, CHF and currency-before-range", () => {
+    expect(usd("Adani plans ₹2.5 lakh cr nuclear investment")).toBeCloseTo(2.5e5 * 10 / 88, 0);
+    expect(usd("L&T Secures Contract Worth 100B to 150B Rupees")).toBeCloseTo(15000 * 10 / 88, 0);
+    expect(usd("Hyundai Mobis secures 1 trillion won in orders")).toBeCloseTo(1e6 / 1400, 0);
+    expect(usd("Zydus to acquire Sintetica for CHF 190 million")).toBeCloseTo(212.8, 0);
+    expect(usd("capacity expansion to require USD 350-400 billion investment")).toBe(400000);
+  });
 });

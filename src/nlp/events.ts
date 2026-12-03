@@ -104,7 +104,7 @@ export const EVENTS: readonly EventDef[] = [
   { type: "expansion", label: "Capex or expansion", polarity: "positive", weight: 0.65, triggers: [
     /\b(invest(s|ment|ing)?|capex|set(s|ting)? up|commission\w+|expan\w+(?![^.]{0,30}\bstake)|new (plant|facility|factory|unit|capacity|line))\b[^.]{0,50}\b(crore|cr|billion|million|MW|GW|tonnes?|TPA|MTPA|units?)\b/i,
     /\b(greenfield|brownfield|foundation stone|ground[- ]breaking|capacity (addition|expansion)|final investment decision)\b/i,
-    /\b(crore|cr|billion|million|bn|mn)\b[^.]{0,15}(?<!anchor\s)\b(investment|capex|expansion)\b(?!\s+(from|by))/i,
+    /\b(crore|cr|billion|million|bn|mn)\b[^.]{0,15}(?<!anchor\s)\b(investment|capex|expansion)\b(?!\s+(from|by)\b(?!\s+(20\d\d|FY)))/i,
     /\b(crore|cr|billion|million|bn)\b[^.]{0,25}\b(data cent(er|re)s?|plant|facility|factory|campus|hub|refinery|terminal)\b/i,
     /\b(plans?|to open|adds?|opens?|launch\w*)\b[^.]{0,30}\b(more|new)\b[^.]{0,20}\b(screens|stores|outlets|branches|plants|facilities|data cent(er|re)s|showrooms)\b/i,
     /\b(plans?|eyes|announc\w+|unveil\w+)\b[^.]{0,30}\bexpansion\b/i,
@@ -175,7 +175,7 @@ export const EVENTS: readonly EventDef[] = [
 const INR_PER_USD = 88;
 
 const AMOUNT_RE =
-  /(?:(₹|rs\.?|inr|rupees|usd|us\$|s\$|a\$|c\$|sgd|aed|\$|€|£)\s*)?(\d[\d,]*(?:\.\d+)?)[\s-]*(lakh crore|lakh-crore|thousand crore|crore|cr\b|lakh|billion|bn\b|million|mn\b|trillion|tn\b|m\b)/gi;
+  /(?:(₹|rs\.?|inr|rupees|usd|us\$|s\$|a\$|c\$|sgd|aed|chf|swiss francs?|krw|jpy|¥|\$|€|£)\s*)?(\d[\d,]*(?:\.\d+)?)[\s-]*(lakh crore|lakh-crore|lakh cr\b|thousand crore|crore|cr\b|lakh|billion|bn\b|b\b(?=\s*(?:to\b|-|–)?\s*(?:\d[\d,.]*\s*b\s*)?rupees)|million|mn\b|trillion|tn\b|m\b)/gi;
 
 /**
  * A number is a valuation only when the cue is immediately adjacent to it.
@@ -204,12 +204,12 @@ export interface Amount {
 
 const UNIT_MULTIPLIER: [RegExp, number][] = [
   // Value expressed in millions of whatever currency was written.
-  [/^lakh[\s-]?crore/, 1_000_000],
+  [/^lakh[\s-]?cr(ore)?\b/, 1_000_000],
   [/^thousand crore/, 10_000],
   [/^crore|^cr$/, 10],
   [/^lakh/, 0.1],
   [/^trillion|^tn$/, 1_000_000],
-  [/^billion|^bn$/, 1000],
+  [/^billion|^bn$|^b$/, 1000],
   [/^million|^mn$|^m$/, 1],
 ];
 
@@ -229,6 +229,9 @@ function toUsdMillion(value: number, unit: string, currency: string | undefined)
   if (currency && /^c\$$/i.test(currency)) return inCurrencyMillions * 0.72;
   if (currency && /^aed$/i.test(currency)) return inCurrencyMillions * 0.272;
   if (currency && /£/.test(currency)) return inCurrencyMillions * 1.27;
+  if (currency && /^(chf|swiss francs?|francs?)$/i.test(currency)) return inCurrencyMillions * 1.12;
+  if (currency && /^(krw|won)$/i.test(currency)) return inCurrencyMillions / 1400;
+  if (currency && /^(jpy|¥|yen)$/i.test(currency)) return inCurrencyMillions / 150;
   return isRupees ? inCurrencyMillions / INR_PER_USD : inCurrencyMillions;
 }
 
@@ -249,8 +252,24 @@ export function extractAmount(text: string): Amount | null {
     if (!symbol && NOT_MONEY_AFTER.test(after)) continue;
     // "150 Billion Rupees", "25 billion rupees" - the currency comes after.
     let currency = symbol;
-    const word = /^[\s-]*(rupees?|inr|dollars?|usd|euros?)\b/i.exec(after);
-    if (!currency && word) currency = /rupee|inr/i.test(word[1]) ? "inr" : /euro/i.test(word[1]) ? "€" : "$";
+    const word = /^[\s-]*(rupees?|inr|dollars?|usd|euros?|won|yen|swiss francs?|francs?)\b/i.exec(after);
+    if (!currency && word) currency = /rupee|inr/i.test(word[1]) ? "inr" : /euro/i.test(word[1]) ? "€"
+      : /won|yen|franc/i.test(word[1]) ? word[1].toLowerCase().replace(/s$/, "") : "$";
+    // "USD 350-400 billion", "Rs 1,000-1,200 crore": the currency sits before the range.
+    if (!currency) {
+      const range = /(₹|rs\.?|inr|usd|us\$|\$|€|£|chf)\s*[\d.,]+\s*(?:-|–|to)\s*$/i.exec(before);
+      if (range) currency = range[1];
+    }
+    // "100-million-tonne capacity", "24 million jobs": a million or billion
+    // with no currency anywhere is a count. (Crore and lakh are rupees by
+    // default in Indian copy, so they stay.)
+    if (!currency && !INDIAN_UNIT.test(unit.toLowerCase())) {
+      const wordAfterRange = /^\s*(?:to|-|–)\s*\d[\d,.]*\s*(?:billion|bn|million|mn|b)\s+(rupees?|inr|dollars?|usd)\b/i.exec(after);
+      if (!wordAfterRange) continue;
+      currency = /rupee|inr/i.test(wordAfterRange[1]) ? "inr" : "$";
+    }
+    // "70 lakh Swiggy shares": a count of shares, not money.
+    if (!symbol && /^\s*(?:[A-Z][\w&.-]*\s+){0,2}(shares?|units?|tonnes?)\b/.test(after)) continue;
     // "Rs 120 crore per train" for "80 trains" - multiply out, or drop it.
     const per = /^\s*(?:per|each|a|\/)\s+([a-z]+?)s?\b/i.exec(after);
     if (per && !/^(year|annum|month|day|share|cent|unit)$/i.test(per[1])) {
