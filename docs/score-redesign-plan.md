@@ -170,3 +170,23 @@ Committed before running. Same data, universe, ₹1 cr floor, split (design up t
 - Sectors with fewer than 5 stocks: rank against all stocks, as for Value.
 
 **Declared diagnostics (no verdict attached).** Each Quality component alone, and the market-wide (not within-sector) versions of Quality and Low risk. The market-wide versions are the closest match to the earlier "weak" Yahoo results.
+
+### Result (run 3 Dec 2026, after the plan above was committed)
+
+Test period: Jan 2024 to Sep 2026, 33 months, about 1,100 stocks a month. Design period: 9 months of 2023.
+
+| | Design IC (t) | Test IC (t) | Test hit rate | Top-quintile excess / month (t) | Verdict |
+|---|---|---|---|---|---|
+| **Quality, within sector** | -0.035 (-1.41) | **0.031 (2.21)** | 64% | +0.13% (0.57) | holds up |
+| **Low risk, within sector** | -0.032 (-1.00) | **0.068 (2.51)** | 70% | +0.05% (0.11) | holds up |
+| ROE alone | -0.043 (-2.14) | 0.030 (2.30) | 64% | +0.18% (0.99) | (diagnostic) |
+| Net margin alone | -0.031 (-1.46) | 0.024 (1.87) | 58% | +0.10% (0.51) | (diagnostic) |
+| Quality, market-wide | -0.024 (-0.79) | 0.034 (2.44) | 73% | +0.11% (0.51) | (diagnostic) |
+| Low risk, market-wide | -0.053 (-1.48) | 0.074 (2.44) | 73% | +0.05% (0.10) | (diagnostic) |
+
+**By the pre-registered rule both "hold up".** This report adds three caveats; the rule itself is unchanged.
+1. **The sign flips between periods.** Both factors were negative in the 2023 design months and positive in 2024-26. That fits a regime story (the 2024-25 small-cap correction rewarded safer, more profitable companies) better than a durable edge. It also fits the earlier Yahoo replay over a longer history, which rated both "weak".
+2. **Within-sector adds nothing.** The market-wide versions do as well or better, so the sector-relative framing is not what helps here.
+3. **The cheapest/best quintile earns almost nothing extra** (Low risk +0.05%/month, t 0.1). The IC comes from the bottom of the ranking: the riskiest and least profitable stocks did badly. That makes these more useful as **red flags** than as buy signals.
+
+No change made to the app. A proposal is parked for Aryaveer.

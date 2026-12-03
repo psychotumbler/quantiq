@@ -1,0 +1,134 @@
+{
+ "months": {
+  "first": "2022-07-29",
+  "last": "2026-09-30",
+  "design": 19,
+  "test": 33
+ },
+ "primary": {
+  "quality": {
+   "design": {
+    "months": 9,
+    "ic": -0.0351,
+    "t": -1.41,
+    "hit": 0.444,
+    "topExcess": -0.0083,
+    "topT": -1.93,
+    "stocksPerMonth": 875
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.0312,
+    "t": 2.21,
+    "hit": 0.636,
+    "topExcess": 0.0013,
+    "topT": 0.57,
+    "stocksPerMonth": 1139
+   },
+   "verdict": "holds up"
+  },
+  "lowrisk": {
+   "design": {
+    "months": 9,
+    "ic": -0.0319,
+    "t": -1.0,
+    "hit": 0.333,
+    "topExcess": -0.0186,
+    "topT": -3.1,
+    "stocksPerMonth": 855
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.0675,
+    "t": 2.51,
+    "hit": 0.697,
+    "topExcess": 0.0005,
+    "topT": 0.11,
+    "stocksPerMonth": 1107
+   },
+   "verdict": "holds up"
+  }
+ },
+ "diagnostics": {
+  "roe": {
+   "design": {
+    "months": 9,
+    "ic": -0.0432,
+    "t": -2.14,
+    "hit": 0.222,
+    "topExcess": -0.0108,
+    "topT": -2.59,
+    "stocksPerMonth": 859
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.0299,
+    "t": 2.3,
+    "hit": 0.636,
+    "topExcess": 0.0018,
+    "topT": 0.99,
+    "stocksPerMonth": 1121
+   }
+  },
+  "nm": {
+   "design": {
+    "months": 9,
+    "ic": -0.031,
+    "t": -1.46,
+    "hit": 0.444,
+    "topExcess": -0.0053,
+    "topT": -1.12,
+    "stocksPerMonth": 873
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.024,
+    "t": 1.87,
+    "hit": 0.576,
+    "topExcess": 0.001,
+    "topT": 0.51,
+    "stocksPerMonth": 1138
+   }
+  },
+  "quality_marketwide": {
+   "design": {
+    "months": 9,
+    "ic": -0.0244,
+    "t": -0.79,
+    "hit": 0.333,
+    "topExcess": -0.0082,
+    "topT": -1.62,
+    "stocksPerMonth": 875
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.0338,
+    "t": 2.44,
+    "hit": 0.727,
+    "topExcess": 0.0011,
+    "topT": 0.51,
+    "stocksPerMonth": 1139
+   }
+  },
+  "lowrisk_marketwide": {
+   "design": {
+    "months": 9,
+    "ic": -0.0531,
+    "t": -1.48,
+    "hit": 0.222,
+    "topExcess": -0.02,
+    "topT": -3.03,
+    "stocksPerMonth": 855
+   },
+   "test": {
+    "months": 33,
+    "ic": 0.0737,
+    "t": 2.44,
+    "hit": 0.727,
+    "topExcess": 0.0005,
+    "topT": 0.1,
+    "stocksPerMonth": 1107
+   }
+  }
+ }
+}

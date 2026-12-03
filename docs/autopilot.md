@@ -91,7 +91,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   filing (broadcast) dates instead of the 90-day lag, history back as far as
   the NSE data goes (target 2019). Does value-within-sector still hold?
   Report honestly, whichever way it goes.
-- [~] **T9. Quality and Low-risk within sector on official NSE data** (pre-register first). They were "weak" market-wide on the Yahoo replay. Do sector-relative versions hold up? Same method, split and verdict rule as T8. If they hold up, *park* a proposal to change the factor card: it is his scoring model.
+- [x] **T9. Quality and Low-risk within sector on official NSE data** (pre-register first). They were "weak" market-wide on the Yahoo replay. Do sector-relative versions hold up? Same method, split and verdict rule as T8. If they hold up, *park* a proposal to change the factor card: it is his scoring model.
 - [ ] **T10. Algo tab: show the forward test's revisions** (the replaced Nov lists and the reasons) so the correction is visible to users.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
@@ -107,6 +107,8 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - Algo tab: show the forward test's revisions log to users (transparency).
 
 ## Parked for Aryaveer
+
+- **Factor card proposal (T9):** on official data, Quality and Low risk "hold up" in 2024-26 by the pre-registered rule (IC t 2.21 / 2.51). But they were negative in 2023, within-sector adds nothing, and the top quintile earns about 0. Suggestion: keep their evidence label at "weak/regime-dependent", and present the bottom quintile (high volatility, low ROE) as a red-flag rather than as a positive. Not changed.
 
 - **Strategy question (T8):** on official NSE data, Value holds up across all stocks with at least ₹1 cr/day of trading (IC t 3.16) but is only "mixed" among the more liquid ones at ₹5 cr/day (t 1.57), which is the bot's floor. Options: keep ₹5 cr (tradability), drop to ₹1-2 cr (signal), or test the floor explicitly with a pre-registered study. Not changed: it is his strategy rule.
 
@@ -230,4 +232,10 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - Test period Jan 2024 - Sep 2026 (33 months, about 1,140 stocks a month): Value IC 0.022, t 3.16, hit rate 76%, top-quintile excess +0.22%/month (t 1.65). **Verdict: holds up.**
 - At the ₹5 cr floor: IC 0.014, t 1.57, which is mixed. Parked for Aryaveer.
 - Full numbers: docs/official-value-test.json and the plan doc.
+
+### T9 - done 3 Dec
+- Pre-registered (d31b3f9), then ran.
+- Quality within sector: test IC 0.031, t 2.21. Low risk within sector: test IC 0.068, t 2.51. Both "hold up" by the rule.
+- Caveats: both were negative in the 2023 design months; market-wide does as well as within-sector; the top quintile earns about 0, so the IC comes from the bottom.
+- Proposal parked. Numbers in docs/official-quality-lowrisk-test.json.
 

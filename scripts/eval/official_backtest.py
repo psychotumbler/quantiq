@@ -109,12 +109,24 @@ def main(std_path, hist_dir, ind_path, out_path):
                 continue
             fwd = bars[nxt][2] / bars[i][2] - 1
             ey = f["netIncomeYtd"] / mcap
+            roe = f["netIncomeYtd"] / f["equity"] if f.get("equity") and f["equity"] > 0 else None
+            nm = f["netIncomeYtd"] / f["revenueYtd"] if f.get("revenueYtd") and f["revenueYtd"] > 0 else None
+            lowrisk = None
+            if i >= 200:
+                px = [b[2] for b in bars[max(0, i - 252): i + 1]]
+                rets = [px[k] / px[k - 1] - 1 for k in range(1, len(px)) if px[k - 1] > 0]
+                if len(rets) >= 199:
+                    lowrisk = -st.pstdev(rets) * math.sqrt(252)
             fcfy = None
             if not f.get("bank") and f.get("cfoYtd") is not None:
                 fcfy = (f["cfoYtd"] - (f.get("capexYtd") or 0)) / mcap
-            rows[d].append({"s": sym, "ind": ind.get(sym), "ey": ey, "fcfy": fcfy, "liq": liq, "fwd": fwd})
+            rows[d].append({"s": sym, "ind": ind.get(sym), "ey": ey, "fcfy": fcfy, "roe": roe, "nm": nm,
+                            "lowrisk": lowrisk, "liq": liq, "fwd": fwd})
 
-    def study(score_key, floor, months):
+    COMPS = {"value": ("ey", "fcfy"), "ey": ("ey",), "fcfy": ("fcfy",),
+             "quality": ("roe", "nm"), "roe": ("roe",), "nm": ("nm",), "lowrisk": ("lowrisk",)}
+
+    def study(score_key, floor, months, within_sector=True):
         ics, tops, n_per = [], [], []
         for d in months:
             cur = [r for r in rows[d] if r["liq"] >= floor]
@@ -124,9 +136,9 @@ def main(std_path, hist_dir, ind_path, out_path):
             by_sec = defaultdict(list)
             for r in cur:
                 by_sec[r["ind"] if r["ind"] else "_none"].append(r)
-            sec_ok = {k for k, v in by_sec.items() if len(v) >= 5 and k != "_none"}
+            sec_ok = {k for k, v in by_sec.items() if len(v) >= 5 and k != "_none"} if within_sector else set()
             score = {}
-            comps = {"value": ("ey", "fcfy"), "ey": ("ey",), "fcfy": ("fcfy",)}[score_key]
+            comps = COMPS[score_key]
             parts = defaultdict(list)
             for comp in comps:
                 for sec, members in by_sec.items():
@@ -189,6 +201,16 @@ def main(std_path, hist_dir, ind_path, out_path):
     for key in ("ey", "fcfy"):
         out["diagnostics"][key] = {"design": study(key, LIQ_FLOORS[0], design), "test": study(key, LIQ_FLOORS[0], test)}
     out["diagnostics"]["value_5cr"] = {"design": study("value", LIQ_FLOORS[1], design), "test": study("value", LIQ_FLOORS[1], test)}
+    if os.environ.get("T9"):
+        out = {"months": out["months"], "primary": {}, "diagnostics": {}}
+        for key in ("quality", "lowrisk"):
+            d_, t_ = study(key, LIQ_FLOORS[0], design), study(key, LIQ_FLOORS[0], test)
+            out["primary"][key] = {"design": d_, "test": t_, "verdict": verdict(t_)}
+        for key in ("roe", "nm"):
+            out["diagnostics"][key] = {"design": study(key, LIQ_FLOORS[0], design), "test": study(key, LIQ_FLOORS[0], test)}
+        for key in ("quality", "lowrisk"):
+            out["diagnostics"][key + "_marketwide"] = {"design": study(key, LIQ_FLOORS[0], design, False),
+                                                       "test": study(key, LIQ_FLOORS[0], test, False)}
     json.dump(out, open(out_path, "w"), indent=1)
     print(json.dumps(out, indent=1))
 
