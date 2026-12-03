@@ -216,3 +216,23 @@ Committed before running. Research only, to inform a parked decision. The live b
 **Interpretation rule.** The floor "matters" only if, in the test period, the ₹1 cr portfolio's mean monthly excess beats the ₹5 cr portfolio's by more than twice the standard error of the monthly difference. Otherwise: "no detectable difference".
 
 **Known bias.** The price history covers currently listed stocks only (survivorship), which flatters all floors. It flatters low-liquidity names most.
+
+### Result (run 3 Dec 2026, after the plan above was committed)
+
+Test period: Jan 2024 to Sep 2026 (33 months). Returns after costs. Benchmark = equal-weight eligible stocks at the same floor.
+
+| Floor | Stocks eligible | Test: portfolio | Test: benchmark | Mean monthly excess (t) | Hit rate | Design (Apr-Dec 2023): portfolio vs benchmark |
+|---|---|---|---|---|---|---|
+| ₹1 cr/day | 1,090 | +14.1% | +5.2% | +0.26% (0.45) | 55% | +104% vs +65% |
+| ₹2 cr/day | 950 | +15.8% | +5.5% | +0.29% (0.48) | 58% | +111% vs +66% |
+| **₹5 cr/day (live bot)** | 730 | **-13.3%** | +9.0% | **-0.68% (-1.00)** | 45% | +131% vs +67% |
+
+**Rule (pre-registered).** Mean monthly excess at ₹1 cr minus ₹5 cr = +0.94% (SE 0.41%), which is more than 2 SE. **Verdict: the floor matters.**
+
+Read with care:
+1. **Even at ₹1-2 cr the portfolio's lead is not significant** (t about 0.5). The finding is mainly that ₹5 cr did *worse*, not that ₹1 cr reliably beats the market.
+2. **Survivorship bias** (only currently listed stocks have price history) flatters the low-floor runs most, because illiquid names that delisted or collapsed are missing.
+3. All three floors did very well in the 2023 design months, a small-cap bull run. The edge did not persist.
+4. This differs from the Yahoo-based replay used to choose the bot (test +23% vs +20%, Jan 2025 - Jul 2026, ₹5 cr floor). The inputs differ (official filings by broadcast time vs Yahoo with a 90-day lag) and so does the window. That gap is itself a reason for caution.
+
+Nothing changed in the live bot. The decision is parked for Aryaveer.

@@ -1,0 +1,88 @@
+{
+ "months": {
+  "first": "2022-07-29",
+  "last": "2026-09-30",
+  "design": 19,
+  "test": 33
+ },
+ "portfolio": {
+  "1cr": {
+   "design": {
+    "months": 9,
+    "from": "2023-04-28",
+    "to": "2023-12-29",
+    "total": 1.0448,
+    "bench": 0.6511,
+    "meanExcess": 0.0259,
+    "t": 2.26,
+    "hit": 0.778,
+    "eligiblePerMonth": 845
+   },
+   "test": {
+    "months": 33,
+    "from": "2024-01-31",
+    "to": "2026-09-30",
+    "total": 0.1408,
+    "bench": 0.0523,
+    "meanExcess": 0.00257,
+    "t": 0.45,
+    "hit": 0.545,
+    "eligiblePerMonth": 1090
+   }
+  },
+  "2cr": {
+   "design": {
+    "months": 9,
+    "from": "2023-04-28",
+    "to": "2023-12-29",
+    "total": 1.1061,
+    "bench": 0.6582,
+    "meanExcess": 0.02916,
+    "t": 2.12,
+    "hit": 0.778,
+    "eligiblePerMonth": 729
+   },
+   "test": {
+    "months": 33,
+    "from": "2024-01-31",
+    "to": "2026-09-30",
+    "total": 0.1575,
+    "bench": 0.0549,
+    "meanExcess": 0.00289,
+    "t": 0.48,
+    "hit": 0.576,
+    "eligiblePerMonth": 950
+   }
+  },
+  "5cr": {
+   "design": {
+    "months": 9,
+    "from": "2023-04-28",
+    "to": "2023-12-29",
+    "total": 1.3052,
+    "bench": 0.6744,
+    "meanExcess": 0.03895,
+    "t": 3.02,
+    "hit": 0.889,
+    "eligiblePerMonth": 520
+   },
+   "test": {
+    "months": 33,
+    "from": "2024-01-31",
+    "to": "2026-09-30",
+    "total": -0.1331,
+    "bench": 0.0895,
+    "meanExcess": -0.00678,
+    "t": -1.0,
+    "hit": 0.455,
+    "eligiblePerMonth": 730
+   }
+  },
+  "rule": {
+   "meanDiffExcess_1cr_minus_5cr": 0.00935,
+   "se": 0.00414,
+   "months": 33,
+   "verdict": "floor matters"
+  }
+ }
+}

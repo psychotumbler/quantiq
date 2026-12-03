@@ -93,7 +93,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   Report honestly, whichever way it goes.
 - [x] **T9. Quality and Low-risk within sector on official NSE data** (pre-register first). They were "weak" market-wide on the Yahoo replay. Do sector-relative versions hold up? Same method, split and verdict rule as T8. If they hold up, *park* a proposal to change the factor card: it is his scoring model.
 - [x] **T10. Algo tab: show the forward test's revisions** (the replaced Nov lists and the reasons) so the correction is visible to users.
-- [~] **T11. Liquidity-floor study for the factor portfolio** (pre-register first). This is research only, to inform his parked decision; the bot's rules are not changed. Rebuild the value + momentum top-20 portfolio on official NSE data with floors of ₹1 / 2 / 5 cr per day, 0.4% round-trip costs, and an equal-weight eligible benchmark, over the 2024-26 test period.
+- [x] **T11. Liquidity-floor study for the factor portfolio** (pre-register first). This is research only, to inform his parked decision; the bot's rules are not changed. Rebuild the value + momentum top-20 portfolio on official NSE data with floors of ₹1 / 2 / 5 cr per day, 0.4% round-trip costs, and an equal-weight eligible benchmark, over the 2024-26 test period.
 - [ ] **T12. SME coverage in news:** do SME (SM/ST series) names resolve? Measure on the archive, then fix if cheap.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
@@ -112,6 +112,20 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 
 - **Factor card proposal (T9):** on official data, Quality and Low risk "hold up" in 2024-26 by the pre-registered rule (IC t 2.21 / 2.51). But they were negative in 2023, within-sector adds nothing, and the top quintile earns about 0. Suggestion: keep their evidence label at "weak/regime-dependent", and present the bottom quintile (high volatility, low ROE) as a red-flag rather than as a positive. Not changed.
 
+- **IMPORTANT (T11): the live bot's ₹5 cr floor underperformed on official data.** Replica on NSE filings, Jan 2024 - Sep 2026:
+
+  | Floor | Portfolio | Benchmark |
+  |---|---|---|
+  | ₹5 cr | -13.3% | +9.0% |
+  | ₹1 cr | +14.1% | +5.2% |
+  | ₹2 cr | +15.8% | +5.5% |
+
+  The pre-registered rule says "floor matters". Even at ₹1-2 cr the lead is not significant (t about 0.5), and survivorship flatters low floors. Options:
+  - (a) keep running the forward test unchanged, as an honest record;
+  - (b) start a second forward-test bot at ₹1-2 cr alongside it;
+  - (c) pause and reconsider the strategy.
+
+  Not changed. His call.
 - **Strategy question (T8):** on official NSE data, Value holds up across all stocks with at least ₹1 cr/day of trading (IC t 3.16) but is only "mixed" among the more liquid ones at ₹5 cr/day (t 1.57), which is the bot's floor. Options: keep ₹5 cr (tradability), drop to ₹1-2 cr (signal), or test the floor explicitly with a pre-registered study. Not changed: it is his strategy rule.
 
 - His 30-label news spot-check: still waiting on his "all ok" or his list
@@ -245,4 +259,17 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - The schedule's `revisions` now flow through PortfolioInfo to the Algo tab.
 - The tab shows a collapsible "Corrections to published picks (2)" panel: date, reason, how many stocks the replaced list ranked, and the replaced list itself.
 - Unit test added.
+
+### T11 - done 3 Dec
+- Pre-registered (134f012), then ran.
+- Value + momentum top-20 on official data, test period 2024-26:
+
+  | Floor | Portfolio | Benchmark |
+  |---|---|---|
+  | ₹1 cr | +14.1% | +5.2% |
+  | ₹2 cr | +15.8% | +5.5% |
+  | ₹5 cr | -13.3% | +9.0% |
+
+- Difference in monthly excess (₹1 cr minus ₹5 cr): +0.94%, SE 0.41%, so "floor matters". Caveats: not significant even at low floors; survivorship.
+- Parked as IMPORTANT. Numbers in docs/official-portfolio-floor-test.json.
 
