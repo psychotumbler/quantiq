@@ -34,6 +34,8 @@ export interface Schedule {
   forward: ScheduleEntry[];
   /** Newest month-end's ranking, traded or not. A preview. */
   latestRanking?: { asOf: string; eligible: number; picks: ScheduleEntry["picks"] };
+  /** Published months replaced before their first trade, with the reason. */
+  revisions?: { asOf: string; replacedAt: string; reason: string; previous: ScheduleEntry }[];
 }
 
 export interface PortfolioInfo {
@@ -47,6 +49,8 @@ export interface PortfolioInfo {
   replay: { months: number; total: number; bench: number; designTotal: number; designBench: number;
             testTotal: number; testBench: number; from: string; to: string } | null;
   nextRebalance: string | null;
+  /** Corrections to published months (kept on record, shown to users). */
+  revisions: { asOf: string; replacedAt: string; reason: string; previousPicks: string[]; previousEligible: number }[];
 }
 
 const SPLIT = "2024-12-31";
@@ -126,6 +130,10 @@ export function runPortfolioBot(
     previewAsOf: schedule.latestRanking?.asOf ?? lastReplay?.asOf ?? null,
     replay: summariseReplay(schedule.replay),
     nextRebalance: null,
+    revisions: (schedule.revisions ?? []).map((r) => ({
+      asOf: r.asOf, replacedAt: r.replacedAt, reason: r.reason,
+      previousPicks: (r.previous?.picks ?? []).map((p) => p.s), previousEligible: r.previous?.eligible ?? 0,
+    })),
   };
 
   const empty: BotResult & { portfolio: PortfolioInfo } = {

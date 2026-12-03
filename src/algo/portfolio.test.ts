@@ -58,3 +58,13 @@ describe("factor portfolio bot", () => {
     expect(e.portfolio.previewPicks.map((p) => p.s)).toEqual(["X.NS"]);
   });
 });
+
+describe("corrections on record (T10)", () => {
+  it("passes replaced months through to the UI with the old list and reason", () => {
+    const prev = { ...schedule.forward[0], picks: [{ s: "X.NS", score: 1, value: 1, momentum: 1, ind: null }], eligible: 609 };
+    const r = runPortfolioBot(config,
+      { ...schedule, revisions: [{ asOf: "2026-11-30", replacedAt: "2026-12-01T19:12:13+00:00", reason: "timing bug", previous: prev }] },
+      { "A.NS": bars(100, 1), "B.NS": bars(50, 1) }, bars(1000, 10));
+    expect(r.portfolio.revisions).toEqual([{ asOf: "2026-11-30", replacedAt: "2026-12-01T19:12:13+00:00", reason: "timing bug", previousPicks: ["X.NS"], previousEligible: 609 }]);
+  });
+});

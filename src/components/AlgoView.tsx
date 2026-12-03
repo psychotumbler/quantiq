@@ -304,6 +304,30 @@ function PortfolioPanel({ info, started, onAnalyze }: { info: PortfolioInfo; sta
           </div>
         </div>
       )}
+      {info.revisions.length > 0 && (
+        <details className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-gray-400">
+          <summary className="cursor-pointer font-medium text-amber-200">
+            Corrections to published picks ({info.revisions.length})
+          </summary>
+          <p className="mt-1.5 text-gray-500">
+            A published month is final, except when a data error is found before its first trade. Every replaced list stays on record.
+          </p>
+          <ul className="mt-2 space-y-2">
+            {info.revisions.map((r) => (
+              <li key={r.replacedAt}>
+                <p className="text-gray-300">
+                  {r.asOf} list replaced {r.replacedAt.slice(0, 16).replace("T", " ")} UTC
+                  {r.previousEligible ? ` (it ranked ${r.previousEligible} stocks)` : ""}
+                </p>
+                <p className="mt-0.5">{r.reason}</p>
+                <p className="mt-0.5 font-mono text-[11px] text-gray-500">
+                  Replaced list: {r.previousPicks.map((x) => x.replace(/\.NS$/, "")).join(", ")}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }

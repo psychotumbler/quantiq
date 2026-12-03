@@ -92,7 +92,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   the NSE data goes (target 2019). Does value-within-sector still hold?
   Report honestly, whichever way it goes.
 - [x] **T9. Quality and Low-risk within sector on official NSE data** (pre-register first). They were "weak" market-wide on the Yahoo replay. Do sector-relative versions hold up? Same method, split and verdict rule as T8. If they hold up, *park* a proposal to change the factor card: it is his scoring model.
-- [ ] **T10. Algo tab: show the forward test's revisions** (the replaced Nov lists and the reasons) so the correction is visible to users.
+- [x] **T10. Algo tab: show the forward test's revisions** (the replaced Nov lists and the reasons) so the correction is visible to users.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
   chat (no artifact unless it's long).
@@ -238,4 +238,9 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - Quality within sector: test IC 0.031, t 2.21. Low risk within sector: test IC 0.068, t 2.51. Both "hold up" by the rule.
 - Caveats: both were negative in the 2023 design months; market-wide does as well as within-sector; the top quintile earns about 0, so the IC comes from the bottom.
 - Proposal parked. Numbers in docs/official-quality-lowrisk-test.json.
+
+### T10 - done 3 Dec
+- The schedule's `revisions` now flow through PortfolioInfo to the Algo tab.
+- The tab shows a collapsible "Corrections to published picks (2)" panel: date, reason, how many stocks the replaced list ranked, and the replaced list itself.
+- Unit test added.
 
