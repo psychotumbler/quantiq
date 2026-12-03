@@ -31,6 +31,10 @@ jobs:
           git fetch --depth=1 origin data
           git worktree add databranch origin/data
           cd databranch && git checkout -q -B data
+      - name: NSE SME (Emerge) list for the news engine
+        env:
+          PART: smelist
+        run: python3 scripts/backfill.py --out databranch || echo "SME list refresh failed; keeping last week's"
       - name: New NSE filings
         env:
           PART: nsefin

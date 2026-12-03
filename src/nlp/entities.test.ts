@@ -32,3 +32,16 @@ describe("entity fixes from heldout3 (3 Dec 2026)", () => {
     expect(primary("Mahanadi Coalfields listing on NSE, BSE")).not.toContain("BSE.NS");
   });
 });
+
+describe("SME listings (T12)", () => {
+  const smeIndex = buildIndex([
+    { symbol: "SIMCA.NS", name: "Simca Advertising Limited", industry: "", market: "IN", core: false, sme: true },
+    { symbol: "REMUS.NS", name: "Remus Pharmaceuticals Limited", industry: "", market: "IN", core: false, sme: true },
+  ] as NamedCompany[], {});
+  const p = (t: string) => resolveEntities(t, "", smeIndex).filter((e) => e.role === "primary").map((e) => e.symbol);
+  it("matches an SME company by its name", () => expect(p("Simca Advertising wins Rs 41.30 crore Central Railway contract")).toEqual(["SIMCA.NS"]));
+  it("matches an SME ticker only as NSE:XXX", () => {
+    expect(p("Britain signs £142m contract for REMUS 620 underwater drones")).toEqual([]);
+    expect(p("Remus Pharma (NSE:REMUS) Q2 results")).toContain("REMUS.NS");
+  });
+});

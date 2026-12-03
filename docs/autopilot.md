@@ -94,7 +94,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T9. Quality and Low-risk within sector on official NSE data** (pre-register first). They were "weak" market-wide on the Yahoo replay. Do sector-relative versions hold up? Same method, split and verdict rule as T8. If they hold up, *park* a proposal to change the factor card: it is his scoring model.
 - [x] **T10. Algo tab: show the forward test's revisions** (the replaced Nov lists and the reasons) so the correction is visible to users.
 - [x] **T11. Liquidity-floor study for the factor portfolio** (pre-register first). This is research only, to inform his parked decision; the bot's rules are not changed. Rebuild the value + momentum top-20 portfolio on official NSE data with floors of ₹1 / 2 / 5 cr per day, 0.4% round-trip costs, and an equal-weight eligible benchmark, over the 2024-26 test period.
-- [~] **T12. SME coverage in news:** do SME (SM/ST series) names resolve? Measure on the archive, then fix if cheap.
+- [x] **T12. SME coverage in news:** do SME (SM/ST series) names resolve? Measure on the archive, then fix if cheap.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
   chat (no artifact unless it's long).
@@ -272,4 +272,9 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 
 - Difference in monthly excess (₹1 cr minus ₹5 cr): +0.94%, SE 0.41%, so "floor matters". Caveats: not significant even at low floors; survivorship.
 - Parked as IMPORTANT. Numbers in docs/official-portfolio-floor-test.json.
+
+### T12 - done 3 Dec
+- NSE's SME (Emerge) list now goes to data/portfolio/sme.json: 582 listings via a new `smelist` backfill part, refreshed weekly in nse-fundamentals.
+- The universe appends SME companies (core=false). They match by name; their tickers count only as "NSE:XXX" (so "REMUS 620 drones" is not an SME stock).
+- Archive check: 88 more headlines resolved (Simca, Kheria Autocomp, Oriana Power, Rachana Infra, Patil Automation, ABS Marine...). All looked right; 0 other primaries changed. It also fixed "Trident Techlabs" being read as Trident Ltd.
 

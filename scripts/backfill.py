@@ -636,6 +636,8 @@ def apicheck():
                 print("  APL:", (it.get("title") or "")[:110], "|", it.get("summary"), "| events",
                       (it.get("event") or {}).get("type"), "| coverage", json.dumps(it.get("coverage"))[:200],
                       "| mat", (it.get("materiality") or {}).get("score"))
+        sme_hits = [it for it in items if re.search(r"Oriana|Kheria|Simca|Rachana|Sahaj Solar|Patil Automation|Konstelec|ABS Marine|Rama Telecom|TechEra", it.get("title") or "", re.I)]
+        print("  sme-like stories:", len(sme_hits), [((it.get("primary") or [{}])[0].get("symbol"), (it.get("title") or "")[:60]) for it in sme_hits[:5]])
         for it in items[:6]:
             print("  top:", it.get("summary"))
             peers = [i for i in it.get("implications", []) if i.get("relation") == "sector-peer"]

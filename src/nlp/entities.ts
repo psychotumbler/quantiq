@@ -236,7 +236,10 @@ export function buildIndex(universe: NamedCompany[], aliases: Record<string, str
     }
     const bare = company.symbol.replace(/\.(NS|BO)$/, "");
     if (bare.length >= 3 && /^[A-Z0-9&-]+$/.test(bare) && !TICKER_BLOCKLIST.has(bare)) {
-      list.push(makeSurface(bare, company, { ticker: true }));
+      // SME tickers are often ordinary words or brands ("REMUS 620 drones"):
+      // only "NSE:REMUS" counts.
+      if (company.sme) list.push({ text: bare, strict: true, caseSensitive: true, pattern: new RegExp(`NSE:\\s?${escape(bare)}(?![\\w&])`) });
+      else list.push(makeSurface(bare, company, { ticker: true }));
     }
     surfaces.push(list);
 

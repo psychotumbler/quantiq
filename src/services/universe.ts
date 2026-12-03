@@ -20,6 +20,8 @@ export interface ListedCompany {
   symbol: string;
   name: string;
   industry: string;
+  /** NSE Emerge (SME) listing. */
+  sme?: boolean;
   /** NSE industry and basic industry (finer than `industry`, the sector). */
   subIndustry?: string;
   basicIndustry?: string;
@@ -160,10 +162,11 @@ export function getUniverse(): Promise<ListedCompany[]> {
   };
 
   const value = (async () => {
-    const [nifty500Csv, allCsv, nseIndustries] = await Promise.all([
+    const [nifty500Csv, allCsv, nseIndustries, smeFile] = await Promise.all([
       download(NIFTY500_URL),
       download(ALL_LISTED_URL),
       getPublished<{ symbols?: Record<string, string[]> }>("industries.json"),
+      getPublished<{ companies?: [string, string][] }>("sme.json"),
     ]);
     let core = parseNseList(nifty500Csv);
     if (core.length <= 50) {
@@ -185,7 +188,13 @@ export function getUniverse(): Promise<ListedCompany[]> {
       if (t?.[2]) c.subIndustry = t[2];
       if (t?.[3]) c.basicIndustry = t[3];
     }
-    return [...core, ...tail, ...US_LIST];
+    // NSE Emerge (SME) listings, published weekly from NSE's SME list: small
+    // companies whose order wins and results are a steady share of the news.
+    const seen = new Set([...core, ...tail].map((c) => c.symbol));
+    const sme: ListedCompany[] = (smeFile?.companies ?? [])
+      .filter(([sym, name]) => sym && name && !/-RE\d*\.NS$/.test(sym) && !seen.has(sym))
+      .map(([symbol, name]) => ({ symbol, name, industry: tags[symbol]?.[1] ?? "", market: "IN" as const, core: false, sme: true }));
+    return [...core, ...tail, ...sme, ...US_LIST];
   })();
 
   cached = { at: Date.now(), value };

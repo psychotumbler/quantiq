@@ -198,6 +198,8 @@ export interface NamedCompany {
   market: "IN" | "US";
   /** Large, widely covered company: may be matched by a one-word name. */
   core?: boolean;
+  /** NSE Emerge (SME) listing: matched by its name, or by ticker only as "NSE:XXX". */
+  sme?: boolean;
 }
 
 /**
