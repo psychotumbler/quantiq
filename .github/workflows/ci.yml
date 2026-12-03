@@ -30,6 +30,8 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Typecheck
-        run: npx tsc --noEmit -p .
+        run: |
+          npx next typegen   # route types (LayoutProps, PageProps) that next build would generate
+          npx tsc --noEmit -p .
       - name: Tests (unit + NLP accuracy floors)
         run: npx vitest run
