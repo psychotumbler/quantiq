@@ -236,3 +236,14 @@ Read with care:
 4. This differs from the Yahoo-based replay used to choose the bot (test +23% vs +20%, Jan 2025 - Jul 2026, ₹5 cr floor). The inputs differ (official filings by broadcast time vs Yahoo with a 90-day lag) and so does the window. That gap is itself a reason for caution.
 
 Nothing changed in the live bot. The decision is parked for Aryaveer.
+
+---
+
+## Shadow forward tests at lower floors (3 Dec 2026, autopilot T15)
+
+Pre-registered now, before any shadow month exists.
+- **Rule:** the same as the live bot, with liquidity floors of ₹1 cr/day and ₹2 cr/day.
+- **Where:** published by the monthly job to data/portfolio/schedule-1cr.json and schedule-2cr.json.
+- **Timing:** append-only from the 2026-12-31 rebalance.
+- **Visibility:** not shown in the app and not traded by the live bot.
+- **Purpose:** they exist so the floor decision (see the floor study above) can rest on real out-of-sample months, not only on backtests.

@@ -27,6 +27,44 @@ import build_factor_reference as bfr
 
 FORWARD_START = "2026-11-30"   # first month-end of the live forward test
 
+# Shadow forward tests (autopilot T15, docs/score-redesign-plan.md, 3 Dec 2026):
+# the same rule at lower liquidity floors, published append-only from the
+# January rebalance. Not shown in the app and not traded by the live bot; they
+# exist so a decision on the floor can rest on real out-of-sample months.
+SHADOWS = ((1, "schedule-1cr.json"), (2, "schedule-2cr.json"))
+SHADOW_START = "2026-12-31"
+
+
+def publish_shadow(rows_all, out, floor_cr, fname):
+    import copy
+    rows = [copy.copy(r) for r in rows_all if (r.get("liq") or 0) >= floor_cr]
+    fs.build(rows)
+    for r in rows:
+        v, m = r.get("C1_sn"), r.get("p_mom")
+        r["B"] = (v + m) / 2 if v is not None and m is not None else None
+    latest = max(r["d"] for r in rows)
+    path = os.path.join(out, fname)
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    forward = old.get("forward", [])
+    if latest >= SHADOW_START and (not forward or forward[-1]["asOf"] < latest):
+        elig = sorted([r for r in rows if r["d"] == latest and r["B"] is not None], key=lambda r: -r["B"])
+        if len(elig) < 100:
+            print(f"shadow {fname}: only {len(elig)} ranked for {latest}; skipped")
+            return
+        forward.append({
+            "asOf": latest, "published": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "eligible": len(elig),
+            "picks": [{"s": r["s"], "score": round(r["B"], 1), "value": round(r["C1_sn"], 1),
+                       "momentum": round(r["p_mom"], 1), "ind": r.get("ind")} for r in elig[:ps.N]],
+        })
+        print(f"shadow {fname}: published {latest} ({len(elig)} eligible)")
+    else:
+        print(f"shadow {fname}: nothing new for {latest}")
+    json.dump({"strategy": "value-momentum-top20 (shadow)", "shadow": True,
+               "rules": {"top": ps.N, "minLiquidityCrPerDay": floor_cr, "costRoundTrip": ps.COST},
+               "forwardStart": SHADOW_START, "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+               "forward": forward}, open(path, "w"), indent=0)
+
 
 def main(rows_path, data_dir):
     rows_all = json.load(open(rows_path))
@@ -107,6 +145,13 @@ def main(rows_path, data_dir):
     ref["evidence"], ref["periods"] = frozen["evidence"], frozen["periods"]
     json.dump(ref, open(os.path.join(out, "factor-reference.json"), "w"), separators=(",", ":"))
     os.remove(tmp); os.remove(tmp + ".ret")
+
+    # --- shadow floors: never allowed to block the live publication above
+    for floor_cr, fname in SHADOWS:
+        try:
+            publish_shadow(rows_all, out, floor_cr, fname)
+        except Exception as e:  # noqa: BLE001
+            print(f"shadow {fname} failed: {e}")
 
 
 if __name__ == "__main__":
