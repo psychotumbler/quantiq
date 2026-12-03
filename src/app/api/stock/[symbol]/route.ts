@@ -329,6 +329,7 @@ export async function GET(
       closes: longHistory.map((b) => b.adjClose ?? b.close).filter((x): x is number => x !== null && x > 0),
       volatility: risk?.volatility ?? null,
       financialSector,
+      industry: classification?.sector ?? null,
     }, factorReference);
 
     const assumptions = financialSector || currencyMismatch ? null : defaultDcfAssumptions({

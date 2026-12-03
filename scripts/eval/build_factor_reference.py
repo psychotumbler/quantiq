@@ -67,7 +67,10 @@ def main(all_path, ret_path, out):
     json.dump({
         "asOf": last, "stocks": len(cur), "liquidityFloorCrPerDay": 1,
         "percentiles": Q, "market": market, "industry": industry,
-        "symbolIndustry": {r[0]: r[2] for r in universe if r[3] == "IN" and r[2]},
+        # Every ranked stock's industry (the replay's, which includes NSE's
+        # classification for stocks outside the Nifty 500), then the fixture.
+        "symbolIndustry": {**{r[0]: r[2] for r in universe if r[3] == "IN" and r[2]},
+                           **{r["s"]: r["ind"] for r in cur if r.get("ind")}},
         "evidence": evidence,
         "periods": {"design": [min(r["d"] for r in design), fs.SPLIT], "test": [min(r["d"] for r in test), max(r["d"] for r in test)]},
     }, open(out, "w"), separators=(",", ":"))

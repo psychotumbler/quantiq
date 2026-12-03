@@ -88,6 +88,8 @@ export function computeFactorProfile(input: {
   volatility: number | null;
   /** Banks and insurers: FCF yield is not meaningful. */
   financialSector: boolean;
+  /** The stock's sector when the reference doesn't list it (NSE classification). */
+  industry?: string | null;
 }, published?: unknown): FactorProfile {
   // The monthly pipeline's fresher copy, when it parses; else the bundled one.
   const pub = published as Partial<Ref> | null | undefined;
@@ -100,7 +102,7 @@ export function computeFactorProfile(input: {
     return { ...base, available: false, reason: "The factor profile is built and tested on NSE stocks only so far.", factors: [], redFlags: [] };
   }
   const f = input.fundamentals;
-  const ind = REF.symbolIndustry[input.symbol.replace(/\.BO$/, ".NS")] ?? null;
+  const ind = REF.symbolIndustry[input.symbol.replace(/\.BO$/, ".NS")] ?? input.industry ?? null;
   const indRef = ind ? REF.industry[ind] : undefined;
 
   // Value: earnings yield and FCF yield, within the industry.
