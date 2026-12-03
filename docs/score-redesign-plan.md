@@ -85,3 +85,47 @@ the benchmark. The test period is reported once for both candidates.
 After costs, the chosen portfolio roughly matched the equal-weight universe. It did not
 beat it in any reliable way. In the design period it was well ahead (+1.33% a month, t
 1.48), so the edge did not carry over.
+
+---
+
+## Pre-registered 3 Dec 2026: Value on official NSE filings (autopilot T8)
+
+Written and committed **before** the script is run. Numbers reported whichever way they go.
+
+**Question.** The Yahoo-based replay found Value-within-sector "held up" (test IC 0.029, t 2.21). That replay used Yahoo's statements with an assumed 90-day filing lag. Does the result hold when each company's figures come from its own NSE filing and count only from the exact broadcast time?
+
+**Data.**
+- Fundamentals: data/backfill/nsefin (NSE XBRL, annual filings back to FY2017-18 for most companies, plus quarterlies from 2025). Each filing becomes usable from its broadcast timestamp; there is no assumed lag.
+- Prices: data/backfill/history (Yahoo bars from Nov 2021). Momentum and returns use the dividend-adjusted close.
+- Market cap = latest NSE share count x split-adjusted close. This is consistent across splits; QIPs and buybacks add small noise.
+- Sector: NSE classification (data/portfolio/industries.json). This is today's classification applied to the past, a small look-ahead, noted.
+
+**Factor (fixed now, not tuned).**
+- Earnings yield = the latest full-year (12-month) net profit to owners, broadcast on or before the month-end, divided by market cap.
+- FCF yield = (operating cash flow - capex) from the same filing, divided by market cap.
+- Value = mean of the two percentiles within sector (EY alone where FCF is missing).
+- Sectors with fewer than 5 stocks that month: rank against all stocks.
+- Banks and NBFCs: EY only (FCF isn't meaningful for lenders).
+
+**Universe.**
+- Month-ends with a positive price.
+- 63-day median turnover of at least ₹1 crore/day (the factor-reference floor). A second run uses ₹5 crore/day (the bot's floor).
+- Stocks whose latest annual filing is more than 18 months old are excluded.
+
+**Measure.**
+- Monthly Spearman rank IC between Value and the next month's return.
+- Mean IC with t = mean / sd x sqrt(n).
+- Mean next-month return of the top quintile minus the mean return of all eligible stocks.
+- Hit rate (share of months with IC > 0).
+
+**Split.** Design 2022-01 to 2023-12; test 2024-01 to the last month with a forward return.
+
+**Verdict on the test period:**
+
+| Verdict | Condition |
+|---|---|
+| holds up | mean IC > 0, t >= 2.0, top-quintile excess > 0 |
+| mixed | IC > 0, t < 2 |
+| fails | IC <= 0 |
+
+**Declared diagnostics (no verdict attached).** EY alone, FCF yield alone, the ₹5 cr floor, and the Yahoo replay's IC over the same months, where the replay rows are available.

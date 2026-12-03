@@ -87,7 +87,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [ ] **T7. Weekly NSE fundamentals job.** Check its first scheduled run (Sun
   6 Dec 22:23 UTC, i.e. Mon about 04:00 IST): run green, fundamentals.json
   updated, counts sane. Fix it if broken.
-- [ ] **T8. Score backtest on official NSE filings.** Pre-register first. Real
+- [~] **T8. Score backtest on official NSE filings.** Pre-register first. Real
   filing (broadcast) dates instead of the 90-day lag, history back as far as
   the NSE data goes (target 2019). Does value-within-sector still hold?
   Report honestly, whichever way it goes.
