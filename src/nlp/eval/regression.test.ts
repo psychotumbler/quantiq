@@ -10,6 +10,10 @@
  *                         now a tuning set like heldout1; heldout3 (written
  *                         after) is the next untouched measurement
  *
+ * fixtures/heldout3.json  197 articles (seed 20261203), labelled blind and committed
+ *                         before scoring; measured untouched on 3 Dec 2026, after
+ *                         the event-phrasing work tuned on heldout2
+ *
  * Gold labels were written from the headline/body only, without looking at
  * engine output. If a change drops any
  * metric below its floor, this test fails: fix the regression or explain why
@@ -91,11 +95,13 @@ const FLOORS: Record<string, Record<string, number>> = {
   heldout1: { subjectPrecision: 0.95, subjectRecall: 0.9, eventAccuracy: 0.94, amountAccuracy: 0.93, roundupRecall: 0.8, roundupPrecision: 0.8 },
   // measured untouched by this scorer: 89.7 / 92.0 / 76.5 / 93.1 / 90.0 / 81.8 (%)
   // events 95.4% after tuning on its misses (3 Dec), so no longer untouched
+  // measured untouched 3 Dec 2026: 92.1 / 87.7 / 81.7 / 97.2 / 84.6 / 91.7 (%)
+  heldout3: { subjectPrecision: 0.9, subjectRecall: 0.85, eventAccuracy: 0.79, amountAccuracy: 0.95, roundupRecall: 0.8, roundupPrecision: 0.85 },
   heldout2: { subjectPrecision: 0.88, subjectRecall: 0.9, eventAccuracy: 0.93, amountAccuracy: 0.92, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 
 describe("NLP accuracy floors", () => {
-  for (const name of ["dev", "heldout1", "heldout2"]) {
+  for (const name of ["dev", "heldout1", "heldout2", "heldout3"]) {
     it(`${name} set stays above floor`, () => {
       const f: Fixture = JSON.parse(readFileSync(join(DIR, `${name}.json`), "utf8"));
       const m = score(f);

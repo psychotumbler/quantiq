@@ -54,12 +54,16 @@ Every tick reads it first and updates it before finishing.
   preferential issue, fund raise, NCDs), MoUs, policy phrasings. heldout2 has
   now been measured, so its misses may be used for tuning (note this in
   regression.test.ts). Raise floors only where the new numbers hold.
-- [ ] **T2. Fresh blind sample (heldout3).** Take about 200 articles published
+- [x] **T2. Fresh blind sample (heldout3).** Take about 200 articles published
   after 1 Dec from the data branch's collected news. Use a fixed seed, and
   balance it like heldout2. Write the gold labels blind and commit them
   before running the engine. Then measure once, untouched, and record the
   numbers here and in regression.test.ts (floors = measured minus a small
   margin).
+- [ ] **T2b. Tune on the heldout3 misses** (then heldout3 is a tuning set too; draw heldout4 around 10 Dec). Subjects:
+  - False positives: "Chennai" -> CHENNPETRO, "BSE Sensex" / "NSE, BSE" -> BSE, "Kalyan Krishnamurthy" -> Kalyan Jewellers, Bangladesh "ACC" -> ACC.
+  - Misses: "Jio" -> Reliance, "DEE Fabricom" -> DEE Development, "Zydus'" possessive, "Quality Power" short name, "KCP", URL-style titles ("Tata+likely+...").
+  - Events: "$800m BrahMos deal" / "Acquires Palantir's Maven in $300m deal" read as m&a (they are orders); plain regulator or government items (TRAI, GST rules, SEBI code, Centre okays, Moody's on debt); "commits ₹X cr for capacity"; "Approves results"; "targets 200 metro cars".
 - [ ] **T3. Daily ops check (repeat daily at about 17:00 IST; append a dated
   line each day).** The bot's equity curve has a new point for the day;
   intel-collect runs are green; data branch commits are flowing; the latest
@@ -127,4 +131,16 @@ Every tick reads it first and updates it before finishing.
   - SEBI open-offer extensions now read "policy" rather than m&a or approval.
   - "Xiamen to buy Boeing jets in $7.4bn deal" reads m&a (it is Boeing's order).
 - Ops note: the data branch is fine (my local ref was stale). GitHub fires only 2-5 of the 12 daily intel-collect crons, but each run gets about 1,000 headlines and removes duplicates.
+
+### T2 - done 3 Dec
+- heldout3: 197 articles from the live feed (audit seed 20261203, overlaps with earlier sets removed). Gold labels written blind and committed before scoring (798db9d).
+- **Measured untouched** (precision / recall / events / amounts / roundup recall / roundup precision):
+
+  | Set | Subj P | Subj R | Events | Amounts | Roundup R | Roundup P |
+  |---|---|---|---|---|---|---|
+  | heldout3 | 92.1% | 87.7% | 81.7% | 97.2% | 84.6% | 91.7% |
+  | heldout2 (30 Nov, untouched) | 89.7% | 92.0% | 76.5% | 93.1% | 90.0% | 81.8% |
+
+  The honest event gain from T1 is about +5 points, not the +19 seen on the tuned set. Floors set a little under the measurement.
+- Miss list moved to T2b.
 
