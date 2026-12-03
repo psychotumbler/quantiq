@@ -44,8 +44,17 @@ let refreshing = false;
 const STALE_MS = 60 * 60 * 1000;
 /** Let Vercel's CDN answer repeat requests, so a cold instance rarely pays for a sweep. */
 const CDN_CACHE = { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900" };
+function headersFor(source: string, cdn: boolean): Record<string, string> {
+  const h: Record<string, string> = { "x-intel-source": `${source}; sweeps-here=${sweepsHere}${lastCacheError ? `; cache-error=${lastCacheError.replace(/[^\x20-\x7e]/g, "?")}` : ""}` };
+  return cdn ? { ...h, ...CDN_CACHE } : h;
+}
+
+/** Diagnostics for the x-intel-source header: did this instance sweep, and did the shared cache fail? */
+let sweepsHere = 0;
+let lastCacheError = "";
 
 async function run(depth: "core" | "full"): Promise<IntelRouteData> {
+  sweepsHere += 1;
   const feeds = depth === "core" ? CORE_FEEDS : [...CORE_FEEDS, ...SECTOR_FEEDS];
 
   const { universe, extra } = await gatherInputs();
@@ -96,7 +105,11 @@ class EmptySweep extends Error {
 
 /** Shared cache first; an empty sweep is returned as-is (not cached), and a cache failure falls back to a direct sweep. */
 function sweepVia(depth: "core" | "full"): Promise<IntelRouteData> {
-  return sharedSweep(depth).catch((e) => (e instanceof EmptySweep ? e.data : run(depth)));
+  return sharedSweep(depth).catch((e) => {
+    if (e instanceof EmptySweep) return e.data;
+    lastCacheError = (e instanceof Error ? `${e.name}: ${e.message}` : String(e)).slice(0, 160);
+    return run(depth);
+  });
 }
 
 export async function GET(request: Request): Promise<Response> {
@@ -143,9 +156,10 @@ export async function GET(request: Request): Promise<Response> {
         });
       }
       return Response.json({ success: true, data: lastGood.data, timestamp } satisfies APIResponse<IntelRouteData>,
-        { headers: CDN_CACHE });
+        { headers: headersFor("memory-stale", true) });
     }
 
+    const source = fresh ? "fresh" : expired ? "shared-or-sweep" : "memory";
     if (fresh || expired) {
       // Normal calls go through the shared cache; ?fresh=1 forces a new sweep.
       const value = fresh ? run(depth) : sweepVia(depth);
@@ -158,7 +172,7 @@ export async function GET(request: Request): Promise<Response> {
     else lastGood = { at: Date.now(), depth, data };
 
     return Response.json({ success: true, data, timestamp } satisfies APIResponse<IntelRouteData>,
-      fresh || data.stats.uniqueHeadlines === 0 ? undefined : { headers: CDN_CACHE });
+      { headers: headersFor(source, !(fresh || data.stats.uniqueHeadlines === 0)) });
   } catch (error) {
     cached = null;
     const message = error instanceof Error ? error.message : "Unexpected server error.";

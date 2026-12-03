@@ -581,6 +581,14 @@ def timing(base):
             times.append(round(time.time() - t, 2))
         print(f"TIME {p:45s}", times, "bytes", len(body or b""))
     t = time.time(); algocheck(base); print("TIME /api/algo (factor bot)", round(time.time() - t, 2))
+    try:
+        t = time.time()
+        with urllib.request.urlopen(urllib.request.Request(f"{base}/api/intel", headers={"User-Agent": UA}), timeout=120) as r:
+            r.read()
+            print("INTEL headers", round(time.time() - t, 2), "s |", r.headers.get("x-intel-source"),
+                  "| x-vercel-cache", r.headers.get("x-vercel-cache"), "| age", r.headers.get("age"))
+    except Exception as e:
+        print("INTEL headers failed", e)
 
 
 def ydebug(base):
