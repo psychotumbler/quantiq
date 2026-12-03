@@ -725,7 +725,7 @@ if __name__ == "__main__":
     elif part == "smelist":
         smelist(a.out)
     elif part == "intelsize":
-        intelsize(base)
+        intelsize(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "timing":
         timing(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "ydebug":
