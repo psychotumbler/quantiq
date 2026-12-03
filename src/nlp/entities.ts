@@ -290,7 +290,10 @@ const PERSON_BEFORE = /\b(CEO|CFO|COO|CTO|MD|chairman|chairperson|founder|co-fou
 const FOREIGN_ACRONYM_CONTEXT = /\bTk\s?[\d,.]+|\bBangladesh|\bDhaka\b|\btaka\b|\bPakistan|\bKarachi\b|\bLahore\b/i;
 const SUB_BRAND = /^\s+(Mutual\s+Fund|MF\b|AMC\b|Asset\s+Management|Life\s+Insurance|General\s+Insurance|Cards?\b|Securities\b|Pension\b|Foundation\b)/i;
 
-export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "contained" | "selling-shareholder";
+export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "contained" | "selling-shareholder" | "analyst";
+
+/** "Jefferies, CLSA, Nuvama see up to 50% rise": brokers giving a view. */
+const ANALYST_AFTER = /^[^.;:|?]{0,60}?\b(see|sees|says?|rates?|raise[sd]? (its |their |the )?(price )?targets?|cuts? (its |their |the )?(price )?targets?|upgrades?|downgrades?|maintains?|initiates? coverage|recommends?|bullish|bearish|turn (cautious|bullish|bearish)|target price)\b/i;
 
 /**
  * The audit's largest error class: in "Astra Microwave secures Rs 2,205 crore
@@ -461,6 +464,14 @@ export function resolveEntities(title: string, body: string, index: EntityIndex)
     const company = index.companies.find((c) => c.symbol === e.symbol)!;
     const reason = demotionFor(title, e.span, company, e.matchedAs);
     if (reason) { e.role = "mentioned"; e.demotedAs = reason; }
+  }
+  // A financial firm named after the story's subject, followed by a view
+  // ("see up to 50% rise", "maintains buy"), is a broker, not a subject.
+  const firstSpan = Math.min(...kept.filter((e) => e.role === "primary" && e.span).map((e) => e.span![0]));
+  for (const e of kept) {
+    if (e.role !== "primary" || !e.span || e.span[0] === firstSpan) continue;
+    if (!/financial/i.test(e.industry ?? "")) continue;
+    if (ANALYST_AFTER.test(title.slice(e.span[1]))) { e.role = "mentioned"; e.demotedAs = "analyst"; }
   }
 
   return kept

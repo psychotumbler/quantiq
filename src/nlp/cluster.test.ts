@@ -69,3 +69,26 @@ describe("deal stories", () => {
     expect(u("Board terminates merger with Acme").summary).toBe("A deal has been called off.");
   });
 });
+
+describe("opinion pieces (T4, 3 Dec 2026)", () => {
+  it("'should you buy?' pieces name their subjects and join the deal story without leading it", () => {
+    const news = u("Tata Steel scraps ₹28,000 crore APL Apollo deal after stakeholder feedback, scales down share purchase", "Mint", "2026-12-01T13:00:00Z");
+    const op1 = u("Tata Steel shares: Jefferies, CLSA, Nuvama, Morgan Stanley see up to 50% rise; should you buy after new APL Apollo offer", "ET", "2026-12-02T04:00:00Z");
+    const op2 = u("APL Apollo share price jumps 5%, Tata Steel down 1% as deal revised: Should you buy the stocks to buy after the U-turn?", "Mint", "2026-12-02T05:00:00Z");
+    expect(op1.isRoundup).toBe(false);
+    expect(op1.primary.map((p) => p.symbol).sort()).toEqual(["APLAPOLLO.NS", "TATASTEEL.NS"]); // Nuvama is the broker
+    expect(op2.isRoundup).toBe(false);
+    expect(op1.isOpinion && op2.isOpinion).toBe(true);
+    // even if an opinion piece scores higher, the news report leads
+    const { stories } = clusterStories([op1, op2, news]);
+    expect(stories).toHaveLength(1);
+    expect(stories[0].title).toBe(news.title);
+    expect(stories[0].coverage?.count).toBe(3);
+  });
+
+  it("a single-stock 'stock to buy' piece is not a round-up; 'Stocks to Watch' still is", () => {
+    expect(u("Multibagger stock to buy: SG Mart shares rise 4% despite 5800% rally in 5 years | Buy, sell or hold?").isRoundup).toBe(false);
+    expect(u("Stocks to Watch Today, Nov 19: Mahanadi IPO Opens; Bharat Forge, NALCO in Focus").isRoundup).toBe(true);
+  });
+});
+

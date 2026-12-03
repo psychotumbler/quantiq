@@ -47,6 +47,8 @@ export interface ArticleUnderstanding {
   sector?: string;
   /** Multi-company wrap: no single subject, no amount attribution. */
   isRoundup: boolean;
+  /** "Should you buy?" pieces: coverage of a story, never its lead. */
+  isOpinion?: boolean;
 
   event: DetectedEvent | null;
   secondaryEvents: DetectedEvent[];
@@ -258,11 +260,22 @@ function writeSummary(
  * headline was actually about Waaree. When we detect one, nothing gets treated
  * as the subject and no amount is pinned to anyone.
  */
+/** "Stock(s) to buy / in focus": a round-up only when it doesn't name one subject. */
+const SOFT_ROUNDUP = /\b(stocks? to buy|stock (to watch|in focus|in news))\b/i;
+/** "Should you buy?", "Buy, sell or hold?": a view on a story, not news of its own. */
+const OPINION = /\b(should (you|investors) (buy|sell|subscribe)|buy,? sell,? or hold|what should investors do|time to buy|worth buying|should you buy|book profit\?|experts? (advice|explain|views)|target price, stop[- ]loss)\b/i;
+
 const ROUNDUP_TITLE =
-  /\b(round[-\s]?up|roundup|wrap|at a glance|stock of the day|week ahead|(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(other\s+|[\w-]+\s+){0,2}(stocks|firms|companies)|stocks? (to watch|in focus|in news|to buy)|movers|top (gainers|losers|picks|stocks)|top \d+|\d+ (stocks|companies|shares|smallcaps|midcaps)|companies including|market live|news briefs?|digest|what to watch|buzzing stocks|results calendar|earnings calendar)\b/i;
+  /\b(round[-\s]?up|roundup|wrap|at a glance|stock of the day|week ahead|(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(other\s+|[\w-]+\s+){0,2}(stocks|firms|companies)|stocks (to watch|in focus|in news)|movers|top (gainers|losers|picks|stocks)|top \d+|\d+ (stocks|companies|shares|smallcaps|midcaps)|companies including|market live|news briefs?|digest|what to watch|buzzing stocks|results calendar|earnings calendar)\b/i;
 
 function looksLikeRoundup(title: string, body: string, primaryCount: number): boolean {
   if (ROUNDUP_TITLE.test(title)) return true;
+  // "Multibagger stock to buy: SG Mart", "APL Apollo jumps, Tata Steel down as
+  // deal revised: stocks to buy?" name their subject(s).
+  if (SOFT_ROUNDUP.test(title)) {
+    const dealPair = primaryCount === 2 && /\b(deal|merger|acquisition|takeover|offer|stake sale)\b/i.test(title);
+    if (primaryCount !== 1 && !dealPair) return true;
+  }
   // Several companies each paired with their own action verb in one headline.
   const actions = (title.match(/\b(wins?|bags?|secures?|gets?|rises?|falls?|jumps?|slips?|gains?)\b/gi) ?? []).length;
   // ...unless both are reacting to one shared deal ("Tata Steel rises, APL Apollo falls on deal").
@@ -364,6 +377,7 @@ export function understand(article: ArticleInput, ctx: UnderstandContext): Artic
   return {
     id: article.id,
     isRoundup,
+    isOpinion: OPINION.test(article.title),
     title: article.title,
     source: article.source,
     url: article.url,

@@ -109,7 +109,9 @@ export function clusterStories(articles: ArticleUnderstanding[]): {
   // block deal" and "LG plans to sell 2% stake" meet through a third headline.
   const bySymbol = new Map<string, { m: ArticleUnderstanding; home: ArticleUnderstanding }[]>();
 
-  for (const a of articles) {
+  // Opinion pieces ("should you buy?") join a story but never lead it.
+  const ordered = [...articles.filter((a) => !a.isOpinion), ...articles.filter((a) => a.isOpinion)];
+  for (const a of ordered) {
     let home: ArticleUnderstanding | undefined;
     if (!a.isRoundup) {
       outer: for (const p of a.primary) {

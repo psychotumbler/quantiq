@@ -74,7 +74,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   - False positives: "Chennai" -> CHENNPETRO, "BSE Sensex" / "NSE, BSE" -> BSE, "Kalyan Krishnamurthy" -> Kalyan Jewellers, Bangladesh "ACC" -> ACC.
   - Misses: "Jio" -> Reliance, "DEE Fabricom" -> DEE Development, "Zydus'" possessive, "Quality Power" short name, "KCP", URL-style titles ("Tata+likely+...").
   - Events: "$800m BrahMos deal" / "Acquires Palantir's Maven in $300m deal" read as m&a (they are orders); plain regulator or government items (TRAI, GST rules, SEBI code, Centre okays, Moody's on debt); "commits ₹X cr for capacity"; "Approves results"; "targets 200 metro cars".
-- [ ] **T4. "Should you buy X?" opinion pieces.** These come out as roundups
+- [x] **T4. "Should you buy X?" opinion pieces.** These come out as roundups
   with no named company, so they never join their story (seen with Tata
   Steel / APL Apollo). Attach a single-subject opinion piece to its story as
   coverage, without letting it set the event.
@@ -185,4 +185,16 @@ Append one dated line under "Ops log". Done for: 3 Dec.
   - The Vercel main deploy succeeded.
   - The bot holds its 20 stocks, and the curve runs from 2 Dec.
   - Weak spot: GitHub fired only 2-3 of 12 intel-collect crons a day. Fix: a scheduled collect run now loops (11 passes, 30 min apart, about 5.5 h), so one fire covers the dropped ones.
+
+### T4 - done 3 Dec
+- **"Should you buy?" pieces:**
+  - They now keep their named companies. A broker named after the subject with a view ("Nuvama ... see up to 50% rise", "Motilal Oswal bullish", "JM Financial cut target") is demoted as "analyst".
+  - They join their story as coverage and never lead it: clustering places non-opinion articles first.
+- **Round-ups:**
+  - "Stock to buy / stock in focus" (singular) and "stocks to buy" for a two-company deal no longer count as round-ups.
+  - "Stocks to Watch / in focus / in news" still do.
+- **Archive check, old vs new (5,133 headlines):**
+  - Exactly 3 round-up flips: SG Mart, and the two Tata-APL opinion pieces.
+  - 2 broker demotions: Motilal Oswal on L&T, JM Financial on Swiggy.
+  - Roundup accuracy on all eval sets is unchanged.
 
