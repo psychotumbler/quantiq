@@ -1,0 +1,102 @@
+# Autopilot: work while Aryaveer is away (3 Dec - 7 Dec 2026)
+
+Aryaveer asked for non-stop work while he is away, one task after another,
+each task scheduling the next. This file is the queue, the rules, and the log.
+Every tick reads it first and updates it before finishing.
+
+## How a tick runs
+
+1. Read notifications. If Aryaveer has written in the chat, his message wins
+   over this queue.
+2. **Stop date:** after 2026-12-07 23:00 IST, do not schedule another tick.
+   Send him the summary (task Z) and stop.
+3. **Schedule the next tick first** (send_later, about 3 minutes out). It
+   waits until the current turn ends, so the chain survives a crash
+   mid-task. Schedule exactly one per tick.
+4. `git pull`, then take the first task marked `[ ]` or `[~]` below. Mark it
+   `[~]` (in progress) and commit, so a crashed tick's successor knows
+   where things stood.
+5. Do the work. Time-box it to about 3 hours. If it runs longer, log where
+   it stopped, leave it `[~]` with a "Next:" line, and end the tick.
+6. Log the result under the task (numbers, commits, what is left), mark it
+   `[x]`, commit, push, and send Aryaveer a 3-6 line SendUserMessage.
+7. If the queue is empty, add the next most useful item from the backlog at
+   the bottom (smallest first) and carry on.
+
+## Rules (no exceptions)
+
+- **Checks before going live.** `npx vitest run` passes and the Next build
+  check passes (copy src to /home/claude/qiq, stub Geist on line 2 of
+  layout.tsx, then `timeout 400 npx next build`) before any push to main.
+  main auto-deploys to Vercel.
+- **Verify live** after a deploy through the backfill.yml `apicheck` part.
+  The built-in browser needs his laptop, so don't rely on it.
+- **Never edit the published schedule**
+  (data/portfolio/schedule.json forward entries, revisions) and never touch
+  his browser's bots. The January rebalance is automatic (monthly-factors,
+  1st-5th).
+- **No secrets.** Never commit .env.local or keys. Commits are authored
+  "Aryaveer Sirohi" <aryaveersirohi2358@gmail.com> and end with the
+  Co-Authored-By / Claude-Session lines.
+- **Evaluation honesty.** Gold labels are written from the headline and body
+  only, before the engine is run on them. A held-out set is measured once,
+  untouched, and that number is the one reported. Pre-register backtest
+  plans in docs/score-redesign-plan.md before running them.
+- **Park his decisions.** Anything that needs his call (deleting data,
+  changing strategy rules, spending money) goes under "Parked for
+  Aryaveer" at the bottom, and the tick moves on.
+- **Floors only go up.** Don't loosen an existing regression floor.
+
+## Queue
+
+- [~] **T1. News-event gaps.** Fix phrasings the engine misses: "Gets ₹X cr
+  Order", "declared L1 / lowest bidder", capital raises (QIP, rights issue,
+  preferential issue, fund raise, NCDs), MoUs, policy phrasings. heldout2 has
+  now been measured, so its misses may be used for tuning (note this in
+  regression.test.ts). Raise floors only where the new numbers hold.
+- [ ] **T2. Fresh blind sample (heldout3).** Take about 200 articles published
+  after 1 Dec from the data branch's collected news. Use a fixed seed, and
+  balance it like heldout2. Write the gold labels blind and commit them
+  before running the engine. Then measure once, untouched, and record the
+  numbers here and in regression.test.ts (floors = measured minus a small
+  margin).
+- [ ] **T3. Daily ops check (repeat daily at about 17:00 IST; append a dated
+  line each day).** The bot's equity curve has a new point for the day;
+  intel-collect runs are green; data branch commits are flowing; the latest
+  Vercel deploy succeeded; no failed-workflow storms.
+- [ ] **T4. "Should you buy X?" opinion pieces.** These come out as roundups
+  with no named company, so they never join their story (seen with Tata
+  Steel / APL Apollo). Attach a single-subject opinion piece to its story as
+  coverage, without letting it set the event.
+- [ ] **T5. News peers at NSE industry level.** Data:
+  data/portfolio/industries.json, levels macro/sector/industry/basic.
+  Read-across ("peers may move") should use the industry level, not the
+  broad sector. Check it doesn't flood the feed.
+- [ ] **T6. Show NSE industry and basic industry on the stock page** (factor card
+  "compared with" line and the header).
+- [ ] **T7. Weekly NSE fundamentals job.** Check its first scheduled run (Sun
+  6 Dec 22:23 UTC, i.e. Mon about 04:00 IST): run green, fundamentals.json
+  updated, counts sane. Fix it if broken.
+- [ ] **T8. Score backtest on official NSE filings.** Pre-register first. Real
+  filing (broadcast) dates instead of the 90-day lag, history back as far as
+  the NSE data goes (target 2019). Does value-within-sector still hold?
+  Report honestly, whichever way it goes.
+- [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
+  date hits): what changed, what was measured, what is parked. Send it in
+  chat (no artifact unless it's long).
+
+## Backlog (add to the queue when it runs dry)
+
+- Quality / low-risk factors are "weak": test sector-relative versions
+  (pre-register first).
+- Price-check ("already moved?") on news: measure how often it is right
+  using bhavcopy closes.
+- News engine: SME stocks (SM/ST series) entity coverage.
+- Algo tab: show the forward test's revisions log to users (transparency).
+
+## Parked for Aryaveer
+
+- His 30-label news spot-check: still waiting on his "all ok" or his list
+  of disagreements.
+
+## Log
