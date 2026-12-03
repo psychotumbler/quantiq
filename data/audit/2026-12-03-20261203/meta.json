@@ -1,0 +1,22 @@
+{
+ "kind": "audit",
+ "seed": 20261203,
+ "engineVersion": "962ec33",
+ "generatedAt": "2026-12-03T11:07:03.222Z",
+ "stats": {
+  "feedsTried": 85,
+  "feedsOk": 85,
+  "feedsFailed": 0,
+  "rawHeadlines": 2639,
+  "uniqueHeadlines": 2354,
+  "understood": 2354,
+  "storiesMerged": 265,
+  "withEvent": 672,
+  "withCompany": 479,
+  "highMateriality": 50,
+  "staleDropped": 70,
+  "rescoredWithMarketCap": 0,
+  "elapsedMs": 4319,
+  "failures": []
+ }
+}
