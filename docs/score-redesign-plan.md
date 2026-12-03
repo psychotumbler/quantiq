@@ -190,3 +190,29 @@ Test period: Jan 2024 to Sep 2026, 33 months, about 1,100 stocks a month. Design
 3. **The cheapest/best quintile earns almost nothing extra** (Low risk +0.05%/month, t 0.1). The IC comes from the bottom of the ranking: the riskiest and least profitable stocks did badly. That makes these more useful as **red flags** than as buy signals.
 
 No change made to the app. A proposal is parked for Aryaveer.
+
+---
+
+## Pre-registered 3 Dec 2026 (third): liquidity floor for the value + momentum portfolio (autopilot T11)
+
+Committed before running. Research only, to inform a parked decision. The live bot's rules are not changed by this.
+
+**Portfolio.** A replica of the live bot's monthly rule, rebuilt on official NSE data.
+- Value = the within-sector Value score from the T8 study (EY + FCF yield percentiles, point-in-time by broadcast).
+- Momentum = 12-1 month return from adjusted closes (needs 253 sessions).
+- Both are converted to percentiles across that month's eligible stocks; score = their mean.
+- Hold the top 20, equal weight, for one month.
+- Costs: 0.4% round trip on each name replaced; 0.2% to buy the first month.
+
+**Floors compared.** 63-day median turnover of ₹1 crore, ₹2 crore and ₹5 crore per day. ₹5 crore is the live bot's floor.
+
+**Benchmark.** Equal-weight mean next-month return of that floor's eligible stocks, the same definition as the bot's replay.
+
+**Report for each floor (no tuning, no picking):**
+- Design (2023) and test (Jan 2024 to the last month with a return) compounded returns.
+- Portfolio vs benchmark.
+- Mean monthly excess with its t, and hit rate.
+
+**Interpretation rule.** The floor "matters" only if, in the test period, the ₹1 cr portfolio's mean monthly excess beats the ₹5 cr portfolio's by more than twice the standard error of the monthly difference. Otherwise: "no detectable difference".
+
+**Known bias.** The price history covers currently listed stocks only (survivorship), which flatters all floors. It flatters low-liquidity names most.
