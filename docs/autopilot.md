@@ -56,6 +56,7 @@ Once a day after 17:00 IST, before the queued task, run the ops check:
 - No failed-workflow storms.
 
 Append one dated line under "Ops log". Done for: 3 Dec.
+Also run `backfill part=timing`: /api/intel's first call should no longer take about 8 s unless it lands on a brand-new instance.
 
 ## Queue
 
@@ -102,7 +103,7 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 - [x] **T18. UI smoke test:** run the app locally on sample data and screenshot the stock page (classification line, Altman Z), Algo tab (corrections panel) and Intel feed with Playwright. Fix anything visibly broken.
 - [x] **T19. Mobile layout check (390 px wide).** He uses the app on his phone. Screenshot Markets, Analyze, Intel and Algo at phone width on sample data, and fix overflow or cramped elements.
 - [x] **T20. Amount misses:** list every amount mismatch on the four eval sets plus heldout3. Fix generalisable patterns (lakh, bn, ranges) and check old vs new on the archive.
-- [~] **T21. Speed:** time the live APIs (/api/stock for an NSE stock, /api/intel, /api/algo, /api/market) cold and warm from a GitHub runner. If any page takes more than about 5 s warm, find the slow step and cache or parallelise it.
+- [x] **T21. Speed:** time the live APIs (/api/stock for an NSE stock, /api/intel, /api/algo, /api/market) cold and warm from a GitHub runner. If any page takes more than about 5 s warm, find the slow step and cache or parallelise it.
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
@@ -340,4 +341,20 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 
   Events unchanged or up. Floors raised.
 - Archive check (5,133 headlines): 235 no-event figures dropped (intended); 20 dropped with an event, nearly all counts; 3 lost real amounts (won, CHF, Jindal), all fixed above; 2 added (L&T "B rupees").
+
+### T21 - done 3 Dec
+- Latency from a GitHub runner, as three calls (cold, warm, warm):
+
+  | Route | Times (s) |
+  |---|---|
+  | stock (NSE) | 1.3 / 0.2 / 0.2 |
+  | stock (US) | 0.4 / 0.1 / 0.1 |
+  | market | 1.1 / 0.4 / 0.6 |
+  | nexus | 1.7 / 0.2 / 0.1 |
+  | quotes, search | ~0.2 |
+  | algo | 0.8 |
+  | intel | **8.0** / 0.4 / 0.2 (sweep of ~85 feeds, 780 KB) |
+
+- Fix for intel: an expired cache serves the last good sweep (up to 1 h old) and refreshes after the response (`after()`), plus CDN `s-maxage=300, stale-while-revalidate=900`. Core and full sweeps no longer share a cache slot.
+- A brand-new instance still pays about 8 s once; that is unavoidable without a pre-warmed store.
 
