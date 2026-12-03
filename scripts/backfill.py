@@ -546,6 +546,29 @@ def nseindustry(out):
     print("wrote", len(result), "classifications;", miss, "missing")
 
 
+def smelist(out):
+    """NSE Emerge (SME) listings -> data/portfolio/sme.json [[symbol.NS, name], ...]."""
+    import csv as _csv
+    body = None
+    for url in ("https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+                "https://archives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv"):
+        body = get(url, headers={"Referer": "https://www.nseindia.com/", "Accept": "*/*"})
+        if body:
+            break
+    if not body:
+        print("SME list unavailable"); return
+    rows = list(_csv.DictReader(io.StringIO(body.decode("utf-8", "replace"))))
+    print("columns:", list(rows[0].keys()) if rows else None)
+    key = lambda r, *names: next((r[k] for k in r if k and k.strip().upper() in names), "")
+    sme = [[key(r, "SYMBOL").strip() + ".NS", key(r, "NAME OF COMPANY", "NAME_OF_COMPANY").strip()] for r in rows]
+    sme = [x for x in sme if x[0] != ".NS" and x[1]]
+    path = os.path.join(out, "data", "portfolio", "sme.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump({"generatedAt": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "source": "NSE SME_EQUITY_L.csv",
+               "companies": sme}, open(path, "w"), separators=(",", ":"))
+    print("wrote", len(sme), "SME listings; e.g.", sme[:5])
+
+
 def ydebug(base):
     """What Yahoo returns for a few symbols (through Vercel): which series exist and their latest points."""
     syms = os.environ.get("NSEFIN_SYMBOLS") or "TCS.NS,LT.NS"
@@ -651,6 +674,8 @@ if __name__ == "__main__":
         prices(a.out, a.range)
     elif part == "apicheck":
         apicheck()
+    elif part == "smelist":
+        smelist(a.out)
     elif part == "ydebug":
         ydebug(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "nseindustry":
