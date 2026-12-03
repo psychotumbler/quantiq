@@ -11,7 +11,7 @@
  * repeatedly hammer publishers.
  */
 
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import type { APIResponse } from "@/types/stock";
 import { getProvider, isSampleData } from "@/services";
 import { getMarketCapsUsdMillions, getPriceHistory } from "@/services/yahooFinance";
@@ -36,7 +36,13 @@ export interface IntelRouteData {
 }
 
 const TTL_MS = 10 * 60 * 1000;
-let cached: { at: number; value: Promise<IntelRouteData> } | null = null;
+let cached: { at: number; depth: string; value: Promise<IntelRouteData> } | null = null;
+/** The last sweep that returned headlines: served while a refresh runs. */
+let lastGood: { at: number; depth: string; data: IntelRouteData } | null = null;
+let refreshing = false;
+const STALE_MS = 60 * 60 * 1000;
+/** Let Vercel's CDN answer repeat requests, so a cold instance rarely pays for a sweep. */
+const CDN_CACHE = { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900" };
 
 async function run(depth: "core" | "full"): Promise<IntelRouteData> {
   const feeds = depth === "core" ? CORE_FEEDS : [...CORE_FEEDS, ...SECTOR_FEEDS];
@@ -92,15 +98,41 @@ export async function GET(request: Request): Promise<Response> {
       return Response.json(body);
     }
 
-    if (fresh || !cached || Date.now() - cached.at > TTL_MS) {
-      cached = { at: Date.now(), value: run(depth) };
+    const expired = !cached || cached.depth !== depth || Date.now() - cached.at > TTL_MS;
+    // Expired but a recent good sweep exists: answer with it now, refresh after
+    // the response is sent (a sweep of ~85 feeds takes ~8 s).
+    if (!fresh && expired && lastGood && lastGood.depth === depth && Date.now() - lastGood.at < STALE_MS) {
+      if (!refreshing) {
+        refreshing = true;
+        const next = { at: Date.now(), depth, value: run(depth) };
+        cached = next;
+        after(async () => {
+          try {
+            const d = await next.value;
+            if (d.stats.uniqueHeadlines > 0) lastGood = { at: Date.now(), depth, data: d };
+            else if (cached === next) cached = null;
+          } catch {
+            if (cached === next) cached = null;
+          } finally {
+            refreshing = false;
+          }
+        });
+      }
+      return Response.json({ success: true, data: lastGood.data, timestamp } satisfies APIResponse<IntelRouteData>,
+        { headers: CDN_CACHE });
     }
 
-    const data = await cached.value;
+    if (fresh || expired) {
+      cached = { at: Date.now(), depth, value: run(depth) };
+    }
+
+    const data = await cached!.value;
     // An empty sweep is a failed download, not a quiet news day: retry next call.
     if (data.stats.uniqueHeadlines === 0) cached = null;
+    else lastGood = { at: Date.now(), depth, data };
 
-    return Response.json({ success: true, data, timestamp } satisfies APIResponse<IntelRouteData>);
+    return Response.json({ success: true, data, timestamp } satisfies APIResponse<IntelRouteData>,
+      fresh || data.stats.uniqueHeadlines === 0 ? undefined : { headers: CDN_CACHE });
   } catch (error) {
     cached = null;
     const message = error instanceof Error ? error.message : "Unexpected server error.";
