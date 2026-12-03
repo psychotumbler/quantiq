@@ -591,11 +591,12 @@ def timing(base):
         print("INTEL headers failed", e)
 
 
-def topstories(base, cutoff="2026-12-03T18:30:00Z", n=80):
+def topstories(base, cutoff="2026-12-03T18:30:00Z", n=120):
     """Live stories published before the cutoff (heldout4 uses later news): one line each, for a misread audit."""
     d = (json.loads(get(f"{base}/api/intel?fresh=1", attempts=2) or "{}").get("data") or {})
-    arts = [a for a in d.get("articles") or [] if (a.get("publishedAt") or "9") < cutoff][:n]
-    for i, a in enumerate(arts):
+    start = int(os.environ.get("TOP_FROM") or (os.environ.get("PART", "").removeprefix("topstories") or "0"))
+    arts = [a for a in d.get("articles") or [] if (a.get("publishedAt") or "9") < cutoff][start:start + n]
+    for i, a in enumerate(arts, start):
         ev = (a.get("event") or {}).get("label") if a.get("event") else None
         amt = (a.get("amount") or {}).get("raw") if a.get("amount") else None
         prim = ",".join(p["symbol"] for p in a.get("primary") or [])
@@ -744,7 +745,7 @@ if __name__ == "__main__":
         apicheck()
     elif part == "smelist":
         smelist(a.out)
-    elif part == "topstories":
+    elif part.startswith("topstories"):
         topstories(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "intelsize":
         intelsize(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
