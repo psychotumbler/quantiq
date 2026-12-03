@@ -591,6 +591,30 @@ def timing(base):
         print("INTEL headers failed", e)
 
 
+def intelsize(base):
+    """Where the /api/intel payload's bytes go: top-level keys, then article fields."""
+    body = get(f"{base}/api/intel", attempts=2) or b"{}"
+    d = (json.loads(body).get("data") or {})
+    size = lambda x: len(json.dumps(x, separators=(",", ":")))
+    print("SIZE total", len(body))
+    for k, v in d.items():
+        print(f"SIZE key {k:12s} {size(v):>9,}", f"n={len(v)}" if isinstance(v, list) else "")
+    arts = d.get("articles") or []
+    fields = {}
+    for a in arts:
+        for k, v in a.items():
+            fields[k] = fields.get(k, 0) + size(v)
+    for k, v in sorted(fields.items(), key=lambda kv: -kv[1]):
+        print(f"SIZE article.{k:18s} {v:>9,}")
+    for sub in ("primary", "mentioned", "implications", "coverage", "materiality"):
+        sample = [a.get(sub) for a in arts if a.get(sub)]
+        if sample:
+            print(f"SAMPLE {sub}:", json.dumps(sample[0])[:600])
+    comp = d.get("companies") or []
+    if comp:
+        print("SAMPLE companies[0]:", json.dumps(comp[0])[:800])
+
+
 def ydebug(base):
     """What Yahoo returns for a few symbols (through Vercel): which series exist and their latest points."""
     syms = os.environ.get("NSEFIN_SYMBOLS") or "TCS.NS,LT.NS"
@@ -700,6 +724,8 @@ if __name__ == "__main__":
         apicheck()
     elif part == "smelist":
         smelist(a.out)
+    elif part == "intelsize":
+        intelsize(base)
     elif part == "timing":
         timing(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "ydebug":
