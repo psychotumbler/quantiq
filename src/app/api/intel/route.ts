@@ -12,7 +12,6 @@
  */
 
 import { after, connection } from "next/server";
-import { cacheLife } from "next/cache";
 import type { APIResponse } from "@/types/stock";
 import { getProvider, isSampleData } from "@/services";
 import { getMarketCapsUsdMillions, getPriceHistory } from "@/services/yahooFinance";
@@ -45,16 +44,16 @@ const STALE_MS = 60 * 60 * 1000;
 /** Let Vercel's CDN answer repeat requests, so a cold instance rarely pays for a sweep. */
 // The CDN answers every visitor at once (even after a quiet night) and refreshes behind them;
 // the Intel header shows the sweep's age, so an older sweep is never passed off as live.
-// (The remote "use cache" layer misses silently on Vercel: measured 3 Dec, x-intel-source.)
+// (A remote "use cache" layer missed silently on Vercel, measured 3 Dec via
+// x-intel-source, and was removed on 4 Dec.)
 const CDN_CACHE = { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400" };
 function headersFor(source: string, cdn: boolean): Record<string, string> {
-  const h: Record<string, string> = { "x-intel-source": `${source}; sweeps-here=${sweepsHere}${lastCacheError ? `; cache-error=${lastCacheError.replace(/[^\x20-\x7e]/g, "?")}` : ""}` };
+  const h: Record<string, string> = { "x-intel-source": `${source}; sweeps-here=${sweepsHere}` };
   return cdn ? { ...h, ...CDN_CACHE } : h;
 }
 
-/** Diagnostics for the x-intel-source header: did this instance sweep, and did the shared cache fail? */
+/** Diagnostics for the x-intel-source header: how many sweeps this instance has run. */
 let sweepsHere = 0;
-let lastCacheError = "";
 
 async function run(depth: "core" | "full"): Promise<IntelRouteData> {
   sweepsHere += 1;
@@ -88,33 +87,6 @@ async function run(depth: "core" | "full"): Promise<IntelRouteData> {
   };
 }
 
-/**
- * The sweep, kept in the platform's shared cache so a cold serverless instance
- * does not pay ~10-17 s for it. Refreshed in the background after 10 min;
- * a caller only waits for a new sweep after 24 h with no requests (a quiet night still answers at once, with the last sweep, while a fresh one runs).
- * An empty sweep throws, so a failed download is never cached.
- */
-async function sharedSweep(depth: "core" | "full"): Promise<IntelRouteData> {
-  "use cache: remote";
-  cacheLife({ stale: 300, revalidate: 600, expire: 86400 });
-  const data = await run(depth);
-  if (data.stats.uniqueHeadlines === 0) throw new EmptySweep(data);
-  return data;
-}
-
-class EmptySweep extends Error {
-  constructor(readonly data: IntelRouteData) { super("Empty sweep (feeds unreachable)."); }
-}
-
-/** Shared cache first; an empty sweep is returned as-is (not cached), and a cache failure falls back to a direct sweep. */
-function sweepVia(depth: "core" | "full"): Promise<IntelRouteData> {
-  return sharedSweep(depth).catch((e) => {
-    if (e instanceof EmptySweep) return e.data;
-    lastCacheError = (e instanceof Error ? `${e.name}: ${e.message}` : String(e)).slice(0, 160);
-    return run(depth);
-  });
-}
-
 export async function GET(request: Request): Promise<Response> {
   await connection();
   const timestamp = new Date().toISOString();
@@ -144,7 +116,7 @@ export async function GET(request: Request): Promise<Response> {
     if (!fresh && expired && lastGood && lastGood.depth === depth && Date.now() - lastGood.at < STALE_MS) {
       if (!refreshing) {
         refreshing = true;
-        const next = { at: Date.now(), depth, value: sweepVia(depth) };
+        const next = { at: Date.now(), depth, value: run(depth) };
         cached = next;
         after(async () => {
           try {
@@ -162,11 +134,9 @@ export async function GET(request: Request): Promise<Response> {
         { headers: headersFor("memory-stale", true) });
     }
 
-    const source = fresh ? "fresh" : expired ? "shared-or-sweep" : "memory";
+    const source = fresh ? "fresh" : expired ? "sweep" : "memory";
     if (fresh || expired) {
-      // Normal calls go through the shared cache; ?fresh=1 forces a new sweep.
-      const value = fresh ? run(depth) : sweepVia(depth);
-      cached = { at: Date.now(), depth, value };
+      cached = { at: Date.now(), depth, value: run(depth) };
     }
 
     const data = await cached!.value;
