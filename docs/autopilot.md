@@ -47,6 +47,16 @@ Every tick reads it first and updates it before finishing.
   Aryaveer" at the bottom, and the tick moves on.
 - **Floors only go up.** Don't loosen an existing regression floor.
 
+## Daily (not a queue item)
+
+Once a day after 17:00 IST, before the queued task, run the ops check:
+- The bot's equity curve has today's point.
+- intel-collect runs are firing and green, and the data branch is getting commits.
+- The latest Vercel deploy succeeded.
+- No failed-workflow storms.
+
+Append one dated line under "Ops log". Done for: 3 Dec.
+
 ## Queue
 
 - [x] **T1. News-event gaps.** Fix phrasings the engine misses: "Gets ₹X cr
@@ -64,10 +74,6 @@ Every tick reads it first and updates it before finishing.
   - False positives: "Chennai" -> CHENNPETRO, "BSE Sensex" / "NSE, BSE" -> BSE, "Kalyan Krishnamurthy" -> Kalyan Jewellers, Bangladesh "ACC" -> ACC.
   - Misses: "Jio" -> Reliance, "DEE Fabricom" -> DEE Development, "Zydus'" possessive, "Quality Power" short name, "KCP", URL-style titles ("Tata+likely+...").
   - Events: "$800m BrahMos deal" / "Acquires Palantir's Maven in $300m deal" read as m&a (they are orders); plain regulator or government items (TRAI, GST rules, SEBI code, Centre okays, Moody's on debt); "commits ₹X cr for capacity"; "Approves results"; "targets 200 metro cars".
-- [ ] **T3. Daily ops check (repeat daily at about 17:00 IST; append a dated
-  line each day).** The bot's equity curve has a new point for the day;
-  intel-collect runs are green; data branch commits are flowing; the latest
-  Vercel deploy succeeded; no failed-workflow storms.
 - [ ] **T4. "Should you buy X?" opinion pieces.** These come out as roundups
   with no named company, so they never join their story (seen with Tata
   Steel / APL Apollo). Attach a single-subject opinion piece to its story as
@@ -171,4 +177,12 @@ Every tick reads it first and updates it before finishing.
   dev and heldout1 are unchanged.
 - Checked old vs new on 5,133 archived headlines and fixed the regressions that showed up: "tanks" as a verb, "outlook ... S&P", "deal for Rs 2,320 crore", "raises funding to expand", and results headlines with a forward target.
 - Added 30 new unit tests (320 in total).
+
+### Ops log
+- **3 Dec:**
+  - All workflows green (7 backfill, 3 intel-collect, 1 monthly-factors).
+  - The monthly gate skipped correctly (December already published).
+  - The Vercel main deploy succeeded.
+  - The bot holds its 20 stocks, and the curve runs from 2 Dec.
+  - Weak spot: GitHub fired only 2-3 of 12 intel-collect crons a day. Fix: a scheduled collect run now loops (11 passes, 30 min apart, about 5.5 h), so one fire covers the dropped ones.
 

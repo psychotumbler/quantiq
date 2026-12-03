@@ -30,7 +30,9 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # A collect run keeps going for ~5.5 hours (one pass every 30 min), so a
+    # single schedule that GitHub does fire covers the ones it drops.
+    timeout-minutes: 350
     env:
       KIND: ${{ github.event.inputs.kind || 'collect' }}
       SEED: ${{ github.event.inputs.seed || '20261126' }}
@@ -58,13 +60,21 @@ jobs:
             git commit -q -m "init data branch"
           fi
 
-      - name: Collect
-        run: python3 scripts/collect.py --out databranch --seed "$SEED"
-
-      - name: Commit
+      - name: Collect and commit (loops for collect runs)
         run: |
-          cd databranch
-          git add -A
-          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git commit -q -m "data: $KIND $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin data && git push -q origin data && break; sleep 5; done
+          passes=1
+          if [ "$KIND" = "collect" ] && [ "${{ github.event_name }}" = "schedule" ]; then passes=11; fi
+          for i in $(seq 1 $passes); do
+            python3 scripts/collect.py --out databranch --seed "$SEED" || echo "collect pass $i failed"
+            (
+              cd databranch
+              git add -A
+              if git diff --cached --quiet; then echo "pass $i: nothing new"
+              else
+                git commit -q -m "data: $KIND $(date -u +%Y-%m-%dT%H:%MZ)"
+                for t in 1 2 3; do git pull -q --rebase origin data && git push -q origin data && break; sleep 5; done
+              fi
+            )
+            [ "$i" -lt "$passes" ] && sleep 1800
+          done
+          echo "done after $passes pass(es)"
