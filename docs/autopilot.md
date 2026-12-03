@@ -60,7 +60,7 @@ Every tick reads it first and updates it before finishing.
   before running the engine. Then measure once, untouched, and record the
   numbers here and in regression.test.ts (floors = measured minus a small
   margin).
-- [ ] **T2b. Tune on the heldout3 misses** (then heldout3 is a tuning set too; draw heldout4 around 10 Dec). Subjects:
+- [~] **T2b. Tune on the heldout3 misses** (then heldout3 is a tuning set too; draw heldout4 around 10 Dec). Subjects:
   - False positives: "Chennai" -> CHENNPETRO, "BSE Sensex" / "NSE, BSE" -> BSE, "Kalyan Krishnamurthy" -> Kalyan Jewellers, Bangladesh "ACC" -> ACC.
   - Misses: "Jio" -> Reliance, "DEE Fabricom" -> DEE Development, "Zydus'" possessive, "Quality Power" short name, "KCP", URL-style titles ("Tata+likely+...").
   - Events: "$800m BrahMos deal" / "Acquires Palantir's Maven in $300m deal" read as m&a (they are orders); plain regulator or government items (TRAI, GST rules, SEBI code, Centre okays, Moody's on debt); "commits ₹X cr for capacity"; "Approves results"; "targets 200 metro cars".
