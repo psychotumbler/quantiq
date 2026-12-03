@@ -12,6 +12,7 @@
  */
 
 import { after, connection } from "next/server";
+import { cacheLife } from "next/cache";
 import type { APIResponse } from "@/types/stock";
 import { getProvider, isSampleData } from "@/services";
 import { getMarketCapsUsdMillions, getPriceHistory } from "@/services/yahooFinance";
@@ -75,6 +76,29 @@ async function run(depth: "core" | "full"): Promise<IntelRouteData> {
   };
 }
 
+/**
+ * The sweep, kept in the platform's shared cache so a cold serverless instance
+ * does not pay ~10-17 s for it. Refreshed in the background after 10 min;
+ * only after 2 h without any request does a caller wait for a new sweep.
+ * An empty sweep throws, so a failed download is never cached.
+ */
+async function sharedSweep(depth: "core" | "full"): Promise<IntelRouteData> {
+  "use cache: remote";
+  cacheLife({ stale: 300, revalidate: 600, expire: 7200 });
+  const data = await run(depth);
+  if (data.stats.uniqueHeadlines === 0) throw new EmptySweep(data);
+  return data;
+}
+
+class EmptySweep extends Error {
+  constructor(readonly data: IntelRouteData) { super("Empty sweep (feeds unreachable)."); }
+}
+
+/** Shared cache first; an empty sweep is returned as-is (not cached), and a cache failure falls back to a direct sweep. */
+function sweepVia(depth: "core" | "full"): Promise<IntelRouteData> {
+  return sharedSweep(depth).catch((e) => (e instanceof EmptySweep ? e.data : run(depth)));
+}
+
 export async function GET(request: Request): Promise<Response> {
   await connection();
   const timestamp = new Date().toISOString();
@@ -104,7 +128,7 @@ export async function GET(request: Request): Promise<Response> {
     if (!fresh && expired && lastGood && lastGood.depth === depth && Date.now() - lastGood.at < STALE_MS) {
       if (!refreshing) {
         refreshing = true;
-        const next = { at: Date.now(), depth, value: run(depth) };
+        const next = { at: Date.now(), depth, value: sweepVia(depth) };
         cached = next;
         after(async () => {
           try {
@@ -123,7 +147,9 @@ export async function GET(request: Request): Promise<Response> {
     }
 
     if (fresh || expired) {
-      cached = { at: Date.now(), depth, value: run(depth) };
+      // Normal calls go through the shared cache; ?fresh=1 forces a new sweep.
+      const value = fresh ? run(depth) : sweepVia(depth);
+      cached = { at: Date.now(), depth, value };
     }
 
     const data = await cached!.value;

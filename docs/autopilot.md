@@ -104,6 +104,7 @@ Also run `backfill part=timing`: /api/intel's first call should no longer take a
 - [x] **T19. Mobile layout check (390 px wide).** He uses the app on his phone. Screenshot Markets, Analyze, Intel and Algo at phone width on sample data, and fix overflow or cramped elements.
 - [x] **T20. Amount misses:** list every amount mismatch on the four eval sets plus heldout3. Fix generalisable patterns (lakh, bn, ranges) and check old vs new on the archive.
 - [x] **T21. Speed:** time the live APIs (/api/stock for an NSE stock, /api/intel, /api/algo, /api/market) cold and warm from a GitHub runner. If any page takes more than about 5 s warm, find the slow step and cache or parallelise it.
+- [~] **T22. Intel cold start, take 2.** The 3 Dec 18:29 IST timing run still showed /api/intel at 17.0 s on the first call (then 0.2 s): the in-memory cache from T21 dies with each cold serverless instance. Fix: the sweep now goes through Next's shared remote cache (`'use cache: remote'`, revalidate 10 min in the background, expire 2 h); empty sweeps are not cached, and a cache failure falls back to a direct sweep. Verify with `backfill part=timing` at least 15 min after deploy.
 - [ ] **T13. heldout4 (not before Sun 6 Dec):** a fresh blind sample from news published after 4 Dec. Label blind, commit, then measure once, untouched, after all of this week's tuning.
 - [ ] **Z. Summary for his return** (Mon 7 Dec evening, or whenever the stop
   date hits): what changed, what was measured, what is parked. Send it in
