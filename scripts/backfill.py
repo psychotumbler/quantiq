@@ -546,6 +546,21 @@ def nseindustry(out):
     print("wrote", len(result), "classifications;", miss, "missing")
 
 
+def ydebug(base):
+    """What Yahoo returns for a few symbols (through Vercel): which series exist and their latest points."""
+    syms = os.environ.get("NSEFIN_SYMBOLS") or "TCS.NS,LT.NS"
+    body = get(f"{base}/api/audit?kind=history&symbols={syms}")
+    d = (json.loads(body) if body else {}).get("data", {}).get("history", {})
+    for sym, v in d.items():
+        bars = v.get("bars") or []
+        print(sym, "bars", len(bars), "last", bars[-1] if bars else None)
+        ser = v.get("series") or {}
+        print("  currencies:", v.get("currencies"))
+        for k in sorted(ser):
+            pts = ser[k]
+            print("  ", k, len(pts), pts[-1] if pts else None)
+
+
 def algocheck(base):
     """The factor-portfolio bot as the live API runs it."""
     payload = json.dumps({"bots": [{"id": "chk", "name": "check", "strategy": "factor-vm", "symbols": [],
@@ -636,6 +651,8 @@ if __name__ == "__main__":
         prices(a.out, a.range)
     elif part == "apicheck":
         apicheck()
+    elif part == "ydebug":
+        ydebug(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "nseindustry":
         nseindustry(a.out)
     elif part == "nsefin":
