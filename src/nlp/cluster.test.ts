@@ -92,3 +92,25 @@ describe("opinion pieces (T4, 3 Dec 2026)", () => {
   });
 });
 
+
+describe("stories with no listed company (4 Dec 2026)", () => {
+  it("merges one unlisted deal reported many ways", () => {
+    const b = [
+      u("UAE moves closer to $800 million deal for India's BrahMos supersonic missiles", "A"),
+      u("India nears $800 million BrahMos missile deal with UAE, its biggest export order yet", "B"),
+      u("UAE in Talks to Buy 5 BrahMos Missile Systems From India in $800 Million Deal", "C"),
+    ];
+    expect(b.every((a) => !a.primary.length)).toBe(true);
+    expect(clusterStories(b).stories).toHaveLength(1);
+  });
+  it("keeps apart same-amount stories about different firms", () => {
+    const s = [u("Sharp India wins Rs 9.84 crore order from Swarna Bharat Services"), u("Smaart Tech Services Wins ₹9.84 Crore Domestic Supply Order")];
+    expect(clusterStories(s).stories).toHaveLength(2);
+    const t = [u("Kapiva Expands Omnichannel Presence, Targets Rs 1,000 Cr Revenue"), u("Technosport targets ₹1,000 crore revenue in FY27, plans 130 exclusive stores")];
+    expect(clusterStories(t).stories).toHaveLength(2);
+  });
+  it("keeps apart template headlines about different IPOs", () => {
+    const i = [u("Airpro Technology IPO Date, Price Band, Issue Size"), u("Monomark Engineering IPO Date, Price Band, Issue Size")];
+    expect(clusterStories(i).stories).toHaveLength(2);
+  });
+});

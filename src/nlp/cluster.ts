@@ -94,6 +94,44 @@ export function sameStory(a: ArticleUnderstanding, b: ArticleUnderstanding): boo
   return sim >= 0.2;
 }
 
+/** Words too common in deal headlines to tie two stories together. */
+const GENERIC_DEAL_WORDS = new Set(("deal deals million billion lakh trillion talks eyes buy buys sell sells " +
+  "worth value valued order orders contract contracts plans plan signs sign set biggest record big boost " +
+  "report reports could may will nears near closer close advanced move moves files filed ipo " +
+  "wins win won bags bagged secures secured receives received gets got lands landed awarded award " +
+  "raises raised raise invest invests investment funding round fund stake acquire acquires " +
+  "issue date price band lot size subscription status day review details financials risks check times " +
+  "key dates opens open subscribed allotment gmp listing targets target revenue sales profit crore fy27 fy26 fy28").split(" "));
+
+/** Distinctive words: the ones that name who and what, not the template around them. */
+function distinctive(title: string): Set<string> {
+  return new Set([...words(title)].filter((w) => !GENERIC_DEAL_WORDS.has(w)));
+}
+
+/**
+ * Two stories with no listed company ("UAE eyes $800 million BrahMos deal",
+ * "Mahavitaran files for IPO"): there is no shared company to anchor them,
+ * so ask for more: the same amount (within 5%) and two distinctive shared
+ * words, or near-identical wording. Exported for tests.
+ */
+export function sameLooseStory(a: ArticleUnderstanding, b: ArticleUnderstanding): boolean {
+  if (a.isRoundup || b.isRoundup || a.primary.length || b.primary.length) return false;
+  const ta = time(a), tb = time(b);
+  if (ta !== null && tb !== null && Math.abs(ta - tb) > WINDOW_MS) return false;
+  const da = distinctive(a.title), db = distinctive(b.title);
+  let shared = 0;
+  for (const w of da) if (db.has(w)) shared += 1;
+  // Template headlines ("X IPO Subscription Status Day 1") differ in the name,
+  // which leads the headline: ask for the same leading distinctive word.
+  const lead = (t: string) => [...words(t)].find((w) => !GENERIC_DEAL_WORDS.has(w)) ?? "";
+  const xa = amountOf(a), xb = amountOf(b);
+  if (xa !== null && xb !== null) {
+    if (xa / xb < 0.95 || xa / xb > 1.05) return false;
+    return shared >= 2;
+  }
+  return shared >= 2 && lead(a.title) === lead(b.title) && jaccard(da, db) >= 0.5;
+}
+
 /**
  * Merge same-story articles. Input should already be sorted best-first; the
  * first article of each story is kept as its representative.
@@ -111,9 +149,13 @@ export function clusterStories(articles: ArticleUnderstanding[]): {
 
   // Opinion pieces ("should you buy?") join a story but never lead it.
   const ordered = [...articles.filter((a) => !a.isOpinion), ...articles.filter((a) => a.isOpinion)];
+  // Company-less articles already placed, matched by sameLooseStory.
+  const loose: { m: ArticleUnderstanding; home: ArticleUnderstanding }[] = [];
   for (const a of ordered) {
     let home: ArticleUnderstanding | undefined;
-    if (!a.isRoundup) {
+    if (!a.isRoundup && !a.primary.length) {
+      home = loose.find((c) => sameLooseStory(c.m, a))?.home;
+    } else if (!a.isRoundup) {
       outer: for (const p of a.primary) {
         for (const c of bySymbol.get(p.symbol) ?? []) {
           if (sameStory(c.m, a)) { home = c.home; break outer; }
@@ -122,6 +164,7 @@ export function clusterStories(articles: ArticleUnderstanding[]): {
     }
     if (home) members.get(home)!.push(a);
     else { home = a; stories.push(a); members.set(a, [a]); }
+    if (!a.isRoundup && !a.primary.length) loose.push({ m: a, home });
     for (const p of a.primary) {
       const list = bySymbol.get(p.symbol) ?? [];
       list.push({ m: a, home });
