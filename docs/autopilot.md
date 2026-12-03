@@ -299,4 +299,6 @@ Append one dated line under "Ops log". Done for: 3 Dec.
 
 ### T17 - done 3 Dec
 - .github/workflows/ci.yml runs the typecheck and vitest on every push to main and on pull requests.
+- `next typegen` runs first, so route types exist.
+- It is green on main: 326 tests passed.
 
