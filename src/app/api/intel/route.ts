@@ -43,7 +43,10 @@ let lastGood: { at: number; depth: string; data: IntelRouteData } | null = null;
 let refreshing = false;
 const STALE_MS = 60 * 60 * 1000;
 /** Let Vercel's CDN answer repeat requests, so a cold instance rarely pays for a sweep. */
-const CDN_CACHE = { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900" };
+// The CDN answers every visitor at once (even after a quiet night) and refreshes behind them;
+// the Intel header shows the sweep's age, so an older sweep is never passed off as live.
+// (The remote "use cache" layer misses silently on Vercel: measured 3 Dec, x-intel-source.)
+const CDN_CACHE = { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400" };
 function headersFor(source: string, cdn: boolean): Record<string, string> {
   const h: Record<string, string> = { "x-intel-source": `${source}; sweeps-here=${sweepsHere}${lastCacheError ? `; cache-error=${lastCacheError.replace(/[^\x20-\x7e]/g, "?")}` : ""}` };
   return cdn ? { ...h, ...CDN_CACHE } : h;
