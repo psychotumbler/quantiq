@@ -199,7 +199,15 @@ export default function Home() {
       <footer className="border-t border-gray-900 px-4 py-6 text-center text-xs text-gray-600">
         For education and research. Scores, valuations and backtests are model outputs built on
         stated assumptions, not investment advice. Data: Finnhub, Yahoo Finance chart feed,
-        FRED, public news RSS.
+        FRED, public news RSS.{" "}
+        <a
+          href="https://github.com/psychotumbler/quantiq/blob/main/docs/VALIDATION.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gray-400 underline underline-offset-2 hover:text-emerald-400"
+        >
+          How accurate is it? Every measured result
+        </a>
       </footer>
     </div>
   );
