@@ -20,7 +20,10 @@ cd "$tmp"
 git init -q -b intel-live
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add intel.json
+# Like the data branch: tell Vercel not to build this branch (it holds only
+# data, so a preview build fails and emails the owner on every publish).
+printf '{\n  "git": { "deploymentEnabled": false }\n}\n' > vercel.json
+git add intel.json vercel.json
 git commit -q -m "intel: precomputed sweep $(date -u +%Y-%m-%dT%H:%MZ)"
 git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" intel-live
 echo "published intel-live"
