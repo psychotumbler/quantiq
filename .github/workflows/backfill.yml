@@ -43,7 +43,14 @@ jobs:
           git fetch --depth=1 origin data
           git worktree add databranch origin/data
           cd databranch && git checkout -q -B data
+      - name: Publish the precomputed Intel sweep (part=publishintel)
+        if: env.PART == 'publishintel'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_URL: https://quantiq-kappa.vercel.app
+        run: bash scripts/publish_intel.sh
       - name: Backfill
+        if: env.PART != 'publishintel'
         run: python3 scripts/backfill.py --out databranch --weeks "${{ github.event.inputs.weeks }}"
       - name: Commit
         if: always()

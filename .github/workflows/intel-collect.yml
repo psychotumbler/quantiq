@@ -45,6 +45,7 @@ jobs:
       KIND: ${{ github.event.inputs.kind || 'collect' }}
       SEED: ${{ github.event.inputs.seed || '20261126' }}
       BASE_URL: https://quantiq-kappa.vercel.app
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,6 +86,10 @@ jobs:
                 for t in 1 2 3; do git pull -q --rebase origin data && git push -q origin data && break; sleep 5; done
               fi
             )
+            # Precompute the Intel page: ask the live site for a fresh sweep and
+            # keep it on the orphan branch intel-live (force-pushed, so one
+            # commit and no history), which /api/intel reads first.
+            if [ "$KIND" = "collect" ]; then bash scripts/publish_intel.sh || echo "publish pass $i failed"; fi
             [ "$i" -lt "$passes" ] && sleep 1800
           done
           echo "done after $passes pass(es)"

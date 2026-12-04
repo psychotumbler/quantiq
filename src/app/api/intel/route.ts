@@ -21,6 +21,7 @@ import { gatherInputs } from "@/nlp/inputs";
 import { sweep, rollupByCompany, rollupBySector, type SweepStats } from "@/nlp/pipeline";
 import { CORE_FEEDS, SECTOR_FEEDS, feedStats } from "@/nlp/sources";
 import type { ArticleUnderstanding } from "@/nlp/understand";
+import { loadPrecomputed } from "@/nlp/precomputed";
 
 // A full sweep needs more than the default serverless budget.
 export const maxDuration = 60;
@@ -54,6 +55,19 @@ function headersFor(source: string, cdn: boolean): Record<string, string> {
 
 /** Diagnostics for the x-intel-source header: how many sweeps this instance has run. */
 let sweepsHere = 0;
+
+/** Where the last sweep this instance served came from (x-intel-source). */
+let lastOrigin: "precomputed" | "sweep" = "sweep";
+
+/** The precomputed copy when it is recent (full depth only), else a live sweep. */
+async function precomputedOrRun(depth: "core" | "full"): Promise<IntelRouteData> {
+  if (depth === "full") {
+    const pre = await loadPrecomputed<IntelRouteData>();
+    if (pre) { lastOrigin = "precomputed"; return pre; }
+  }
+  lastOrigin = "sweep";
+  return run(depth);
+}
 
 async function run(depth: "core" | "full"): Promise<IntelRouteData> {
   sweepsHere += 1;
@@ -116,7 +130,7 @@ export async function GET(request: Request): Promise<Response> {
     if (!fresh && expired && lastGood && lastGood.depth === depth && Date.now() - lastGood.at < STALE_MS) {
       if (!refreshing) {
         refreshing = true;
-        const next = { at: Date.now(), depth, value: run(depth) };
+        const next = { at: Date.now(), depth, value: precomputedOrRun(depth) };
         cached = next;
         after(async () => {
           try {
@@ -134,12 +148,12 @@ export async function GET(request: Request): Promise<Response> {
         { headers: headersFor("memory-stale", true) });
     }
 
-    const source = fresh ? "fresh" : expired ? "sweep" : "memory";
     if (fresh || expired) {
-      cached = { at: Date.now(), depth, value: run(depth) };
+      cached = { at: Date.now(), depth, value: fresh ? run(depth) : precomputedOrRun(depth) };
     }
 
     const data = await cached!.value;
+    const source = fresh ? "fresh" : expired ? lastOrigin : "memory";
     // An empty sweep is a failed download, not a quiet news day: retry next call.
     if (data.stats.uniqueHeadlines === 0) cached = null;
     else lastGood = { at: Date.now(), depth, data };
