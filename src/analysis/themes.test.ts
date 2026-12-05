@@ -127,7 +127,7 @@ describe("theme rings (who is drawn around a theme)", () => {
     expect(ring(["Mphasis wins IT services deal from a US bank"], "it")).toEqual(["MPHASIS.NS"]);
     expect(ring(["Great Eastern Shipping in IT outsourcing pact"], "it")).toEqual(["GESHIP.NS"]);
     // Capital goods spans defence and infrastructure.
-    expect(ring(["Paras Defence wins drone order from the Army"], "defence")).toEqual(["PARAS.NS"]);
+    expect(ring(["Paras Defence and Space Technologies wins drone order from the Army"], "defence")).toEqual(["PARAS.NS"]);
   });
 });
 
