@@ -329,7 +329,10 @@ function demotionFor(title: string, span: [number, number], company: NamedCompan
   // "Former Delhivery CFO Ajith Pai joins Modern Kitchens": a person's old employer.
   if (/\b(former|erstwhile|ex-)\s*$/i.test(before) && /^\s*(?:['’]s\s+)?(CEO|CFO|COO|CTO|MD|chairman|chairperson|executive|director|president|head|chief|boss)\b/i.test(after)) return "context";
   // "Anupam Mittal, Goldman Sachs-backed Travelstack Tech IPO": the backers, not the issuer.
-  if (/^(?:\s*(?:,|and|&)?\s*[A-Z][\w.'’&]*)*-backed\b/.test(after)) return "context";
+  // Written so each name has exactly one way to match: the first version let
+  // "\s*" and the separator both be empty, so an ALL-CAPS run split at every
+  // capital and backtracked exponentially (it hung the live sweep, 5 Dec).
+  if (/^(?:(?:\s*,\s*|\s+(?:and|&)\s+|\s+)?[A-Z][\w.'’&]*(?:(?:\s*,\s*|\s+(?:and|&)\s+|\s+)[A-Z][\w.'’&]*)*)?-backed\b/.test(after.slice(0, 160))) return "context";
   // "Halliburton (HAL) stock slides": a ticker in brackets after another firm's name.
   if (/\(\s*$/.test(before) && /^\s*\)/.test(after)) {
     const prev = /([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,3})\s*\(\s*$/.exec(before);

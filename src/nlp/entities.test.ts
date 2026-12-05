@@ -97,3 +97,20 @@ describe("heldout4 misses (5 Dec 2026)", () => {
     ["Zetwerk to acquire OGOEnergy India for Rs 8 crore", "ZETWERK.NS"],
   ])("finds the company: %s", (t, sym) => expect(primary(t)).toContain(sym));
 });
+
+// On 5 Dec 2026 one ALL-CAPS headline made the "-backed" pattern backtrack
+// exponentially and every live sweep ran past Vercel's 60 s limit.
+describe("ALL-CAPS text stays fast", () => {
+  it.each([
+    "EMS LIMITED RECEIVES LETTER OF INTENT FOR CONSTRUCTION OF ROADS IN MAHARASHTRA STATE HIGHWAY PROJECT WORTH RS 450 CRORE",
+    "TATA MOTORS AND RELIANCE INDUSTRIES AND INFOSYS AND WIPRO AND HDFC BANK SIGN MOU WITH NHAI FOR EV CHARGING ON NATIONAL HIGHWAYS",
+    "GOLDMAN SACHS, TIGER GLOBAL AND SEQUOIA BACKED STARTUP ACQUIRES STAKE IN LISTED COMPANY FROM PROMOTERS AT PREMIUM",
+  ])("%s", (t) => {
+    const started = performance.now();
+    resolveEntities(t, `${t}. ${t}`, index);
+    expect(performance.now() - started).toBeLessThan(250);
+  });
+  it("still reads the backers as context", () => {
+    expect(primary("Tiger Global and Goldman Sachs-backed startup raises funds")).not.toContain("GS");
+  });
+});
