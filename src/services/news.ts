@@ -12,6 +12,7 @@
 import axios from "axios";
 import type { SentimentData, SentimentHeadline } from "@/types/stock";
 import { scoreHeadline, summariseSentiment } from "@/analysis/sentiment";
+import { ALIASES_FOR_NLP } from "@/analysis/themes";
 
 function decode(text: string): string {
   return text
@@ -127,6 +128,29 @@ export function searchableName(name: string): string {
     .trim();
 }
 
+const escapeRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Does a headline name this company? Searches by name return loosely related
+ * stories (5 Dec 2026 sweep of the bots' picks: a horoscope for Venus Remedies,
+ * gold prices for Karnataka Bank, another auto-parts maker for Jay Bharat
+ * Maruti). A headline counts if it has the ticker in capitals, a known alias,
+ * the full name, or the name's first two words ("Jay Bharat", "Nitin Spinners").
+ */
+export function mentionsCompany(title: string, symbol: string, name: string): boolean {
+  const root = symbol.replace(/\..*$/, "");
+  if (root.length >= 3 && new RegExp(`(^|[^A-Za-z0-9])${escapeRe(root)}([^A-Za-z0-9]|$)`).test(title)) return true;
+  const keys: string[] = [];
+  for (const a of ALIASES_FOR_NLP[symbol] ?? []) {
+    if (a.startsWith("re:")) { if (new RegExp(a.slice(3), "i").test(title)) return true; }
+    else keys.push(a);
+  }
+  const clean = searchableName(name.replace(/\([^)]*\)/g, " ")).replace(/^the\s+/i, "");
+  const words = clean.split(" ").filter(Boolean);
+  if (words.length) keys.push(clean, words.slice(0, 2).join(" "));
+  return keys.some((k) => k.length >= 3 && new RegExp(`\\b${escapeRe(k)}\\b`, "i").test(title));
+}
+
 export function googleFeed(query: string, india: boolean): string {
   const locale = india ? "hl=en-IN&gl=IN&ceid=IN:en" : "hl=en-US&gl=US&ceid=US:en";
   return `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${locale}`;
@@ -151,12 +175,16 @@ export async function getNews(symbol: string, name = ""): Promise<SentimentData>
       "Yahoo Finance",
     );
     source = "Yahoo Finance RSS";
+    // Indian listings: keep only headlines that name the company (see mentionsCompany).
+    const relevant = (list: SentimentHeadline[]) =>
+      india && name ? list.filter((h) => mentionsCompany(h.title, symbol, name)) : list;
+    headlines = relevant(headlines);
     if (headlines.length === 0) {
       // No quotes and no legal suffix: an exact-phrase search for
       // "Reliance Industries Limited" matched nothing.
       const subject = searchableName(name) || symbol.replace(/\..*$/, "");
       const query = `${subject} ${india ? "share" : "stock"} when:14d`;
-      headlines = await fetchFeed(googleFeed(query, india), "Google News");
+      headlines = relevant(await fetchFeed(googleFeed(query, india), "Google News"));
       source = "Google News RSS";
     }
   } else {

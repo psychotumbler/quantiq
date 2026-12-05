@@ -64,6 +64,12 @@ describe("NSE parsers", () => {
     expect(filings.filter((f) => MATERIAL_FILING.test(f.category)).map((f) => f.symbol)).toEqual(["LT.NS"]);
   });
 
+  it("fills NSE's blank in 'Voting results of undefined held on'", () => {
+    const [f] = parseFilings([{ symbol: "NITINSPIN", sm_name: "Nitin Spinners Limited", desc: "Shareholders meeting",
+      attchmntText: "Voting results of undefined held on September 21, 2026", attchmntFile: "https://a/b.pdf", an_dt: "21-Sep-2026 18:00:00" }]);
+    expect(f.text).toBe("Voting results of the meeting held on September 21, 2026");
+  });
+
   it("reads the full equity list", () => {
     const list = parseAllListed("SYMBOL,NAME OF COMPANY, SERIES\n20MICRONS,20 Microns Limited,EQ\nM&M,Mahindra & Mahindra Limited,EQ\n");
     expect(list.map((c) => c.symbol)).toEqual(["20MICRONS.NS", "M&M.NS"]);

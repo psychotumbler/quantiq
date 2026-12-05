@@ -263,6 +263,9 @@ export function parseFilings(body: Json): Filing[] {
       // "X Limited has informed the Exchange about …" → keep the substance.
       const text = String(r?.attchmntText ?? "")
         .replace(/^.*?has informed the exchange (?:about|regarding|that)\s*/i, "")
+        // NSE's own template sometimes leaves a blank: "Voting results of undefined held on …".
+        .replace(/\bof undefined (held|dated)\b/gi, "of the meeting $1")
+        .replace(/\bundefined\b/g, "")
         .replace(/\s+/g, " ")
         .trim();
       return {
