@@ -512,7 +512,7 @@ export function NexusView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
         if (body.success) setData(body.data);
         else setError(body.error);
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setError("Could not reach the News Nexus API.");
+        if ((e as Error).name !== "AbortError") setError("Could not load the news themes. Try again in a minute.");
       }
     })();
     return () => controller.abort();

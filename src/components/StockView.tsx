@@ -186,7 +186,7 @@ export function StockView({ initialSymbol = "" }: { initialSymbol?: string }) {
       if (requestId !== requestIdRef.current) return;
       setData(null);
       setError(
-        "Could not reach the analysis API. Check that the dev server is running.",
+        "Could not load this analysis. Check your connection and try again in a minute.",
       );
     } finally {
       if (requestId === requestIdRef.current) setLoading(false);

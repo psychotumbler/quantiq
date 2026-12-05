@@ -275,7 +275,7 @@ export function BacktestCard({ symbol }: { symbol: string }) {
     } catch {
       setState({
         status: "error",
-        message: "Could not reach the backtest API.",
+        message: "Could not run the backtest. Try again in a minute.",
       });
     }
   }

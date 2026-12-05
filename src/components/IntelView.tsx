@@ -228,7 +228,7 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
         if (body.success) { setData(body.data); setError(null); }
         else setError(body.error);
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setError("Could not reach the intelligence API.");
+        if ((e as Error).name !== "AbortError") setError("Could not load the news ranking. Check your connection and try again in a minute.");
       } finally { setLoading(false); }
     })();
     return () => controller.abort();

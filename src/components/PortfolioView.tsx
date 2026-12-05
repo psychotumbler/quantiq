@@ -69,7 +69,7 @@ export function PortfolioView({ onAnalyze }: { onAnalyze: (symbol: string) => vo
           setError(null);
         } else setError(body.error);
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setError("Could not reach the portfolio API.");
+        if ((e as Error).name !== "AbortError") setError("Could not analyse the portfolio. Try again in a minute.");
       } finally {
         setLoading(false);
       }

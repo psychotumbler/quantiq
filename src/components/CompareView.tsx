@@ -78,7 +78,7 @@ export function CompareView({
         if (body.success) { setData(body.data); setError(null); }
         else setError(body.error);
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setError("Could not reach the compare API.");
+        if ((e as Error).name !== "AbortError") setError("Could not load the comparison. Try again in a minute.");
       } finally {
         setLoading(false);
       }

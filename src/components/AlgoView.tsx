@@ -554,7 +554,7 @@ export function AlgoView({ onAnalyze }: { onAnalyze: (symbol: string) => void })
         if (body.success) { setData(body.data); setError(null); }
         else setError(body.error);
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setError("Could not reach the algo API.");
+        if ((e as Error).name !== "AbortError") setError("Could not load the bots' records. Try again in a minute.");
       } finally {
         setLoading(false);
         firstLoad.current = false;
