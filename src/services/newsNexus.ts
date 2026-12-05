@@ -83,6 +83,9 @@ function normaliseTitle(title: string): string {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 80);
 }
 
+/** A headline naming more companies than this is a list; it adds nobody to a ring. */
+const MAX_RING_LIST = 4;
+
 /** The whole pipeline after download. Pure; exported for tests. */
 export function buildNexus(
   raw: RichHeadline[],
@@ -148,7 +151,19 @@ export function buildNexus(
 
   const themes: NexusTheme[] = THEMES.map((def) => {
     const own = headlines.filter((h) => h.themes.includes(def.id));
-    const mentioned = [...new Set(own.flatMap((h) => h.companies))]
+    const curated = new Set([...def.exposure, ...def.chain.flatMap((link) => link.examples)]);
+    // Who goes in the theme's ring (5 Dec 2026: Aryaveer's screenshot showed
+    // Coal India, ONGC and Vedanta around "IT services" from a dividend-yield
+    // list, and Walmart under banking). A list of more than 4 companies adds
+    // nobody; a company whose industry belongs to another theme needs to be on
+    // this theme's curated list. Policy & macro takes anyone.
+    const fits = (symbol: string) => {
+      if (def.id === "macro" || curated.has(symbol)) return true;
+      const home = themeForIndustry(bySymbol.get(symbol)?.industry ?? "");
+      return home === null || home === def.id;
+    };
+    const mentioned = [...new Set(own.filter((h) => h.companies.length <= MAX_RING_LIST).flatMap((h) => h.companies))]
+      .filter(fits)
       .map((symbol) => toCompany(symbol, own))
       .filter((c): c is NexusCompany => c !== null)
       .sort((a, b) => b.mentions - a.mentions)

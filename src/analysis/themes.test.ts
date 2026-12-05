@@ -99,6 +99,35 @@ describe("nexus pipeline", () => {
   });
 });
 
+describe("theme rings (who is drawn around a theme)", () => {
+  const h = { url: "https://x", source: "A", publishedAt: "", sentiment: null, summary: "" };
+  const uni: NamedCompany[] = [
+    { symbol: "INFY.NS", name: "Infosys Ltd.", industry: "Information Technology", market: "IN" },
+    { symbol: "MPHASIS.NS", name: "Mphasis Ltd.", industry: "Information Technology", market: "IN" },
+    { symbol: "COALINDIA.NS", name: "Coal India Ltd.", industry: "Oil Gas & Consumable Fuels", market: "IN" },
+    { symbol: "ONGC.NS", name: "Oil & Natural Gas Corporation Ltd.", industry: "Oil Gas & Consumable Fuels", market: "IN" },
+    { symbol: "VEDL.NS", name: "Vedanta Ltd.", industry: "Metals & Mining", market: "IN" },
+    { symbol: "ITC.NS", name: "ITC Ltd.", industry: "Fast Moving Consumer Goods", market: "IN" },
+    { symbol: "HCLTECH.NS", name: "HCL Technologies Ltd.", industry: "Information Technology", market: "IN" },
+    { symbol: "GESHIP.NS", name: "Great Eastern Shipping Company Ltd.", industry: "Services", market: "IN" },
+  ];
+  const ring = (titles: string[], id: string) =>
+    buildNexus(titles.map((title) => ({ ...h, title })), uni).themes.find((t) => t.id === id)?.companies.map((c) => c.symbol) ?? [];
+
+  it("a list of more than 4 companies adds nobody", () => {
+    expect(ring(["IT stocks: 10 dividend picks led by ONGC, Coal India, Vedanta, ITC, HCL Technologies and Infosys"], "it")).toEqual([]);
+  });
+  it("a company from another theme's industry stays out unless curated", () => {
+    // Coal India is on the metals list, not the IT list; Infosys is IT by industry.
+    expect(ring(["Coal India and Infosys among IT and PSU stocks with high dividend yield"], "it")).toEqual(["INFY.NS"]);
+    expect(ring(["Coal India and Infosys among IT and PSU stocks with high dividend yield"], "it")).not.toContain("COALINDIA.NS");
+  });
+  it("own-industry and unmapped-industry companies are kept", () => {
+    expect(ring(["Mphasis wins IT services deal from a US bank"], "it")).toEqual(["MPHASIS.NS"]);
+    expect(ring(["Great Eastern Shipping in IT outsourcing pact"], "it")).toEqual(["GESHIP.NS"]);
+  });
+});
+
 describe("supporting parsers", () => {
   it("keeps an RSS summary and strips a title-echo", () => {
     const xml = `<rss><channel><item><title>NTPC wins solar bid</title><link>https://e.com/a</link><description>&lt;p&gt;State utility NTPC won a 1,200 MW auction.&lt;/p&gt;</description></item></channel></rss>`;
