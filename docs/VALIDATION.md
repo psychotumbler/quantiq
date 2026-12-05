@@ -88,6 +88,22 @@ The fundamentals in the app are the companies' own NSE filings, reconciled again
 (2,278 companies). After Yahoo stopped publishing market cap and share counts (1 and 3 Dec
 2026), the app switched to NSE share counts.
 
+**Stock page valuation inputs (5 Dec 2026).** A sweep of 43 stocks (`backfill part=stocksweep`)
+checked every page for missing or implausible numbers. What the page now does:
+
+| Input | Method |
+|---|---|
+| Beta | The data source's beta if it has one. Otherwise, for NSE stocks: 2 years of weekly returns against the Nifty 50 (at least 52 weeks needed), with a note saying so |
+| P/E | A P/E below 3 is shown but kept out of the score and factor profile, with a note (usually a one-off gain, e.g. TMPV at 1.2 after its demerger) |
+| DCF growth | 5 years at the historical FCF growth (else revenue growth, else 5%), clamped to 0–15% |
+| DCF discount rate | WACC: CAPM cost of equity (risk-free + beta × 5%), debt at risk-free + 1.5% after tax, clamped to 6–15% |
+| DCF terminal growth | Risk-free rate minus 2 points, clamped to 2–5% (about 4.8% in INR, 2% in USD), so growth and discount rate are in the same currency |
+| DCF output | Not shown when net debt exceeds the value of the cash flows; a caution note when the value is more than 75% below or 300% above the price |
+
+After the fixes every Indian stock in the sweep has a beta and none has a negative DCF. Three
+(LT, BEL, NYKAA) still sit far below price; their pages carry the caution note. A DCF on five
+years of history is a rough sense-check, not a price target.
+
 ## 4. The stock score (factor profile)
 
 ### 4a. Old composite score
