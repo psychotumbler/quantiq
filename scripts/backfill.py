@@ -653,6 +653,9 @@ def stocksweep(base):
         print(f"SW {sym:14s} {dt_:5.1f}s price {price} pe {pe and round(pe, 1)} score {num(comp.get('totalScore'))} {comp.get('signal')} factors {len(pcts)} "
               f"dcf {round(iv, 1) if iv else None} beta {beta} news {len(d.get('news') or [])} notes {len(d.get('notes') or [])} "
               f"class {(d.get('classification') or {}).get('sector')} | FLAGS {flags}")
+        if pick:
+            for h in ((d.get("news") or {}).get("headlines") or [])[:6]:
+                print(f"   news {sym}: {h.get('title', '')[:110]}")
         if sym in ("RELIANCE.NS", "TMPV.NS", "AAPL"):
             print("   risk:", json.dumps(risk)[:300]); print("   fundamentals:", json.dumps(f)[:500]); print("   dcf:", json.dumps({k: v for k, v in dcf.items() if k != "projectedFCF"}))
 
