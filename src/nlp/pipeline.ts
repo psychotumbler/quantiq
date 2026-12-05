@@ -26,6 +26,7 @@ import { ALL_FEEDS, type FeedSource } from "@/nlp/sources";
 import { buildIndex, type EntityIndex } from "@/nlp/entities";
 import { understand, type ArticleInput, type ArticleUnderstanding, type UnderstandContext } from "@/nlp/understand";
 import type { NamedCompany } from "@/analysis/themes";
+import { withDeadline } from "@/lib/deadline";
 
 /** Older than this, a story is history, not news, and is not ranked at all. */
 export const MAX_AGE_DAYS = 14;
@@ -48,6 +49,10 @@ export interface SweepStats {
   storiesMerged?: number;
   /** Top stories given a "has the market already moved?" check (intel route only). */
   pricedChecked?: number;
+  /** Milliseconds per step of the request (intel route only). */
+  stages?: Record<string, number>;
+  /** Steps that hit their wall clock and fell back (see lib/deadline). */
+  timedOut?: string[];
   elapsedMs: number;
   failures: { source: string; reason: string }[];
 }
@@ -73,9 +78,21 @@ export function dedupKey(title: string): string {
     .slice(0, 120);
 }
 
-async function fetchOne(feed: FeedSource): Promise<{ feed: FeedSource; items: RichHeadline[]; error?: string }> {
+/** Wall clock per feed; the HTTP client's own timeout is an idle timeout. */
+const FEED_DEADLINE_MS = 12_000;
+/** Wall clock for the market-cap lookup used to re-score the top stories. */
+const MARKET_CAP_DEADLINE_MS = 8_000;
+
+/** Wall clock for fetching all feeds: feeds still queued after it are skipped. */
+const FEEDS_PHASE_MS = 30_000;
+
+async function fetchOne(feed: FeedSource, endBy: number): Promise<{ feed: FeedSource; items: RichHeadline[]; error?: string }> {
+  const budget = Math.min(FEED_DEADLINE_MS, endBy - Date.now());
+  if (budget <= 0) return { feed, items: [], error: "skipped: feed time budget used up" };
   try {
-    const items = await fetchFeedRich(feed.url, feed.source);
+    let late = false;
+    const items = await withDeadline(fetchFeedRich(feed.url, feed.source), budget, [] as RichHeadline[], () => { late = true; });
+    if (late) return { feed, items: [], error: `no answer in ${Math.round(budget / 1000)}s` };
     return { feed, items };
   } catch (e) {
     return { feed, items: [], error: (e as Error).message?.slice(0, 80) ?? "failed" };
@@ -142,7 +159,8 @@ export async function sweep(opts: SweepOptions): Promise<SweepResult> {
   const started = Date.now();
   const feeds = opts.feeds ?? ALL_FEEDS;
 
-  const results = await pooled(feeds, opts.concurrency ?? 12, fetchOne);
+  const endBy = started + FEEDS_PHASE_MS;
+  const results = await pooled(feeds, opts.concurrency ?? 12, (f) => fetchOne(f, endBy));
 
   const failures: { source: string; reason: string }[] = [];
   const asOf = Date.now();
@@ -208,7 +226,7 @@ export async function sweep(opts: SweepOptions): Promise<SweepResult> {
       articles.slice(0, topN).flatMap((a) => a.primary.slice(0, 1).map((p) => p.symbol)),
     )];
     if (symbols.length) {
-      const caps = await opts.fetchMarketCaps(symbols).catch(() => new Map<string, number>());
+      const caps = await withDeadline(opts.fetchMarketCaps(symbols), MARKET_CAP_DEADLINE_MS, new Map<string, number>());
       if (caps.size) {
         const withCaps: UnderstandContext = { ...ctx, marketCaps: caps };
         for (let i = 0; i < Math.min(topN, articles.length); i += 1) {

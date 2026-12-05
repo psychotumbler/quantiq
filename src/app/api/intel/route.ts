@@ -22,6 +22,7 @@ import { sweep, rollupByCompany, rollupBySector, type SweepStats } from "@/nlp/p
 import { CORE_FEEDS, SECTOR_FEEDS, feedStats } from "@/nlp/sources";
 import type { ArticleUnderstanding } from "@/nlp/understand";
 import { loadPrecomputed } from "@/nlp/precomputed";
+import { StageClock, withDeadline } from "@/lib/deadline";
 
 // A full sweep needs more than the default serverless budget.
 export const maxDuration = 60;
@@ -73,7 +74,9 @@ async function run(depth: "core" | "full"): Promise<IntelRouteData> {
   sweepsHere += 1;
   const feeds = depth === "core" ? CORE_FEEDS : [...CORE_FEEDS, ...SECTOR_FEEDS];
 
+  const clock = new StageClock();
   const { universe, extra } = await gatherInputs();
+  clock.mark("inputs");
 
   const result = await sweep({
     feeds,
@@ -86,15 +89,19 @@ async function run(depth: "core" | "full"): Promise<IntelRouteData> {
 
   // Has the market already reacted? Only for the stories people will read;
   // a failure here must never cost the sweep.
+  clock.mark("sweep");
   const articles = result.articles.slice(0, 300);
-  const priced = await attachPriceChecks(articles, (s) => getPriceHistory(s, "3mo"), { top: 80, maxSymbols: 50 })
-    .catch(() => 0);
+  const priced = await withDeadline(
+    attachPriceChecks(articles, (s) => getPriceHistory(s, "3mo"), { top: 80, maxSymbols: 50 }),
+    10_000, 0, clock.timeout("priceChecks"),
+  );
+  clock.mark("priceChecks");
 
   return {
     articles,
     companies: rollupByCompany(result.articles),
     sectors: rollupBySector(result.articles),
-    stats: { ...result.stats, pricedChecked: priced },
+    stats: { ...result.stats, pricedChecked: priced, stages: clock.stages, timedOut: clock.timedOut },
     feeds: feedStats(),
     generatedAt: result.generatedAt,
     sampleData: false,

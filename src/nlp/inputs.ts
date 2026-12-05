@@ -5,6 +5,7 @@
  */
 
 import { getUniverse } from "@/services/universe";
+import { withDeadline } from "@/lib/deadline";
 import { getMarketFilings } from "@/services/nse";
 import { filingToHeadline } from "@/services/newsNexus";
 import type { NamedCompany } from "@/analysis/themes";
@@ -18,7 +19,8 @@ export interface SweepInputs {
 export async function gatherInputs(): Promise<SweepInputs> {
   const [listed, filings] = await Promise.all([
     getUniverse(),
-    getMarketFilings(5).catch(() => []),
+    // NSE is the slowest source; filings are a bonus, never worth the sweep.
+    withDeadline(getMarketFilings(5), 12_000, []),
   ]);
 
   // Filings name companies the downloaded equity lists can miss (new listings,

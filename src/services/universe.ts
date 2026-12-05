@@ -13,6 +13,7 @@
 
 import { getPublished } from "@/services/published";
 import axios from "axios";
+import { withDeadline } from "@/lib/deadline";
 import { splitCsvLine } from "@/lib/portfolioCsv";
 
 export interface ListedCompany {
@@ -140,6 +141,7 @@ const FALLBACK_LIST: ListedCompany[] = FALLBACK_IN.map(([symbol, name, industry]
 }));
 
 const TTL_MS = 24 * 60 * 60 * 1000;
+const UNIVERSE_DEADLINE_MS = 20_000;
 let cached: { at: number; value: Promise<ListedCompany[]> } | null = null;
 
 /** Indian constituents first, then the US name list. */
@@ -161,7 +163,7 @@ export function getUniverse(): Promise<ListedCompany[]> {
     }
   };
 
-  const value = (async () => {
+  const built = (async () => {
     const [nifty500Csv, allCsv, nseIndustries, smeFile] = await Promise.all([
       download(NIFTY500_URL),
       download(ALL_LISTED_URL),
@@ -196,6 +198,13 @@ export function getUniverse(): Promise<ListedCompany[]> {
       .map(([symbol, name]) => ({ symbol, name, industry: tags[symbol]?.[1] ?? "", market: "IN" as const, core: false, sme: true }));
     return [...core, ...tail, ...sme, ...US_LIST];
   })();
+  // A download that never finishes must not hold every later caller (the
+  // promise is cached): after the wall clock, use the built-in list and retry
+  // in ten minutes.
+  const value = withDeadline(built, UNIVERSE_DEADLINE_MS, [...FALLBACK_LIST, ...US_LIST], () => {
+    console.error("[universe] lists took too long; using the built-in fallback");
+    if (cached?.value === value) cached.at = Date.now() - TTL_MS + 10 * 60 * 1000;
+  });
 
   cached = { at: Date.now(), value };
   return value;
