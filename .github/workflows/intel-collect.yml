@@ -76,7 +76,9 @@ jobs:
           [ "$passes" -gt 11 ] && passes=11
           if [ "$KIND" = "collect" ] && [ "${{ github.event_name }}" = "schedule" ]; then passes=11; fi
           for i in $(seq 1 $passes); do
-            python3 scripts/collect.py --out databranch --seed "$SEED" || echo "collect pass $i failed"
+            # Hard wall clocks: a response that trickles in never trips urlopen's
+            # per-read timeout, and one hung pass stalled a whole 11-pass run (5 Dec).
+            timeout 600 python3 scripts/collect.py --out databranch --seed "$SEED" || echo "collect pass $i failed or timed out"
             (
               cd databranch
               git add -A
@@ -89,7 +91,7 @@ jobs:
             # Precompute the Intel page: ask the live site for a fresh sweep and
             # keep it on the orphan branch intel-live (force-pushed, so one
             # commit and no history), which /api/intel reads first.
-            if [ "$KIND" = "collect" ]; then bash scripts/publish_intel.sh || echo "publish pass $i failed"; fi
+            if [ "$KIND" = "collect" ]; then timeout 300 bash scripts/publish_intel.sh || echo "publish pass $i failed"; fi
             [ "$i" -lt "$passes" ] && sleep 1800
           done
           echo "done after $passes pass(es)"
