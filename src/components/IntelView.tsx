@@ -275,6 +275,13 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
         )}
       </section>
 
+      {data?.generatedAt && isOldSweep(data.generatedAt) && (
+        <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+          These stories are from a sweep {sweptAgo(data.generatedAt)}: the live news sources did not answer in time,
+          so the last good sweep is shown. It refreshes automatically.
+        </p>
+      )}
+
       {error && <p className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">{error}</p>}
 
       {loading ? (
@@ -393,6 +400,12 @@ export function IntelView({ onAnalyze }: { onAnalyze: (symbol: string) => void }
       )}
     </div>
   );
+}
+
+/** A sweep normally refreshes every 30 min; past 2 h, say so above the stories. */
+function isOldSweep(iso: string): boolean {
+  const age = Date.now() - new Date(iso).getTime();
+  return Number.isFinite(age) && age > 2 * 60 * 60 * 1000;
 }
 
 /** How old the sweep is, so a cached sweep is never shown as if it were live. */

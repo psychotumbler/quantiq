@@ -21,7 +21,7 @@ import { gatherInputs } from "@/nlp/inputs";
 import { sweep, rollupByCompany, rollupBySector, type SweepStats } from "@/nlp/pipeline";
 import { CORE_FEEDS, SECTOR_FEEDS, feedStats } from "@/nlp/sources";
 import type { ArticleUnderstanding } from "@/nlp/understand";
-import { loadPrecomputed } from "@/nlp/precomputed";
+import { FALLBACK_MAX_AGE_MS, liveOrFallback, loadPrecomputed } from "@/nlp/precomputed";
 import { StageClock, withDeadline } from "@/lib/deadline";
 
 // A full sweep needs more than the default serverless budget.
@@ -58,16 +58,27 @@ function headersFor(source: string, cdn: boolean): Record<string, string> {
 let sweepsHere = 0;
 
 /** Where the last sweep this instance served came from (x-intel-source). */
-let lastOrigin: "precomputed" | "sweep" = "sweep";
+let lastOrigin: "precomputed" | "sweep" | "precomputed-old" = "sweep";
 
-/** The precomputed copy when it is recent (full depth only), else a live sweep. */
+/** A live sweep must finish inside Vercel's 60 s limit; past this, use an older copy. */
+const SWEEP_DEADLINE_MS = 50_000;
+
+/**
+ * The precomputed copy when it is recent (full depth only), else a live sweep,
+ * else (sweep failed or too slow) a precomputed copy up to a day old.
+ */
 async function precomputedOrRun(depth: "core" | "full"): Promise<IntelRouteData> {
   if (depth === "full") {
     const pre = await loadPrecomputed<IntelRouteData>();
     if (pre) { lastOrigin = "precomputed"; return pre; }
   }
-  lastOrigin = "sweep";
-  return run(depth);
+  const { data, fallback } = await liveOrFallback(
+    () => run(depth),
+    () => loadPrecomputed<IntelRouteData>(fetch, 4000, FALLBACK_MAX_AGE_MS),
+    SWEEP_DEADLINE_MS,
+  );
+  lastOrigin = fallback ? "precomputed-old" : "sweep";
+  return data;
 }
 
 async function run(depth: "core" | "full"): Promise<IntelRouteData> {
