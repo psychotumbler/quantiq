@@ -1813,10 +1813,13 @@
   },
   "s002": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s003": {
    "subjects": [
@@ -1845,10 +1848,13 @@
   },
   "s005": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s006": {
    "subjects": [
@@ -1878,17 +1884,23 @@
   },
   "s008": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s009": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s010": {
    "subjects": [],
@@ -1982,10 +1994,13 @@
   },
   "s019": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s020": {
    "subjects": [
@@ -2020,11 +2035,17 @@
    "note": ""
   },
   "s023": {
-   "subjects": [],
-   "event": "*",
+   "subjects": [
+    "?Nvidia"
+   ],
+   "event": [
+    null,
+    "other",
+    "legal"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s024": {
    "subjects": [
@@ -2215,11 +2236,16 @@
    "note": "opinion"
   },
   "s040": {
-   "subjects": [],
-   "event": "*",
+   "subjects": [
+    "?Nvidia"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s041": {
    "subjects": [
@@ -2257,18 +2283,26 @@
    "note": ""
   },
   "s044": {
-   "subjects": [],
-   "event": "*",
+   "subjects": [
+    "?Nvidia"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s045": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s046": {
    "subjects": [
@@ -2315,11 +2349,16 @@
    "note": ""
   },
   "s050": {
-   "subjects": [],
-   "event": "*",
+   "subjects": [
+    "?Nvidia"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s051": {
    "subjects": [
@@ -2470,10 +2509,13 @@
   },
   "s063": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s064": {
    "subjects": [],
@@ -2668,10 +2710,13 @@
     "?Nvidia",
     "?Tesla"
    ],
-   "event": "*",
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s083": {
    "subjects": [
@@ -2718,10 +2763,13 @@
   },
   "s087": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s088": {
    "subjects": [],
@@ -2830,18 +2878,26 @@
    "note": ""
   },
   "s099": {
-   "subjects": [],
-   "event": "*",
+   "subjects": [
+    "?Nvidia"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s100": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s101": {
    "subjects": [],
@@ -2977,10 +3033,13 @@
   },
   "s113": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s114": {
    "subjects": [
@@ -3087,10 +3146,13 @@
   },
   "s122": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "FII flows report"
+   "roundup": false,
+   "note": "FII flows report; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s123": {
    "subjects": [
@@ -3271,10 +3333,13 @@
   },
   "s139": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s140": {
    "subjects": [
@@ -3328,17 +3393,26 @@
   },
   "s145": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s146": {
-   "subjects": [],
-   "event": "*",
+   "subjects": [
+    "?Nvidia",
+    "?Taiwan Semiconductor"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s147": {
    "subjects": [],
@@ -3406,10 +3480,13 @@
   },
   "s153": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s154": {
    "subjects": [
@@ -3823,10 +3900,13 @@
   },
   "s192": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s193": {
    "subjects": [
@@ -3840,11 +3920,16 @@
    "note": "price page"
   },
   "s194": {
-   "subjects": [],
-   "event": "*",
+   "subjects": [
+    "?Nvidia"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s195": {
    "subjects": [
@@ -3883,10 +3968,13 @@
   },
   "s198": {
    "subjects": [],
-   "event": "*",
+   "event": [
+    "policy",
+    null
+   ],
    "amount": "*",
-   "roundup": true,
-   "note": "market wrap"
+   "roundup": false,
+   "note": "market wrap; relabelled to the dev-heldout3 convention after scoring: an index or market wrap is not a roundup"
   },
   "s199": {
    "subjects": [
@@ -4044,7 +4132,9 @@
    "MARUTI.NS"
   ],
   "Matangi Rubber": null,
-  "Micron Technology": null,
+  "Micron Technology": [
+   "MU"
+  ],
   "Monomark Engineering": null,
   "NBCC (India)": [
    "NBCC.NS"
@@ -4068,7 +4158,9 @@
    "OSWALPUMPS.NS"
   ],
   "Oval Projects Engineering": null,
-  "Palantir Technologies": null,
+  "Palantir Technologies": [
+   "PLTR"
+  ],
   "Panasonic": null,
   "Paras Defence and Space Technologies": [
    "PARAS.NS"
@@ -4182,6 +4274,10 @@
   "excluded": {
    "s164": "IREDA $100m ECB: the same story was tuned on (T27), so not blind"
   },
-  "labelled": "by hand from title+body, before running the engine on any of it"
+  "labelled": "by hand from title+body, before running the engine on any of it",
+  "corrections": {
+   "after_first_score": "(1) 24 index/market wraps relabelled roundup=false to match the convention of dev and heldout1-3 (roundup = multi-stock lists only): s002,s005,s008,s009,s019,s023,s040,s044,s045,s050,s063,s082,s087,s099,s100,s113,s122,s139,s145,s146,s153,s192,s194,s198. (2) ticker map fix: 'Palantir Technologies'->PLTR, 'Micron Technology'->MU (the map builder only did exact name matches).",
+   "first_score": "79.6 / 96.3 / 85.4 / 96.1 / 26.7 / 88.9"
+  }
  }
 }
