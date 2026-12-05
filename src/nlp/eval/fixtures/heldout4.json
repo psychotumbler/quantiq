@@ -4083,7 +4083,9 @@
   "Hindustan Construction Company": [
    "HCC.NS"
   ],
-  "Hindustan Petroleum": null,
+  "Hindustan Petroleum": [
+   "HINDPETRO.NS"
+  ],
   "Hindustan Unilever": [
    "HINDUNILVR.NS"
   ],
@@ -4259,7 +4261,9 @@
   "Wipro": [
    "WIPRO.NS"
   ],
-  "Zetwerk": null,
+  "Zetwerk": [
+   "ZETWERK.NS"
+  ],
   "Zydus Lifesciences": [
    "ZYDUSLIFE.NS"
   ],
@@ -4276,7 +4280,7 @@
   },
   "labelled": "by hand from title+body, before running the engine on any of it",
   "corrections": {
-   "after_first_score": "(1) 24 index/market wraps relabelled roundup=false to match the convention of dev and heldout1-3 (roundup = multi-stock lists only): s002,s005,s008,s009,s019,s023,s040,s044,s045,s050,s063,s082,s087,s099,s100,s113,s122,s139,s145,s146,s153,s192,s194,s198. (2) ticker map fix: 'Palantir Technologies'->PLTR, 'Micron Technology'->MU (the map builder only did exact name matches).",
+   "after_first_score": "(1) 24 index/market wraps relabelled roundup=false to match the convention of dev and heldout1-3 (roundup = multi-stock lists only): s002,s005,s008,s009,s019,s023,s040,s044,s045,s050,s063,s082,s087,s099,s100,s113,s122,s139,s145,s146,s153,s192,s194,s198. (2) ticker map fix: 'Palantir Technologies'->PLTR, 'Micron Technology'->MU, 'Hindustan Petroleum'->HINDPETRO.NS, 'Zetwerk'->ZETWERK.NS (the map builder only did exact name matches).",
    "first_score": "79.6 / 96.3 / 85.4 / 96.1 / 26.7 / 88.9"
   }
  }

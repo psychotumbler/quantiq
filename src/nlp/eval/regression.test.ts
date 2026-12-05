@@ -104,7 +104,7 @@ const FLOORS: Record<string, Record<string, number>> = {
   // 4 Dec (T31): subjects 90.7 / 93.3 -> 97.6 / 96.0 after registrar, broker, Taiwan, Royal Enfield, TMPV fixes
   // heldout4: drawn 5 Dec (seed 20261205), labels committed blind in 799e2e6, measured untouched once:
   // 79.6 / 96.3 / 85.4 / 96.1 / 26.7 / 88.9 (%); after fixing 2 labelling errors (wrap convention,
-  // 2 ticker maps; meta.corrections): 88.5 / 96.5 / 83.9 / 96.1 / 50.0 / 33.3. No floors until tuned.
+  // 4 ticker maps; meta.corrections): 89.4 / 94.3 / 83.9 / 96.1 / 50.0 / 33.3. No floors until tuned.
   heldout2: { subjectPrecision: 0.96, subjectRecall: 0.95, eventAccuracy: 0.93, amountAccuracy: 0.94, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 

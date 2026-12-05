@@ -26,7 +26,7 @@ weak or failed, it says so. Each line names its method and where it is recorded.
 | heldout1 (27 Nov, 194) | 87.7% | 87.4% | 83% | 93.9% | n/a |
 | heldout2 (30 Nov, 196) | 89.7% | 92.0% | 76.5% | 93.1% | 90.0% / 81.8% |
 | heldout3 (3 Dec, 197) | 92.1% | 87.7% | 81.7% | 97.2% | 84.6% / 91.7% |
-| heldout4 (5 Dec, 199) | **88.5%** | **96.5%** | **83.9%** | **96.1%** | 50% / 33% (n=6) |
+| heldout4 (5 Dec, 199) | **89.4%** | **94.3%** | **83.9%** | **96.1%** | 50% / 33% (n=6) |
 
 - **Headline figures:** event correct **~84%**, amount correct **~96%**, from the most
   recent untouched set (heldout4: news published 3-5 Dec, after all of the 3-4 Dec tuning;
@@ -34,11 +34,11 @@ weak or failed, it says so. Each line names its method and where it is recorded.
 - **heldout4 label correction, disclosed:** the first score was 79.6 / 96.3 / 85.4 / 96.1 /
   26.7 / 88.9. Two labelling errors of mine were then found and fixed, both mechanical:
   24 plain index/market wraps had been labelled "round-up", against the convention used in
-  every earlier set (round-up = a list of several stocks), and two names ("Palantir
-  Technologies", "Micron Technology") had no ticker mapped. The row above is after those
+  every earlier set (round-up = a list of several stocks), and four names (Palantir, Micron,
+  Hindustan Petroleum, Zetwerk) had no ticker mapped. The row above is after those
   fixes; the change is in git with the reasons (fixtures/heldout4.json, `meta.corrections`).
-- **Compared with heldout3 (3 Dec):** events 81.7 → 83.9, company recall 87.7 → 96.5;
-  company precision 92.1 → 88.5 is worse (extra companies named in US market wraps and
+- **Compared with heldout3 (3 Dec):** events 81.7 → 83.9, company recall 87.7 → 94.3;
+  company precision 92.1 → 89.4 is worse (extra companies named in US market wraps and
   opinion pieces). Round-up detection is unreliable on this set (6 true round-ups).
 - **Tuning sets don't count:** after tuning on a set, its scores rise sharply. Those are
   tuning results, not accuracy claims. For transparency, here they are as of 4 Dec 2026
