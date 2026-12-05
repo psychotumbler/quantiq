@@ -711,6 +711,7 @@ def apicheck():
     """Print key fields from the live stock API for a few symbols (deploy check)."""
     base = os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app").rstrip("/")
     algocheck(base)
+    algocheck2(base)
     try:
         items = (json.loads(get(f"{base}/api/intel") or "{}").get("data") or {}).get("articles") or []
         print("intel items", len(items))
