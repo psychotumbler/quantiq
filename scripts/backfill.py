@@ -592,6 +592,52 @@ def timing(base):
         print("INTEL headers failed", e)
 
 
+SWEEP = ("RELIANCE.NS TCS.NS HDFCBANK.NS INFY.NS ICICIBANK.NS SBIN.NS BHARTIARTL.NS ITC.NS LT.NS HINDUNILVR.NS "
+         "BAJFINANCE.NS KOTAKBANK.NS AXISBANK.NS MARUTI.NS SUNPHARMA.NS TITAN.NS ASIANPAINT.NS NTPC.NS POWERGRID.NS ONGC.NS "
+         "TATASTEEL.NS JSWSTEEL.NS ADANIENT.NS ADANIPORTS.NS ULTRACEMCO.NS WIPRO.NS HCLTECH.NS TECHM.NS M&M.NS TMPV.NS "
+         "HAL.NS BEL.NS IRCTC.NS DMART.NS ETERNAL.NS PAYTM.NS NYKAA.NS POLYCAB.NS DIXON.NS KTKBANK.NS AAPL MSFT NVDA").split()
+
+
+def stocksweep(base):
+    """Pitch-readiness pass: every stock page's key numbers, plus anything that looks broken."""
+    import urllib.parse as _up
+    def num(x):
+        return x if isinstance(x, (int, float)) and not isinstance(x, bool) else None
+    for sym in SWEEP:
+        t0 = time.time()
+        raw = get(f"{base}/api/stock/{_up.quote(sym)}", attempts=2)
+        dt_ = round(time.time() - t0, 1)
+        if not raw:
+            print(f"SW {sym:14s} NO RESPONSE ({dt_}s)"); continue
+        txt = raw.decode("utf8", "replace") if isinstance(raw, bytes) else raw
+        bad = [w for w in ("NaN", "Infinity", "undefined", "[object Object]") if w in txt]
+        d = (json.loads(txt).get("data") or {})
+        q = d.get("quote") or {}
+        f = d.get("fundamentals") or {}
+        comp = d.get("composite") or {}
+        fp = d.get("factorProfile") or {}
+        dcf = (d.get("dcf") or {}).get("result") or {}
+        risk = d.get("risk") or {}
+        price = num(q.get("price"))
+        iv = num(dcf.get("intrinsicValuePerShare") or dcf.get("perShare") or dcf.get("fairValue"))
+        flags = []
+        if not price: flags.append("no price")
+        pe = num(f.get("peRatio") or f.get("pe"))
+        if pe is not None and not (0 < pe < 400): flags.append(f"pe={pe}")
+        if iv and price and not (0.1 < iv / price < 10): flags.append(f"dcf/price={iv/price:.2f}")
+        beta = num(risk.get("beta"))
+        if beta is not None and not (-1 < beta < 4): flags.append(f"beta={beta}")
+        pcts = [x.get("percentile") for x in fp.get("factors", [])]
+        if any(p is not None and not (0 <= p <= 100) for p in pcts): flags.append(f"percentiles={pcts}")
+        if not (d.get("priceHistory") or []): flags.append("no history")
+        if bad: flags.append("text:" + ",".join(bad))
+        print(f"SW {sym:14s} {dt_:5.1f}s price {price} pe {pe} score {num(comp.get('score'))} factors {len(pcts)} "
+              f"dcf {round(iv, 1) if iv else None} beta {beta} news {len(d.get('news') or [])} notes {len(d.get('notes') or [])} "
+              f"class {(d.get('classification') or {}).get('sector')} | FLAGS {flags}")
+        if sym in ("RELIANCE.NS", "AAPL"):
+            print("   keys:", sorted(d.keys())); print("   fundamentals keys:", sorted(f.keys())[:40]); print("   dcf keys:", sorted(dcf.keys())); print("   composite:", json.dumps(comp)[:300])
+
+
 def topstories(base, cutoff="2026-12-03T18:30:00Z", n=120):
     """Live stories published before the cutoff (heldout4 uses later news): one line each, for a misread audit."""
     d = (json.loads(get(f"{base}/api/intel?fresh=1", attempts=2) or "{}").get("data") or {})
@@ -763,6 +809,8 @@ if __name__ == "__main__":
         apicheck()
     elif part == "smelist":
         smelist(a.out)
+    elif part == "stocksweep":
+        stocksweep(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part.startswith("topstories"):
         topstories(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "intelsize":
