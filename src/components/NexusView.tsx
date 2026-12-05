@@ -272,9 +272,15 @@ function NetworkGraph({
               transform={`translate(${n.x},${n.y})`}
               opacity={dim ? 0.25 : 1}
               className="cursor-pointer"
-              onMouseEnter={() => setHover(n.id)}
-              onMouseLeave={() => setHover(null)}
-              onClick={() => (isTheme ? onTheme(n.themeId!) : onCompany(n.symbol!))}
+              // Hover is for a mouse only: on a phone a tap fired mouseenter
+              // and the info box stuck over the graph (Aryaveer, 5 Dec).
+              onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(n.id); }}
+              onPointerLeave={(e) => { if (e.pointerType === "mouse") setHover(null); }}
+              onClick={() => {
+                setHover(null);
+                if (isTheme) onTheme(n.themeId!);
+                else onCompany(n.symbol!);
+              }}
             >
               {isTheme && <circle r={n.r + 8} fill={n.fill} opacity={0.12} />}
               <circle
