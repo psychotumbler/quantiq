@@ -13,7 +13,7 @@ analyst can check, and it says clearly where the evidence is weak.
 |---|---|
 | **Stock analysis** | Quote, statements and ratios, with NSE listings using the company's own filings reconciled against Yahoo. Technicals, risk, DCF, shareholding and filings. Also a **factor profile**: Value, Momentum, Quality and Low-risk percentiles within the stock's NSE sector, each labelled with how well that factor held up in testing, plus red flags. |
 | **News Nexus / Intel** | Thousands of headlines a day read by a rule-based NLP engine: which listed company, what happened (order win, deal, fundraise, results, policy...), how big (₹ crore / $), how material relative to market value, and whether the price already moved. One story per event across outlets; read-across to NSE industry peers. Blind-tested accuracy: about 82% on event type and 97% on amounts. |
-| **Algo** | Paper-trading bots. Includes a **live forward test** of a monthly value + momentum portfolio, whose picks are published before they trade. Corrections are shown openly. |
+| **Algo** | Paper-trading bots. Includes **two live forward tests** of a monthly value + momentum portfolio (₹5 cr and ₹2 cr daily-liquidity floors, the second pre-registered on 5 Dec 2026), whose picks are published before they trade. Corrections are shown openly. |
 | **Portfolio, compare, macro, market pulse** | The supporting views. |
 
 ## How the numbers are kept honest
