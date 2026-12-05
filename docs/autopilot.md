@@ -55,7 +55,7 @@ Once a day after 17:00 IST, before the queued task, run the ops check:
 - The latest Vercel deploy succeeded.
 - No failed-workflow storms.
 
-Append one dated line under "Ops log". Done for: 3 Dec.
+Append one dated line under "Ops log". Done for: 3 Dec, 4 Dec, 5 Dec.
 Also run `backfill part=timing`: /api/intel's first call should no longer take about 8 s unless it lands on a brand-new instance.
 
 ## Queue
@@ -247,6 +247,7 @@ Also run `backfill part=timing`: /api/intel's first call should no longer take a
 ### Ops log
 
 - **4 Dec 17:05 IST:** apicheck OK. 20 bot trades vs NSE close: 0.000% on all. The APL story is now one story (43 sources, including the SEBI coverage). Stock pages 0.9-1.3 s cold; market 0.5 s; nexus 1.7 s. CI and warm are green. intel-collect runs on its own schedule (07:13 UTC running, 11:08 queued). **Problem: the first /api/intel was 21.0 s**, about 10 h after the last deploy, so the CDN's stale copy does not survive (regional POPs and/or eviction on light traffic) → T40.
+- **5 Dec 17:05 IST:** apicheck OK; Saturday, so no new bot trades (bot 1: 20 trades, curve from 2 Dec; bot 2: 20 picks published, buys at the 7 Dec close, no warning). /api/intel 0.27 s cold (precomputed, CDN HIT); stock pages 1.5 s cold; market 0.45 s; nexus 4.3 s cold, 0.2 s warm. intel-collect running; intel-live published 11:12 UTC. CI green on main. Outage of the morning (T44) has not recurred.
 - **3 Dec:**
   - All workflows green (7 backfill, 3 intel-collect, 1 monthly-factors).
   - The monthly gate skipped correctly (December already published).
