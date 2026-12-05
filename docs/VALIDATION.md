@@ -25,10 +25,15 @@ weak or failed, it says so. Each line names its method and where it is recorded.
 |---|---|---|---|---|---|
 | heldout1 (27 Nov, 194) | 87.7% | 87.4% | 83% | 93.9% | n/a |
 | heldout2 (30 Nov, 196) | 89.7% | 92.0% | 76.5% | 93.1% | 90.0% / 81.8% |
-| heldout3 (3 Dec, 197) | 92.1% | 87.7% | **81.7%** | **97.2%** | 84.6% / 91.7% |
+| heldout3 (3 Dec, 197) | 92.1% | 87.7% | 81.7% | 97.2% | 84.6% / 91.7% |
+| heldout4 (5 Dec, 199) | **79.6%** | **96.3%** | **85.4%** | **96.1%** | **26.7%** / 88.9% |
 
-- **Headline figures:** event correct **~82%**, amount correct **~97%**, from the most
-  recent untouched set.
+- **Headline figures:** event correct **~85%**, amount correct **~96%**, from the most
+  recent untouched set (heldout4: news published 3-5 Dec, after all of the 3-4 Dec tuning;
+  headlines already used in tests were excluded before drawing).
+- **heldout4 is mixed, not a clean win:** events and company recall improved, but company
+  precision fell to 79.6% (more wrong extra companies) and round-up recall collapsed to
+  26.7% (most market wraps were not flagged as wraps). Both are reported as measured.
 - **Tuning sets don't count:** after tuning on a set, its scores rise sharply. Those are
   tuning results, not accuracy claims. For transparency, here they are as of 4 Dec 2026
   (after the fixes in `docs/autopilot.md` T26-T31). **These sets were tuned on, so these

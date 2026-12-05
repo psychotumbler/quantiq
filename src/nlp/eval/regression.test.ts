@@ -102,16 +102,18 @@ const FLOORS: Record<string, Record<string, number>> = {
   // 4 Dec (T30, after T26-T29): 98.7 / 96.9 / 95.4 / 97.9 / 84.6 / 91.7
   heldout3: { subjectPrecision: 0.97, subjectRecall: 0.95, eventAccuracy: 0.94, amountAccuracy: 0.97, roundupRecall: 0.8, roundupPrecision: 0.9 },
   // 4 Dec (T31): subjects 90.7 / 93.3 -> 97.6 / 96.0 after registrar, broker, Taiwan, Royal Enfield, TMPV fixes
+  // heldout4: drawn 5 Dec (seed 20261205), labels committed blind in 799e2e6, measured untouched once:
+  // 79.6 / 96.3 / 85.4 / 96.1 / 26.7 / 88.9 (%). No floors until its misses are studied.
   heldout2: { subjectPrecision: 0.96, subjectRecall: 0.95, eventAccuracy: 0.93, amountAccuracy: 0.94, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 
 describe("NLP accuracy floors", () => {
-  for (const name of ["dev", "heldout1", "heldout2", "heldout3"]) {
+  for (const name of ["dev", "heldout1", "heldout2", "heldout3", "heldout4"]) {
     it(`${name} set stays above floor`, () => {
       const f: Fixture = JSON.parse(readFileSync(join(DIR, `${name}.json`), "utf8"));
       const m = score(f);
       console.log(name, Object.fromEntries(Object.entries(m).map(([k, v]) => [k, `${(v * 100).toFixed(1)}%`])));
-      for (const [k, floor] of Object.entries(FLOORS[name])) expect(m[k as keyof typeof m], k).toBeGreaterThanOrEqual(floor);
+      for (const [k, floor] of Object.entries(FLOORS[name] ?? {})) expect(m[k as keyof typeof m], k).toBeGreaterThanOrEqual(floor);
     });
   }
 });
