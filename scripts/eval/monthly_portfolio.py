@@ -31,11 +31,14 @@ FORWARD_START = "2026-11-30"   # first month-end of the live forward test
 # the same rule at lower liquidity floors, published append-only from the
 # January rebalance. Not shown in the app and not traded by the live bot; they
 # exist so a decision on the floor can rest on real out-of-sample months.
-SHADOWS = ((1, "schedule-1cr.json"), (2, "schedule-2cr.json"))
+# floor (Rs cr/day), file, first month-end, shown in the app
+# The Rs 2 cr run became a live second bot on 5 Dec 2026 (T41, pre-registered in
+# score-redesign-plan.md): its first month is the 2026-11-30 ranking.
+SHADOWS = ((1, "schedule-1cr.json", "2026-12-31", False), (2, "schedule-2cr.json", "2026-11-30", True))
 SHADOW_START = "2026-12-31"
 
 
-def publish_shadow(rows_all, out, floor_cr, fname):
+def publish_shadow(rows_all, out, floor_cr, fname, start=SHADOW_START, live=False):
     import copy
     rows = [copy.copy(r) for r in rows_all if (r.get("liq") or 0) >= floor_cr]
     fs.build(rows)
@@ -46,7 +49,7 @@ def publish_shadow(rows_all, out, floor_cr, fname):
     path = os.path.join(out, fname)
     old = json.load(open(path)) if os.path.exists(path) else {}
     forward = old.get("forward", [])
-    if latest >= SHADOW_START and (not forward or forward[-1]["asOf"] < latest):
+    if latest >= start and (not forward or forward[-1]["asOf"] < latest):
         elig = sorted([r for r in rows if r["d"] == latest and r["B"] is not None], key=lambda r: -r["B"])
         if len(elig) < 100:
             print(f"shadow {fname}: only {len(elig)} ranked for {latest}; skipped")
@@ -60,10 +63,12 @@ def publish_shadow(rows_all, out, floor_cr, fname):
         print(f"shadow {fname}: published {latest} ({len(elig)} eligible)")
     else:
         print(f"shadow {fname}: nothing new for {latest}")
-    json.dump({"strategy": "value-momentum-top20 (shadow)", "shadow": True,
-               "rules": {"top": ps.N, "minLiquidityCrPerDay": floor_cr, "costRoundTrip": ps.COST},
-               "forwardStart": SHADOW_START, "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-               "forward": forward}, open(path, "w"), indent=0)
+    json.dump({"strategy": f"value-momentum-top20-{floor_cr}cr" + ("" if live else " (shadow)"), "shadow": not live,
+               "rules": {"top": ps.N, "minLiquidityCrPerDay": floor_cr, "costRoundTrip": ps.COST,
+                         "rank": "mean of value-within-sector and 12-1 momentum percentiles",
+                         "rebalance": "monthly; trades at the first close after the picks are published"},
+               "forwardStart": start, "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+               "replay": [], "forward": forward}, open(path, "w"), indent=0)
 
 
 def main(rows_path, data_dir):
@@ -147,9 +152,9 @@ def main(rows_path, data_dir):
     os.remove(tmp); os.remove(tmp + ".ret")
 
     # --- shadow floors: never allowed to block the live publication above
-    for floor_cr, fname in SHADOWS:
+    for floor_cr, fname, start, live in SHADOWS:
         try:
-            publish_shadow(rows_all, out, floor_cr, fname)
+            publish_shadow(rows_all, out, floor_cr, fname, start, live)
         except Exception as e:  # noqa: BLE001
             print(f"shadow {fname} failed: {e}")
 

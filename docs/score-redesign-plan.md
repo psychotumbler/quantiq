@@ -247,3 +247,14 @@ Pre-registered now, before any shadow month exists.
 - **Timing:** append-only from the 2026-12-31 rebalance.
 - **Visibility:** not shown in the app and not traded by the live bot.
 - **Purpose:** they exist so the floor decision (see the floor study above) can rest on real out-of-sample months, not only on backtests.
+
+
+## Pre-registered 5 Dec 2026: second live bot at a ₹2 cr floor (autopilot T41)
+
+Committed before its first picks are published. Decided by Aryaveer on 5 Dec ("add a second bot at ₹1-2 cr").
+
+- **Rule:** identical to the live bot (rank by the mean of value-within-sector and 12-1 momentum percentiles, hold the top 20 equally weighted, 0.4% round-trip cost), except the liquidity floor: 63-day median turnover of at least **₹2 crore/day** (bot 1: ₹5 crore/day). ₹2 cr was chosen over ₹1 cr because it did best in the floor study and is more tradable.
+- **Start:** its first month is the 2026-11-30 ranking, **published 5 Dec 2026** (data as of 30 Nov, so no look-ahead). It buys at the first NSE close after publication (Mon 7 Dec) and then rebalances at each month-end with bot 1. It is append-only from here, like bot 1 (data/portfolio/schedule-2cr.json).
+- **Bot 1 is unchanged** and keeps trading. The ₹1 cr shadow stays hidden and starts at the 2026-12-31 rebalance, as pre-registered on 3 Dec.
+- **Comparison, fixed now:** report both bots' since-start returns against the same benchmark (Nifty 500), and the monthly difference (bot 2 minus bot 1). No verdict before **6 completed months** (the June 2027 rebalance). Then the ₹2 cr floor "beats" ₹5 cr only if the mean monthly difference exceeds twice its standard error; otherwise "no detectable difference". The survivorship caveat from the floor study does not apply here, because forward picks are traded as published.
+- **No tuning:** neither bot's rule changes during the comparison.
