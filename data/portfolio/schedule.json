@@ -8,7 +8,7 @@
 "rebalance": "monthly; trades at the first close after the picks are published"
 },
 "forwardStart": "2026-11-30",
-"generatedAt": "2026-12-01T19:12:13+00:00",
+"generatedAt": "2026-12-05T04:36:45+00:00",
 "replay": [
 {
 "asOf": "2023-06-30",
@@ -35,7 +35,7 @@
 "WONDERLA.NS"
 ],
 "ret": 0.171,
-"bench": 0.07525,
+"bench": 0.07577,
 "turnover": 1.0
 },
 {
@@ -51,7 +51,6 @@
 "KALYANKJIL.NS",
 "KAMDHENU.NS",
 "KTKBANK.NS",
-"MARKSANS.NS",
 "NEULANDLAB.NS",
 "PENIND.NS",
 "PFC.NS",
@@ -59,21 +58,22 @@
 "REPCOHOME.NS",
 "SOUTHBANK.NS",
 "UGARSUGAR.NS",
+"VASCONEQ.NS",
 "WELENT.NS",
 "WONDERLA.NS"
 ],
-"ret": 0.11404,
-"bench": 0.05407,
-"turnover": 0.25
+"ret": 0.13624,
+"bench": 0.05501,
+"turnover": 0.3
 },
 {
 "asOf": "2023-08-31",
 "picks": [
 "AGI.NS",
 "APTECHT.NS",
-"GICRE.NS",
 "GRSE.NS",
 "JINDALSAW.NS",
+"KIRLOSBROS.NS",
 "KTKBANK.NS",
 "MARKSANS.NS",
 "MAZDOCK.NS",
@@ -90,9 +90,9 @@
 "UNIONBANK.NS",
 "WELENT.NS"
 ],
-"ret": 0.07912,
-"bench": 0.03025,
-"turnover": 0.35
+"ret": 0.0745,
+"bench": 0.0303,
+"turnover": 0.4
 },
 {
 "asOf": "2023-09-29",
@@ -100,7 +100,6 @@
 "APTECHT.NS",
 "CHENNPETRO.NS",
 "ELECTCAST.NS",
-"GICRE.NS",
 "JINDALSAW.NS",
 "KALYANKJIL.NS",
 "KTKBANK.NS",
@@ -109,6 +108,7 @@
 "NEULANDLAB.NS",
 "PENIND.NS",
 "PFC.NS",
+"PFS.NS",
 "PTC.NS",
 "RAMKY.NS",
 "RECLTD.NS",
@@ -118,9 +118,9 @@
 "VASCONEQ.NS",
 "WELENT.NS"
 ],
-"ret": 0.02298,
-"bench": -0.01713,
-"turnover": 0.35
+"ret": 0.01937,
+"bench": -0.01716,
+"turnover": 0.4
 },
 {
 "asOf": "2023-10-31",
@@ -129,7 +129,6 @@
 "CHENNPETRO.NS",
 "FORCEMOT.NS",
 "GESHIP.NS",
-"GICRE.NS",
 "HUDCO.NS",
 "JINDALSAW.NS",
 "KTKBANK.NS",
@@ -144,11 +143,12 @@
 "RECLTD.NS",
 "SKMEGGPROD.NS",
 "SOUTHBANK.NS",
-"SUNFLAG.NS"
+"SUNFLAG.NS",
+"WELENT.NS"
 ],
-"ret": 0.16347,
-"bench": 0.09481,
-"turnover": 0.25
+"ret": 0.15989,
+"bench": 0.09376,
+"turnover": 0.2
 },
 {
 "asOf": "2023-11-30",
@@ -160,23 +160,23 @@
 "FORCEMOT.NS",
 "GMDCLTD.NS",
 "JINDALSAW.NS",
-"KTKBANK.NS",
 "MAHSEAMLES.NS",
+"MANINFRA.NS",
 "MRPL.NS",
 "NAVA.NS",
 "PFC.NS",
-"PFS.NS",
 "PTC.NS",
 "RAMKY.NS",
 "RECLTD.NS",
 "SKMEGGPROD.NS",
 "SUNFLAG.NS",
 "SUZLON.NS",
-"VASCONEQ.NS"
+"VASCONEQ.NS",
+"WONDERLA.NS"
 ],
-"ret": 0.11401,
-"bench": 0.07518,
-"turnover": 0.35
+"ret": 0.09161,
+"bench": 0.07662,
+"turnover": 0.45
 },
 {
 "asOf": "2023-12-29",
@@ -202,9 +202,9 @@
 "RECLTD.NS",
 "WONDERLA.NS"
 ],
-"ret": 0.17185,
-"bench": 0.08073,
-"turnover": 0.4
+"ret": 0.17225,
+"bench": 0.08089,
+"turnover": 0.3
 },
 {
 "asOf": "2024-01-31",
@@ -231,7 +231,7 @@
 "ZENSARTECH.NS"
 ],
 "ret": -0.04099,
-"bench": -0.0079,
+"bench": -0.00884,
 "turnover": 0.25
 },
 {
@@ -242,11 +242,11 @@
 "CHENNPETRO.NS",
 "DBCORP.NS",
 "ELECTCAST.NS",
-"GICRE.NS",
 "GMDCLTD.NS",
 "GVKPIL.NS",
 "JINDALSAW.NS",
 "MAHSEAMLES.NS",
+"MMTC.NS",
 "MSTCLTD.NS",
 "PENINLAND.NS",
 "PFC.NS",
@@ -258,8 +258,8 @@
 "SHRIPISTON.NS",
 "ZUARIIND.NS"
 ],
-"ret": 0.03185,
-"bench": 0.00759,
+"ret": 0.03663,
+"bench": 0.00791,
 "turnover": 0.4
 },
 {
@@ -269,7 +269,6 @@
 "CHENNPETRO.NS",
 "DCMSRIND.NS",
 "ELECTCAST.NS",
-"GICRE.NS",
 "GMDCLTD.NS",
 "JINDALSAW.NS",
 "MAHSEAMLES.NS",
@@ -281,14 +280,15 @@
 "PENINLAND.NS",
 "PFC.NS",
 "PFS.NS",
+"RAMKY.NS",
 "RECLTD.NS",
 "REPCOHOME.NS",
 "SHRIPISTON.NS",
 "ZUARIIND.NS"
 ],
-"ret": 0.13593,
-"bench": 0.09879,
-"turnover": 0.3
+"ret": 0.13969,
+"bench": 0.09992,
+"turnover": 0.25
 },
 {
 "asOf": "2024-04-30",
@@ -296,10 +296,10 @@
 "ARVIND.NS",
 "CHENNPETRO.NS",
 "ELECTCAST.NS",
-"GICRE.NS",
 "GMDCLTD.NS",
 "JINDALSAW.NS",
 "MAHSEAMLES.NS",
+"MANINFRA.NS",
 "MAZDOCK.NS",
 "MMTC.NS",
 "MRPL.NS",
@@ -314,9 +314,9 @@
 "TIMETECHNO.NS",
 "ZUARIIND.NS"
 ],
-"ret": -0.00194,
-"bench": -0.01069,
-"turnover": 0.2
+"ret": -0.01031,
+"bench": -0.01015,
+"turnover": 0.25
 },
 {
 "asOf": "2024-05-31",
@@ -343,7 +343,7 @@
 "WELENT.NS"
 ],
 "ret": 0.08014,
-"bench": 0.11163,
+"bench": 0.11197,
 "turnover": 0.2
 },
 {
@@ -358,6 +358,7 @@
 "GRWRHITECH.NS",
 "INDRAMEDCO.NS",
 "JINDALSAW.NS",
+"MMTC.NS",
 "MRPL.NS",
 "MSTCLTD.NS",
 "OIL.NS",
@@ -367,12 +368,11 @@
 "RECLTD.NS",
 "SCI.NS",
 "SHRIPISTON.NS",
-"UNIONBANK.NS",
 "WELENT.NS"
 ],
-"ret": 0.1012,
-"bench": 0.06447,
-"turnover": 0.35
+"ret": 0.1213,
+"bench": 0.06364,
+"turnover": 0.3
 },
 {
 "asOf": "2024-07-31",
@@ -399,7 +399,7 @@
 "TIMETECHNO.NS"
 ],
 "ret": 1e-05,
-"bench": 0.01135,
+"bench": 0.01123,
 "turnover": 0.6
 },
 {
@@ -427,7 +427,7 @@
 "ZUARIIND.NS"
 ],
 "ret": -0.01168,
-"bench": 0.01045,
+"bench": 0.01071,
 "turnover": 0.35
 },
 {
@@ -455,7 +455,7 @@
 "TIMETECHNO.NS"
 ],
 "ret": -0.08785,
-"bench": -0.05981,
+"bench": -0.06011,
 "turnover": 0.35
 },
 {
@@ -483,7 +483,7 @@
 "WABAG.NS"
 ],
 "ret": 0.01532,
-"bench": 0.02348,
+"bench": 0.02428,
 "turnover": 0.45
 },
 {
@@ -511,7 +511,7 @@
 "WABAG.NS"
 ],
 "ret": 0.00734,
-"bench": -0.00627,
+"bench": -0.00621,
 "turnover": 0.5
 },
 {
@@ -539,7 +539,7 @@
 "WABAG.NS"
 ],
 "ret": -0.09993,
-"bench": -0.09782,
+"bench": -0.09864,
 "turnover": 0.5
 },
 {
@@ -567,7 +567,7 @@
 "WABAG.NS"
 ],
 "ret": -0.15707,
-"bench": -0.1409,
+"bench": -0.14195,
 "turnover": 0.35
 },
 {
@@ -595,7 +595,7 @@
 "WELCORP.NS"
 ],
 "ret": 0.12027,
-"bench": 0.08985,
+"bench": 0.09053,
 "turnover": 0.3
 },
 {
@@ -623,7 +623,7 @@
 "WINDLAS.NS"
 ],
 "ret": -0.03846,
-"bench": 0.03506,
+"bench": 0.03473,
 "turnover": 0.25
 },
 {
@@ -651,7 +651,7 @@
 "WINDLAS.NS"
 ],
 "ret": 0.1428,
-"bench": 0.09892,
+"bench": 0.09925,
 "turnover": 0.2
 },
 {
@@ -679,7 +679,7 @@
 "WINDLAS.NS"
 ],
 "ret": 0.01589,
-"bench": 0.03514,
+"bench": 0.0348,
 "turnover": 0.25
 },
 {
@@ -707,7 +707,7 @@
 "WELCORP.NS"
 ],
 "ret": 0.00347,
-"bench": -0.01345,
+"bench": -0.01304,
 "turnover": 0.7
 },
 {
@@ -735,7 +735,7 @@
 "WELCORP.NS"
 ],
 "ret": -0.03284,
-"bench": -0.01185,
+"bench": -0.01147,
 "turnover": 0.3
 },
 {
@@ -763,7 +763,7 @@
 "ZUARI.NS"
 ],
 "ret": -0.01072,
-"bench": 0.01468,
+"bench": 0.0148,
 "turnover": 0.35
 },
 {
@@ -819,7 +819,7 @@
 "ZUARI.NS"
 ],
 "ret": 0.02538,
-"bench": -0.03416,
+"bench": -0.0348,
 "turnover": 0.35
 },
 {
@@ -847,7 +847,7 @@
 "UNIONBANK.NS"
 ],
 "ret": 0.01747,
-"bench": -0.02228,
+"bench": -0.02237,
 "turnover": 0.35
 },
 {
@@ -862,10 +862,10 @@
 "GMBREW.NS",
 "HEROMOTOCO.NS",
 "INDIANB.NS",
+"INDUSTOWER.NS",
 "KRBL.NS",
 "NATIONALUM.NS",
 "NBCC.NS",
-"PNB.NS",
 "SANDUMA.NS",
 "SOUTHBANK.NS",
 "STAR.NS",
@@ -874,8 +874,8 @@
 "UNIPARTS.NS",
 "ZUARI.NS"
 ],
-"ret": -0.00645,
-"bench": -0.06089,
+"ret": -0.00406,
+"bench": -0.06193,
 "turnover": 0.45
 },
 {
@@ -903,7 +903,7 @@
 "ZUARI.NS"
 ],
 "ret": 0.01702,
-"bench": -0.01028,
+"bench": -0.01044,
 "turnover": 0.2
 },
 {
@@ -931,7 +931,7 @@
 "ZUARI.NS"
 ],
 "ret": -0.08152,
-"bench": -0.07911,
+"bench": -0.07907,
 "turnover": 0.2
 },
 {
@@ -959,7 +959,7 @@
 "VEDL.NS"
 ],
 "ret": 0.08374,
-"bench": 0.21277,
+"bench": 0.21533,
 "turnover": 0.2
 },
 {
@@ -968,11 +968,11 @@
 "BANKINDIA.NS",
 "CANBK.NS",
 "DCBBANK.NS",
-"EMBASSY.NS",
 "FORCEMOT.NS",
 "GESHIP.NS",
 "GMBREW.NS",
 "GPIL.NS",
+"GRAPHITE.NS",
 "GVPIL.NS",
 "HEROMOTOCO.NS",
 "INDIANB.NS",
@@ -986,8 +986,8 @@
 "VEDL.NS",
 "WHEELS.NS"
 ],
-"ret": 0.02665,
-"bench": 0.01647,
+"ret": 0.02643,
+"bench": 0.01693,
 "turnover": 0.35
 },
 {
@@ -995,7 +995,6 @@
 "picks": [
 "BANKINDIA.NS",
 "CANBK.NS",
-"DCBBANK.NS",
 "FORCEMOT.NS",
 "GESHIP.NS",
 "GMBREW.NS",
@@ -1003,6 +1002,7 @@
 "GVPIL.NS",
 "INDIANB.NS",
 "KTKBANK.NS",
+"MOSCHIP.NS",
 "NATCOPHARM.NS",
 "NATIONALUM.NS",
 "NAVA.NS",
@@ -1014,9 +1014,9 @@
 "VEDL.NS",
 "WELCORP.NS"
 ],
-"ret": -0.01189,
-"bench": 0.03799,
-"turnover": 0.25
+"ret": -0.0184,
+"bench": 0.03852,
+"turnover": 0.3
 },
 {
 "asOf": "2026-06-30",
@@ -1042,9 +1042,9 @@
 "VENUSREM.NS",
 "WHEELS.NS"
 ],
-"ret": 0.00085,
-"bench": 0.01063,
-"turnover": 0.55
+"ret": 0.00105,
+"bench": 0.01094,
+"turnover": 0.5
 },
 {
 "asOf": "2026-07-31",
@@ -1071,7 +1071,7 @@
 "WHEELS.NS"
 ],
 "ret": 0.05464,
-"bench": 0.02203,
+"bench": 0.02236,
 "turnover": 0.3
 },
 {
@@ -1084,11 +1084,11 @@
 "DCBBANK.NS",
 "GVPIL.NS",
 "IDEA.NS",
+"INDOBORAX.NS",
 "JAYBARMARU.NS",
 "JAYNECOIND.NS",
 "KTKBANK.NS",
 "MAHABANK.NS",
-"MOSCHIP.NS",
 "NATIONALUM.NS",
 "SKMEGGPROD.NS",
 "SOUTHBANK.NS",
@@ -1098,9 +1098,9 @@
 "VENUSREM.NS",
 "WHEELS.NS"
 ],
-"ret": -0.01732,
-"bench": -0.02562,
-"turnover": 0.2
+"ret": -0.01716,
+"bench": -0.02536,
+"turnover": 0.25
 },
 {
 "asOf": "2026-09-30",
@@ -1126,9 +1126,37 @@
 "UNIPARTS.NS",
 "VENUSREM.NS"
 ],
-"ret": -0.06681,
-"bench": -0.05937,
-"turnover": 0.25
+"ret": -0.06661,
+"bench": -0.05941,
+"turnover": 0.2
+},
+{
+"asOf": "2026-10-30",
+"picks": [
+"AKUMS.NS",
+"APCOTEXIND.NS",
+"CHENNPETRO.NS",
+"GESHIP.NS",
+"GVPIL.NS",
+"IDEA.NS",
+"INDOBORAX.NS",
+"INDORAMA.NS",
+"JINDALSAW.NS",
+"KTKBANK.NS",
+"MAHSEAMLES.NS",
+"MANINDS.NS",
+"MARKSANS.NS",
+"MAYURUNIQ.NS",
+"SPORTKING.NS",
+"STAR.NS",
+"SYNCOMF.NS",
+"TBZ.NS",
+"TMB.NS",
+"UNIPARTS.NS"
+],
+"ret": 0.04418,
+"bench": 0.0664,
+"turnover": 0.45
 }
 ],
 "forward": [
@@ -1588,39 +1616,39 @@
 ],
 "latestRanking": {
 "asOf": "2026-11-30",
-"eligible": 893,
+"eligible": 878,
 "picks": [
 {
 "s": "GVPIL.NS",
-"score": 92.4,
+"score": 92.3,
 "value": 94.6,
-"momentum": 90.2,
+"momentum": 90.1,
 "ind": "Capital Goods"
 },
 {
 "s": "KTKBANK.NS",
-"score": 89.7,
-"value": 86.2,
-"momentum": 93.3,
+"score": 89.9,
+"value": 86.6,
+"momentum": 93.2,
 "ind": "Financial Services"
 },
 {
 "s": "SPORTKING.NS",
-"score": 89.1,
+"score": 89.0,
 "value": 82.5,
-"momentum": 95.7,
+"momentum": 95.6,
 "ind": "Textiles"
 },
 {
 "s": "JINDALSAW.NS",
-"score": 88.4,
+"score": 88.3,
 "value": 93.0,
-"momentum": 83.7,
+"momentum": 83.6,
 "ind": "Capital Goods"
 },
 {
 "s": "INDORAMA.NS",
-"score": 88.1,
+"score": 88.0,
 "value": 95.0,
 "momentum": 81.1,
 "ind": "Textiles"
@@ -1636,20 +1664,20 @@
 "s": "UTTAMSUGAR.NS",
 "score": 87.0,
 "value": 94.6,
-"momentum": 79.4,
+"momentum": 79.3,
 "ind": "Fast Moving Consumer Goods"
 },
 {
 "s": "MAYURUNIQ.NS",
 "score": 86.8,
 "value": 89.4,
-"momentum": 84.2,
+"momentum": 84.1,
 "ind": "Consumer Durables"
 },
 {
 "s": "BODALCHEM.NS",
-"score": 85.9,
-"value": 73.4,
+"score": 86.1,
+"value": 73.8,
 "momentum": 98.5,
 "ind": "Chemicals"
 },
@@ -1657,36 +1685,29 @@
 "s": "NITINSPIN.NS",
 "score": 85.7,
 "value": 77.5,
-"momentum": 93.9,
+"momentum": 93.8,
 "ind": "Textiles"
 },
 {
 "s": "AKUMS.NS",
 "score": 85.2,
-"value": 78.8,
-"momentum": 91.5,
+"value": 78.9,
+"momentum": 91.4,
 "ind": "Healthcare"
-},
-{
-"s": "MARKSANS.NS",
-"score": 85.0,
-"value": 81.8,
-"momentum": 88.2,
-"ind": "Healthcare"
-},
-{
-"s": "SUNFLAG.NS",
-"score": 84.9,
-"value": 80.7,
-"momentum": 89.2,
-"ind": "Capital Goods"
 },
 {
 "s": "TMB.NS",
-"score": 84.9,
-"value": 81.3,
-"momentum": 88.5,
+"score": 84.8,
+"value": 81.2,
+"momentum": 88.4,
 "ind": "Financial Services"
+},
+{
+"s": "SUNFLAG.NS",
+"score": 84.8,
+"value": 80.6,
+"momentum": 89.1,
+"ind": "Capital Goods"
 },
 {
 "s": "TBZ.NS",
@@ -1696,18 +1717,18 @@
 "ind": "Consumer Durables"
 },
 {
+"s": "MARKSANS.NS",
+"score": 84.7,
+"value": 81.3,
+"momentum": 88.1,
+"ind": "Healthcare"
+},
+{
 "s": "CHENNPETRO.NS",
 "score": 84.0,
 "value": 83.3,
-"momentum": 84.7,
+"momentum": 84.6,
 "ind": "Oil Gas & Consumable Fuels"
-},
-{
-"s": "MANINDS.NS",
-"score": 83.3,
-"value": 76.3,
-"momentum": 90.4,
-"ind": "Capital Goods"
 },
 {
 "s": "WHEELS.NS",
@@ -1717,8 +1738,15 @@
 "ind": "Automobile and Auto Components"
 },
 {
+"s": "MANINDS.NS",
+"score": 83.2,
+"value": 76.1,
+"momentum": 90.3,
+"ind": "Capital Goods"
+},
+{
 "s": "GESHIP.NS",
-"score": 83.1,
+"score": 83.0,
 "value": 82.8,
 "momentum": 83.3,
 "ind": "Services"
@@ -1727,7 +1755,7 @@
 "s": "DHAMPURSUG.NS",
 "score": 82.8,
 "value": 90.2,
-"momentum": 75.5,
+"momentum": 75.4,
 "ind": "Fast Moving Consumer Goods"
 }
 ]

@@ -1,0 +1,15 @@
+{
+"strategy": "value-momentum-top20-1cr (shadow)",
+"shadow": true,
+"rules": {
+"top": 20,
+"minLiquidityCrPerDay": 1,
+"costRoundTrip": 0.004,
+"rank": "mean of value-within-sector and 12-1 momentum percentiles",
+"rebalance": "monthly; trades at the first close after the picks are published"
+},
+"forwardStart": "2026-12-31",
+"generatedAt": "2026-12-05T04:37:04+00:00",
+"replay": [],
+"forward": []
+}
