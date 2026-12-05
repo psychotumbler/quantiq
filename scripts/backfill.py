@@ -581,6 +581,7 @@ def timing(base):
             times.append(round(time.time() - t, 2))
         print(f"TIME {p:45s}", times, "bytes", len(body or b""))
     t = time.time(); algocheck(base); print("TIME /api/algo (factor bot)", round(time.time() - t, 2))
+    algocheck2(base)
     try:
         t = time.time()
         with urllib.request.urlopen(urllib.request.Request(f"{base}/api/intel", headers={"User-Agent": UA}), timeout=120) as r:
@@ -649,6 +650,22 @@ def ydebug(base):
         for k in sorted(ser):
             pts = ser[k]
             print("  ", k, len(pts), pts[-1] if pts else None)
+
+
+def algocheck2(base):
+    """The second factor bot (Rs 2 cr floor) as the live API runs it."""
+    payload = json.dumps({"bots": [{"id": "chk2", "name": "check 2cr", "strategy": "factor-vm-2cr", "symbols": [],
+                                    "startingCapital": 1000000, "startDate": "2026-11-30", "costBps": 20, "currency": "INR"}]}).encode()
+    req = urllib.request.Request(f"{base}/api/algo", data=payload, headers={"User-Agent": UA, "Content-Type": "application/json"})
+    try:
+        r = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]["results"][0]
+        p = r.get("portfolio") or {}
+        print("algo 2cr: warning", r.get("warning"), "| forwardMonths", p.get("forwardMonths"), "latest", (p.get("latest") or {}).get("asOf"),
+              "published", (p.get("latest") or {}).get("published"), "eligible", (p.get("latest") or {}).get("eligible"),
+              "trades", len(r.get("trades", [])), "from", r.get("from"))
+        print("algo 2cr picks:", ", ".join(x.get("s", "") for x in ((p.get("latest") or {}).get("picks") or [])))
+    except Exception as e:  # noqa: BLE001
+        print("algo 2cr check failed:", e)
 
 
 def algocheck(base):
