@@ -646,7 +646,10 @@ def stocksweep(base):
         pcts = [x.get("percentile") for x in fp.get("factors", [])]
         if any(p is not None and not (0 <= p <= 100) for p in pcts): flags.append(f"percentiles={pcts}")
         if not (d.get("priceHistory") or []): flags.append("no history")
-        if bad: flags.append("text:" + ",".join(bad))
+        if bad:
+            flags.append("text:" + ",".join(bad))
+            for w in bad:
+                k = txt.find(w); print(f"   context {sym} {w}: ...{txt[max(0, k - 160):k + 60]}...")
         print(f"SW {sym:14s} {dt_:5.1f}s price {price} pe {pe and round(pe, 1)} score {num(comp.get('totalScore'))} {comp.get('signal')} factors {len(pcts)} "
               f"dcf {round(iv, 1) if iv else None} beta {beta} news {len(d.get('news') or [])} notes {len(d.get('notes') or [])} "
               f"class {(d.get('classification') or {}).get('sector')} | FLAGS {flags}")
