@@ -13,7 +13,7 @@ on:
         required: false
         default: "26"
       symbols:
-        description: "nsefin only: comma-separated NSE symbols to (re)fetch; empty = whole universe"
+        description: "nsefin: NSE symbols to (re)fetch (empty = whole universe); stocksweep: symbols to check (empty = the default 43)"
         required: false
         default: ""
 

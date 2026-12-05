@@ -618,7 +618,8 @@ def stocksweep(base):
     import urllib.parse as _up
     def num(x):
         return x if isinstance(x, (int, float)) and not isinstance(x, bool) else None
-    for sym in SWEEP:
+    pick = [x.strip() for x in os.environ.get("NSEFIN_SYMBOLS", "").split(",") if x.strip()]
+    for sym in (pick or SWEEP):
         t0 = time.time()
         raw = get(f"{base}/api/stock/{_up.quote(sym)}", attempts=2)
         dt_ = round(time.time() - t0, 1)
