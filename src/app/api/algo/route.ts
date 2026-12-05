@@ -17,7 +17,10 @@ import fallbackSchedule from "@/algo/schedule-fallback.json";
 
 const MAX_BOTS = 12;
 const MAX_SYMBOLS = 20;
-const STRATEGIES = new Set(["sma-cross", "rsi-reversion", "macd-cross", "factor-vm"]);
+const STRATEGIES = new Set(["sma-cross", "rsi-reversion", "macd-cross", "factor-vm", "factor-vm-2cr"]);
+/** Factor portfolios and the published schedule each one trades (see scripts/eval/monthly_portfolio.py). */
+const FACTOR_FILES: Record<string, string> = { "factor-vm": "schedule.json", "factor-vm-2cr": "schedule-2cr.json" };
+const isFactor = (s: string) => s in FACTOR_FILES;
 const BENCHMARK_IN = "^CRSLDX"; // Nifty 500
 
 export interface AlgoRouteData {
@@ -39,7 +42,7 @@ function parseBots(body: unknown): BotConfig[] | null {
       typeof b.id !== "string" ||
       typeof b.name !== "string" ||
       !STRATEGIES.has(String(b.strategy)) ||
-      (symbols.length === 0 && b.strategy !== "factor-vm") ||
+      (symbols.length === 0 && !isFactor(String(b.strategy))) ||
       !(Number(b.startingCapital) > 0) ||
       !/^\d{4}-\d{2}-\d{2}$/.test(String(b.startDate))
     ) {
@@ -74,17 +77,18 @@ export async function POST(request: Request): Promise<Response> {
     const provider = getProvider();
     const sample = isSampleData(provider.id);
 
-    // The factor portfolio trades whatever the monthly pipeline published.
-    const factorBots = bots.filter((b) => b.strategy === "factor-vm");
-    const schedule: Schedule | null = factorBots.length
-      ? (await getPublished<Schedule>("schedule.json")) ?? (fallbackSchedule as unknown as Schedule)
-      : null;
-    const factorSymbols = schedule
-      ? [...new Set(schedule.forward.flatMap((m) => m.picks.map((p) => p.s))), BENCHMARK_IN]
-      : [];
+    // Each factor portfolio trades whatever the monthly pipeline published for it.
+    const wanted = [...new Set(bots.map((b) => b.strategy).filter(isFactor))];
+    const schedules = new Map<string, Schedule | null>();
+    await Promise.all(wanted.map(async (id) => {
+      const published = await getPublished<Schedule>(FACTOR_FILES[id]);
+      schedules.set(id, published ?? (id === "factor-vm" ? (fallbackSchedule as unknown as Schedule) : null));
+    }));
+    const heldBy = (sch: Schedule | null) => (sch ? [...new Set(sch.forward.flatMap((m) => m.picks.map((p) => p.s)))] : []);
+    const factorSymbols = wanted.length ? [...new Set([...[...schedules.values()].flatMap(heldBy), BENCHMARK_IN])] : [];
 
     // One price download per unique symbol, shared across bots.
-    const symbols = [...new Set([...bots.filter((b) => b.strategy !== "factor-vm").flatMap((b) => b.symbols), ...factorSymbols])];
+    const symbols = [...new Set([...bots.filter((b) => !isFactor(b.strategy)).flatMap((b) => b.symbols), ...factorSymbols])];
     const bars = new Map<string, PriceData[]>();
     const currency = new Map<string, string>();
 
@@ -108,8 +112,13 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     const results = bots.map((bot) => {
-      if (bot.strategy === "factor-vm" && schedule) {
-        const held = factorSymbols.filter((s) => s !== BENCHMARK_IN);
+      if (isFactor(bot.strategy)) {
+        const schedule = schedules.get(bot.strategy) ?? null;
+        if (!schedule) {
+          return { ...runPaperBot({ ...bot, symbols: [] }, {}), currency: "INR",
+                   warning: "This portfolio's first picks have not been published yet. Check back after the next publication." };
+        }
+        const held = heldBy(schedule);
         return runPortfolioBot(bot, schedule, Object.fromEntries(held.map((s) => [s, bars.get(s) ?? []])), bars.get(BENCHMARK_IN) ?? []);
       }
       const barsBySymbol = Object.fromEntries(bot.symbols.map((s) => [s, bars.get(s) ?? []]));

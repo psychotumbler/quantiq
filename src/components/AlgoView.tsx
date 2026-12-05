@@ -49,18 +49,24 @@ const DEFAULT_BOTS: BotConfig[] = [
 ];
 
 const STRATEGY_IDS = Object.keys(STRATEGIES) as StrategyId[];
-type BotStrategy = StrategyId | "factor-vm";
+type BotStrategy = StrategyId | "factor-vm" | "factor-vm-2cr";
 
 /** First month-end of the factor portfolio's live forward test. */
 const FACTOR_FORWARD_START = "2026-11-30";
 
 const FACTOR = {
   label: "Factor portfolio — value + momentum",
-  rule: "Holds the 20 NSE stocks ranking highest on value-within-sector and 12-month momentum, published at each month-end; rebalances at the next close. Picks the stocks itself.",
+  rule: "Holds the 20 NSE stocks ranking highest on value-within-sector and 12-month momentum, published at each month-end; rebalances at the next close. Picks the stocks itself. Only stocks trading ₹5 cr+ a day.",
 };
+const FACTOR_2CR = {
+  label: "Factor portfolio — ₹2 cr liquidity floor",
+  rule: "The same rule with a lower liquidity floor (₹2 cr a day), so it can hold smaller companies. A second forward test, started 5 Dec 2026, to compare against the ₹5 cr version.",
+};
+const FACTOR_IDS = ["factor-vm", "factor-vm-2cr"] as const;
+const isFactorId = (id: BotStrategy): id is (typeof FACTOR_IDS)[number] => (FACTOR_IDS as readonly string[]).includes(id);
 
 function strategyMeta(id: BotStrategy) {
-  return id === "factor-vm" ? FACTOR : STRATEGIES[id];
+  return id === "factor-vm" ? FACTOR : id === "factor-vm-2cr" ? FACTOR_2CR : STRATEGIES[id];
 }
 
 function pct(v: number | null): string {
@@ -74,7 +80,7 @@ function pct(v: number | null): string {
 function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
   const [name, setName] = useState("");
   const [strategy, setStrategy] = useState<BotStrategy>("sma-cross");
-  const isFactor = strategy === "factor-vm";
+  const isFactor = isFactorId(strategy);
   const [symbols, setSymbols] = useState<string[]>([]);
   const [draft, setDraft] = useState("");
   const [capital, setCapital] = useState(100000);
@@ -98,7 +104,7 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
     if (symbols.length === 0 && !isFactor) return;
     onCreate({
       id: `bot-${Date.now()}`,
-      name: name.trim() || (isFactor ? "Factor portfolio" : `${STRATEGIES[strategy as StrategyId].label} bot`),
+      name: name.trim() || (isFactor ? (strategy === "factor-vm-2cr" ? "Factor portfolio (₹2 cr)" : "Factor portfolio") : `${STRATEGIES[strategy as StrategyId].label} bot`),
       strategy,
       symbols: isFactor ? [] : symbols,
       startingCapital: Math.max(1000, capital),
@@ -145,17 +151,20 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
                   <span className="block text-xs text-gray-500">{STRATEGIES[id].rule}</span>
                 </button>
               ))}
-              <button
-                type="button"
-                onClick={() => setStrategy("factor-vm")}
-                className={`block w-full rounded-md border px-3 py-2 text-left text-sm ${
-                  isFactor ? "border-emerald-500 bg-emerald-500/10" : "border-gray-700 hover:border-gray-500"
-                }`}
-              >
-                <span className="font-medium text-gray-100">{FACTOR.label}</span>
-                <span className="ml-2 rounded border border-sky-500/30 px-1 text-[10px] text-sky-300">forward test</span>
-                <span className="block text-xs text-gray-500">{FACTOR.rule}</span>
-              </button>
+              {FACTOR_IDS.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setStrategy(id)}
+                  className={`block w-full rounded-md border px-3 py-2 text-left text-sm ${
+                    strategy === id ? "border-emerald-500 bg-emerald-500/10" : "border-gray-700 hover:border-gray-500"
+                  }`}
+                >
+                  <span className="font-medium text-gray-100">{strategyMeta(id).label}</span>
+                  <span className="ml-2 rounded border border-sky-500/30 px-1 text-[10px] text-sky-300">forward test</span>
+                  <span className="block text-xs text-gray-500">{strategyMeta(id).rule}</span>
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -165,8 +174,10 @@ function BotBuilder({ onCreate }: { onCreate: (bot: BotConfig) => void }) {
             <div className="rounded-md border border-gray-800 bg-gray-950 p-3 text-xs text-gray-400">
               This bot chooses its own stocks from the NSE universe each month, so there is nothing to
               add. It trades only picks published after its start, which makes its record a genuine
-              out-of-sample test. In backtesting it beat the market in 2023–24 but only roughly
-              matched it in the 2025–26 test period, so treat it as an experiment.
+              out-of-sample test.{" "}
+              {strategy === "factor-vm-2cr"
+                ? "In the official-data backtest the ₹2 cr floor did better than ₹5 cr (2024–26: +15.8% vs +5.5% for its benchmark), but that edge is not statistically reliable and the backtest flatters small, illiquid stocks. Run it next to the ₹5 cr bot to compare them on real months."
+                : "In backtesting it beat the market in 2023–24 but only roughly matched it in the 2025–26 test period, so treat it as an experiment."}
             </div>
           ) : (
           <div>
@@ -360,7 +371,7 @@ function BotCard({
     <Panel
       title={config.name}
       subtitle={result.portfolio
-        ? `${FACTOR.label} · top 20 NSE · ${result.trades.length ? `trading since ${result.from}` : `starts ${config.startDate}`}`
+        ? `${strategyMeta(config.strategy).label} · top 20 NSE · ${result.trades.length ? `trading since ${result.from}` : `starts ${config.startDate}`}`
         : `${strategyMeta(config.strategy).label} · ${config.symbols.join(", ")} · since ${result.from}`}
       action={
         <button type="button" onClick={onRemove} className="rounded-md border border-gray-700 px-2.5 py-1 text-xs text-gray-400 hover:border-red-500 hover:text-red-300">

@@ -37,8 +37,9 @@ import type { PortfolioInfo } from "@/algo/portfolio";
 export interface BotConfig {
   id: string;
   name: string;
-  /** A per-symbol timing rule, or "factor-vm": the monthly top-20 factor portfolio (src/algo/portfolio.ts). */
-  strategy: StrategyId | "factor-vm";
+  /** A per-symbol timing rule, or a monthly top-20 factor portfolio (src/algo/portfolio.ts):
+   *  "factor-vm" (₹5 cr/day liquidity floor) or "factor-vm-2cr" (₹2 cr/day, second bot from 5 Dec 2026). */
+  strategy: StrategyId | "factor-vm" | "factor-vm-2cr";
   symbols: string[];
   startingCapital: number;
   /** ISO date the bot began paper trading. Signals before it are ignored. */
@@ -264,7 +265,7 @@ export function runPaperBot(
       continue;
     }
     prepared.set(symbol, bars);
-    if (config.strategy === "factor-vm") continue; // handled by runPortfolioBot
+    if (config.strategy === "factor-vm" || config.strategy === "factor-vm-2cr") continue; // handled by runPortfolioBot
     for (const e of signalEvents(config.strategy, symbol, bars, config.startDate)) events.push(e);
   }
 
