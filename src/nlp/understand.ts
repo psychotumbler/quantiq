@@ -305,7 +305,7 @@ const SOFT_ROUNDUP = /\b(stocks? to buy|stock (to watch|in focus|in news))\b/i;
 const OPINION = /\b(should (you|investors) (buy|sell|subscribe)|buy,? sell,? or hold|what should investors do|time to buy|worth buying|should you buy|book profit\?|experts? (advice|explain|views)|target price, stop[- ]loss)\b/i;
 
 const ROUNDUP_TITLE =
-  /\b(round[-\s]?up|roundup|wrap|at a glance|stock of the day|week ahead|(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(other\s+|[\w-]+\s+){0,2}(stocks|firms|companies)|stocks (to watch|in focus|in news)|movers|top (gainers|losers|picks|stocks)|top \d+|\d+ (stocks|companies|shares|smallcaps|midcaps)|companies including|market live|news briefs?|digest|what to watch|buzzing stocks|results calendar|earnings calendar)\b/i;
+  /\b(round[-\s]?up|roundup|wrap|at a glance|stock of the day|week ahead|(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(other\s+|[\w-]+\s+){0,2}(stocks|firms|companies)|stocks (to watch|in focus|in news)|movers|top (gainers|losers|picks|stocks)|(best|top)\s+(\w+\s+){0,3}stocks|and \d+ (more|others)|top \d+|\d+ (stocks|companies|shares|smallcaps|midcaps)|companies including|market live|news briefs?|digest|what to watch|buzzing stocks|results calendar|earnings calendar)\b/i;
 
 function looksLikeRoundup(title: string, body: string, primaryCount: number): boolean {
   if (ROUNDUP_TITLE.test(title)) return true;

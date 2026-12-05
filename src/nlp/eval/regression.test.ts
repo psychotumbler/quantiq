@@ -105,6 +105,8 @@ const FLOORS: Record<string, Record<string, number>> = {
   // heldout4: drawn 5 Dec (seed 20261205), labels committed blind in 799e2e6, measured untouched once:
   // 79.6 / 96.3 / 85.4 / 96.1 / 26.7 / 88.9 (%); after fixing 2 labelling errors (wrap convention,
   // 4 ticker maps; meta.corrections): 89.4 / 94.3 / 83.9 / 96.1 / 50.0 / 33.3. No floors until tuned.
+  // tuned 5 Dec (T42): 98.1 / 98.9 / 92.5 / 99.3 / 66.7 / 40.0 (round-ups: only 6 true, too few for a floor)
+  heldout4: { subjectPrecision: 0.97, subjectRecall: 0.97, eventAccuracy: 0.91, amountAccuracy: 0.98 },
   heldout2: { subjectPrecision: 0.96, subjectRecall: 0.95, eventAccuracy: 0.93, amountAccuracy: 0.94, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 

@@ -110,3 +110,33 @@ describe("a state or scheme as the subject is policy (4 Dec 2026)", () => {
     ["CtrlS to invest ₹10,000 cr to set up 150 MW data centre in Bihar", "expansion"],
   ])("%s", (t, want) => expect(top(t)).toBe(want));
 });
+
+describe("heldout4 event misses (5 Dec 2026)", () => {
+  const top = (t: string) => detectEvents(t)[0]?.type ?? null;
+  it.each([
+    ["Ola Electric ordered to refund ₹11 lakh over faulty e-scooter", "legal"],
+    ["Arvind Fashions India Retail Expansion Plans", "expansion"],
+    ["The Karnataka Bank: Mr Udaya Kumar Hebbar assumes charge as Managing Director & CEO", "management"],
+    ["Port Authority’s $1.1 Billion Muni Deal Attracts Solid Demand", "debt"],
+    ["Aeron Composite Limited Reports ₹129.81 Crore H1 Revenue Under Ind AS", "earnings"],
+    ["Tata Steel’s debt may rise to ₹1.2 lakh crore over next 12-18 months: Moody’s", "debt"],
+    ["Larsen & Toubro to build two corvettes for the Indian Navy", "order-win"],
+    ["BASF, Aether to set up light stabilisers manufacturing plant in Gujarat", "expansion"],
+    ["Inox India promoter member disposes shares for ₹9.30 lakh", "stake-change"],
+    ["Anuh Pharma concludes GST probe, pays ₹1.87 crore in dues and interest", "enforcement"],
+    ["RateGain Travel Technologies secures ₹340 crore loan from HDFC Bank for subsidiary refinancing", "debt"],
+    ["Zydus Lifesciences' Ahmedabad plant clears USFDA inspection with zero observations", "approval"],
+    ["HMM Plans $3.14 Billion in Terminal Acquisitions", "m&a"],
+    ["Razorpay Reveals RM21.67 Million Curlec Breach Ahead of IPO", "legal"],
+    ["India accelerates maritime expansion, targets over 700 MTPA additional port capacity by 2030", "policy"],
+    ["Dalmia Bharat board approves ₹700 crore share buyback at up to ₹1,850 per share", "stake-change"],
+    ["GIVA secures ₹90 crore in BlackSoil funding to support retail expansion plans", "fundraise"],
+    ["Tata Steel to invest up to Rs 32,266 crore in APL Apollo acquisition", "m&a"],
+  ])("%s", (t, want) => expect(top(t)).toBe(want));
+  it.each([
+    "Palantir Stock Monitors Multiple Buy Points. Wall Street Watches.",
+    "Down 26% This Year, Is It Time to Buy Salesforce Stock Before Earnings?",
+  ])("no deal in: %s", (t) => expect(["m&a", "fundraise", "stake-change"]).not.toContain(top(t)));
+  it("an open offer under a SEBI deadline stays a deal", () =>
+    expect(top("Tata Steel–APL Apollo Deal: SEBI Extends Public Statement Deadline To Dec. 8 For Open Offer")).not.toBe("policy"));
+});

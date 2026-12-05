@@ -34,6 +34,12 @@ export interface EventDef {
   weight: number;
 }
 
+/** "Profit rises 20%": a reported move (tells results from forward-looking guidance). */
+const REPORTED_NUMBERS = /\b(profit|revenue|net (profit|loss)|PAT|EBITDA)\b[^.]{0,30}\b(ris(e|es)|jump(s|ed)?|surge(s|d)?|fall(s)?|decline(s|d)?|drop(s|ped)?|up|down|grew|grow(s|th))\b[^.]{0,20}\d/i;
+
+/** "Q2 profit", "FY26 revenue": a period plus a figure. */
+const PERIOD_FIGURE = /\b(Q[1-4](\s?FY\d{2})?|quarter(ly)?|half[- ]year|annual|FY\d{2})\b[^.]{0,40}\b(results?|profit|revenue|earnings|PAT|EBITDA|net (profit|loss)|topline|bottomline|orders|order inflow|sales)\b/i;
+
 /** Weak m&a cues: they only count when nothing more specific fired. */
 const LONE_MERGER = /\bmerger\b/i;
 const MONEY_DEAL = /\b(crore|cr|billion|bn|million)\s+(?:(?!block\b|bulk\b)\w+\s+){0,2}deal\b(?!\s+(to|for)\s+(supply|build|deliver|provide|manufacture|install))/i;
@@ -50,6 +56,7 @@ export const EVENTS: readonly EventDef[] = [
     /\b(orders?|contracts?|LoA)\b[^.]{0,30}\b(terminated|cancelled|canceled|scrapped|revoked)\b/i,
   ]},
   { type: "order-win", label: "Order or contract win", polarity: "positive", weight: 0.85, triggers: [
+    /\bto (build|supply|deliver|manufacture)\b[^.]{0,50}\bfor (the )?(Indian )?(Navy|Army|Air Force|IAF|Railways|Coast Guard|Defen[cs]e Ministry|MoD)\b/i,
     /\b(bag(s|ged|ging)?|win(s|ning)?|won|secur(e|es|ed|ing)|receiv(e|es|ed|ing)|award(ed)?|clinch(es|ed)?|land(s|ed)?)\b[^.]{0,60}\b(orders?|contracts?|tenders?|projects?|mandates?|LoAs?|letters? of (award|intent)|work orders?)\b/i,
     /\b(orders?|contracts?|tenders?|projects?)\b[^.]{0,40}\b(award(ed)?|bagged|won|secured|granted)\b/i,
     /\b(order|contract|project|deal)\s+wins?\b/i,
@@ -86,8 +93,9 @@ export const EVENTS: readonly EventDef[] = [
     /\b(capital|equity|fund)[- ]?rais(e|es|ing)\b|\bfundrais(e|es|ing)\b/i,
   ]},
   { type: "earnings", label: "Results", polarity: "mixed", weight: 0.7, triggers: [
-    /\b(Q[1-4](\s?FY\d{2})?|quarter(ly)?|half[- ]year|annual|FY\d{2})\b[^.]{0,40}\b(results?|profit|revenue|earnings|PAT|EBITDA|net (profit|loss)|topline|bottomline|orders|order inflow|sales)\b/i,
-    /\b(profit|revenue|net (profit|loss)|PAT|EBITDA)\b[^.]{0,30}\b(ris(e|es)|jump(s|ed)?|surge(s|d)?|fall(s)?|decline(s|d)?|drop(s|ped)?|up|down|grew|grow(s|th))\b[^.]{0,20}\d/i,
+    /\b(H1|H2|Q[1-4]|half[- ]year(ly)?|nine[- ]month)\s+(revenue|results?|profit|net profit|PAT|EBITDA|earnings)\b/i,
+    PERIOD_FIGURE,
+    REPORTED_NUMBERS,
     /\b(beats?|miss(es|ed)?)\b[^.]{0,25}\b(estimates?|expectations?|street)\b/i,
     /\b(un)?audited (financial )?results\b|\bfinancial results\b/i,
   ]},
@@ -98,10 +106,14 @@ export const EVENTS: readonly EventDef[] = [
     /\b(EIR|establishment inspection report)\b/,
   ]},
   { type: "enforcement", label: "Penalty or regulatory action", polarity: "negative", weight: 0.8, triggers: [
+    /\b(GST|tax|ED|CBI|SFIO|DGGI)\s+(probe|investigation|search|raid)\b/i,
+    /\bpays?\b[^.]{0,30}\b(dues|penalty|fine|interest and penalty)\b/i,
     /\b(penalt\w+|fine(s|d)?|show[- ]cause|notice|ban(s|ned)?|suspend\w+|revok\w+|strictures?|sanction\w+)\b[^.]{0,50}\b(SEBI|RBI|USFDA|FDA|CCI|ED|income tax|GST|NCLT|court|regulator|ministry)\b/i,
     /\b(SEBI|RBI|USFDA|FDA|CCI|ED|GST|DRI|CBI)\b[^.]{0,50}\b(penalt\w+|fine(s|d)?|bars?|barred|action against|raid(s|ed)?|search(es)?|summons|observations?|Form 483|warning letter|import alert)\b/i,
   ]},
   { type: "expansion", label: "Capex or expansion", polarity: "positive", weight: 0.65, triggers: [
+    /\bexpansion plans?\b/i,
+    /\bset(s|ting)? up\b[^.]{0,60}\b(plant|facility|unit|factory|manufacturing)\b/i,
     /\b(invest(s|ment|ing)?|capex|set(s|ting)? up|commission\w+|expan\w+(?![^.]{0,30}\bstake)|new (plant|facility|factory|unit|capacity|line))\b[^.]{0,50}\b(crore|cr|billion|million|MW|GW|tonnes?|TPA|MTPA|units?)\b/i,
     /\b(greenfield|brownfield|foundation stone|ground[- ]breaking|capacity (addition|expansion)|final investment decision)\b/i,
     /\b(crore|cr|billion|million|bn|mn)\b[^.]{0,15}(?<!anchor\s)\b(investment|capex|expansion)\b(?!\s+(from|by)\b(?!\s+(20\d\d|FY)))/i,
@@ -119,16 +131,22 @@ export const EVENTS: readonly EventDef[] = [
     /\b(port|airport|terminal|plant|capacity|network) expansion\b/i,
   ]},
   { type: "management", label: "Management change", polarity: "neutral", weight: 0.64, triggers: [
+    /\bassumes? (charge|office)\b/i,
     /\b(appoint\w+|nam(es|ed)|elevat\w+|resign\w+|step(s|ping) down|quit(s)?|exits?|take(s)? over as)\b[^.]{0,40}\b(CEO|CFO|MD|managing director|chairman|chairperson|director|CTO|COO|president)\b/i,
     /\b(CEO|CFO|MD|managing director|chairman)\b[^.]{0,30}\b(resign\w+|appoint\w+|quits?|exits?|steps? down)\b/i,
   ]},
   { type: "debt", label: "Debt or rating", polarity: "mixed", weight: 0.55, triggers: [
+    /\b(muni|municipal) (bond|deal|sale)s?\b/i,
+    /\bdebt\b[^.]{0,15}\b(may|could|will|to|set to|seen)\s+(rise|climb|swell|fall|decline|hit)\b/i,
+    /\b(secur\w*|rais\w*|avail\w*|gets?|obtain\w*)\b[^.]{0,30}\b(term )?loans?\b/i,
     /\b(CRISIL|ICRA|CARE Ratings|India Ratings|Moody'?s|S&P|Fitch)\b[^.]{0,50}\b(upgrad\w+|downgrad\w+|rating|outlook|affirm\w+|revis\w+)\b/i,
     /\b(NCD|bond(s)?|debenture|term loan|refinanc\w+|repay\w+|prepay\w+|default\w*|debt reduction)\b[^.]{0,40}\b(crore|cr|billion|million|issue|raise)\b/i,
     /\bdebt[- ]free\b|\braise debt\b|\b(dollar|debut|green|masala|perpetual|AT1|tier[- ]?2)\s+bonds?\b/i,
     /\b(credit (metrics|profile|rating)|ratings?)\b[^.]{0,60}\b(Moody'?s|Fitch|CRISIL|ICRA|CARE Ratings|India Ratings)\b/i,
   ]},
   { type: "legal", label: "Legal or insolvency", polarity: "negative", weight: 0.7, triggers: [
+    /\bordered to (refund|pay|compensate)\b/i,
+    /\b(data |security )?breach\b|\bcyber ?attack\b|\bhack(ed|ing)?\b|\bdata leak\b/i,
     /\b(lawsuit|sue(s|d)?|litigation|arbitration|tribunal|insolvency|bankruptcy|IBC|liquidation|winding up|contempt)\b/i,
     /\b(NCLT|NCLAT|Supreme Court|High Court)\b[^.]{0,40}\b(order|ruling|verdict|plea|petition|stay)\b/i,
     /\b(HC|SC|NCLT|NCLAT|SAT|DOJ)\b(?!\s+[A-Z][a-z]+(’|')s\b)/,
@@ -138,6 +156,8 @@ export const EVENTS: readonly EventDef[] = [
     /\b(launch\w+|unveil\w+|introduc\w+|roll(s|ed)? out|debut(s|ed)?)\b[^.]{0,40}\b(product|service|platform|model|variant|range|app|brand|offering)\b/i,
   ]},
   { type: "stake-change", label: "Stake or block deal", polarity: "mixed", weight: 0.66, triggers: [
+    /\bdispos(es?|ed|al of)\b[^.]{0,20}\bshares\b/i,
+    /\b(share|equity|stock)\s+buy-?backs?\b|\bbuy-?backs?\s+(offer|of shares|programme|program|plan|proposal|opens?|closes?|at|worth|price|record date|to (open|close))\b|\b(consider|mull|approv|announc|launch|first-ever)\w*\b[^.]{0,30}\bbuy-?back\b|\bbuy-?back\b[^.]{0,30}\b(crore|cr|million|billion)\b/i,
     /\b(block deal|bulk deal|promoter(s)? (sell|sold|buy|bought|pledg\w+|rais\w+)|stake (sale|buy|purchase|increase|cut))\b/i,
     /\b(FII|FPI|DII|mutual fund)s?\b[^.]{0,30}\b(buy|bought|sell|sold|increase|cut|rais\w+|trim\w+)\b[^.]{0,20}\bstake\b/i,
     /\b(offload\w*|sell\w*|sold|trim\w*|reduc\w+|cut\w*|divest\w*|dilut\w+|pare\w*|hike\w*|increas\w+|expand\w*|rais\w+|boost\w*|ups?)\b[^.]{0,40}\bstakes?\b/i,
@@ -439,6 +459,33 @@ export function detectEvents(rawText: string): DetectedEvent[] {
       hits.push({ type: "order-win", label: ow.label, polarity: ow.polarity, weight: ow.weight, trigger: maHit.trigger, confidence: 0 });
     }
   }
+  // "Plant clears USFDA inspection with zero observations": a clean inspection.
+  if (/\b(zero|no|nil) observations\b|\bclears?\b[^.]{0,30}\binspection\b/i.test(head) && hits.some((h) => h.type === "enforcement")) {
+    drop("enforcement");
+    if (!hits.some((h) => h.type === "approval")) {
+      const a = EVENTS.find((d) => d.type === "approval")!;
+      hits.push({ type: "approval", label: a.label, polarity: a.polarity, weight: a.weight, trigger: "clean inspection", confidence: 0 });
+    }
+  }
+  // "HMM plans $3.14 billion in terminal acquisitions": buying, not building.
+  if (/\bacquisitions?\b/i.test(head) && hits.some((h) => h.type === "expansion") && !hits.some((h) => h.type === "m&a")) {
+    drop("expansion");
+    const ma = EVENTS.find((d) => d.type === "m&a")!;
+    hits.push({ type: "m&a", label: ma.label, polarity: ma.polarity, weight: ma.weight, trigger: "acquisitions", confidence: 0 });
+  }
+  // "Stock monitors buy points", "flash buy signals", "see more upside": chart and broker talk, not a deal.
+  if (/\bbuy (points?|zones?|signals?|ratings?|calls?)\b|\bsee (more |further )?upside\b/i.test(head)) { drop("m&a"); drop("fundraise"); }
+  // A data breach "ahead of IPO" is the breach.
+  if (hits.some((h) => h.type === "legal") && /\bbreach\b|\bhack/i.test(head)) drop("fundraise");
+  // "...: RBI Governor Sanjay Malhotra", "India accelerates maritime expansion",
+  // "India's wind power push": the regulator or the country is the subject.
+  if (/:\s*(RBI|Sebi|SEBI)\b(\s+[\w.]+){0,4}\s*$/.test(head) || /^\W*India\s+(accelerates|ramps up|steps up|boosts|pushes)\b/.test(head) || /^\W*India['’]s\s+[\w\s-]{0,30}\b(push|policy|mission|drive|strategy|target)\b/.test(head)) {
+    for (const t of ["expansion", "fundraise", "m&a"] as const) drop(t);
+    if (!hits.some((h) => h.type === "policy")) {
+      const pol = EVENTS.find((d) => d.type === "policy")!;
+      hits.push({ type: "policy", label: pol.label, polarity: pol.polarity, weight: pol.weight, trigger: "regulator or country", confidence: 0 });
+    }
+  }
   // "Elara raises its target on L&T": an analyst's price target is not a fundraise.
   if (/\brais\w*\s+(its\s+|the\s+)?(price\s+)?(target|estimates?|rating|forecast)/i.test(text)) drop("fundraise");
   // "Ford to halt production at $2 billion EV plant" is not capex.
@@ -446,10 +493,10 @@ export function detectEvents(rawText: string): DetectedEvent[] {
   // "Raises FY27 revenue guidance to ₹950 crore" is guidance, not a fundraise.
   if (/\b(guidance|outlook|forecast)\b/i.test(head)) drop("fundraise");
   // Forward-looking numbers are guidance, not results.
-  const reportedNumbers = EVENTS.find((e) => e.type === "earnings")!.triggers[1].test(head);
+  const reportedNumbers = REPORTED_NUMBERS.test(head);
   if (hits.some((h) => h.type === "guidance") && !reportedNumbers && !/\b(results?|reported|posts?|posted|quarter)\b|\bQ[1-4]/i.test(head)) drop("earnings");
   // "Raises ₹1 crore in funding to expand ..." is the fundraise.
-  if (hits.some((h) => h.type === "fundraise") && /\b(rais\w+|funding|fundrais\w*)\b[^.]{0,60}\bto expand\b/i.test(head)) drop("expansion");
+  if (hits.some((h) => h.type === "fundraise") && /\b(rais\w+|funding|fundrais\w*|secures?)\b[^.]{0,60}\b(to expand|(to|for) (support|fund|finance)\b[^.]{0,30}\bexpansion)\b/i.test(head)) drop("expansion");
   // "Plans ₹5,000 crore QIP to cut government stake": the QIP is the event.
   if (hits.some((h) => h.type === "fundraise") && /\b(QIP|preferential|rights issue|fundrais\w*|capital rais\w*)\b/i.test(head)) drop("stake-change");
   // Selling a few percent to meet public-shareholding norms is a stake sale,

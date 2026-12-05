@@ -82,7 +82,7 @@ const GENERIC = new Set([
 ]);
 
 /** Trailing words a headline drops: "Astra Microwave Products" -> "Astra Microwave". */
-const TRAILING_DROPPABLE = /^(institute|industries|industry|products|mobility|engineering|systems|microsystems|india|enterprises|ventures|solutions|services|technologies|technology|holdings|international|projects|infraprojects|infrastructure|global|works|manufacturing|electricals|energy|renewable|renewables|tubes|pipes|of|the|and|&)$/i;
+const TRAILING_DROPPABLE = /^(building|businesses|remedies|institute|industries|industry|products|mobility|engineering|systems|microsystems|india|enterprises|ventures|solutions|services|technologies|technology|holdings|international|projects|infraprojects|infrastructure|global|works|manufacturing|electricals|energy|renewable|renewables|tubes|pipes|of|the|and|&)$/i;
 
 const ABBREVIATIONS: [RegExp, string][] = [
   [/\bInfrastructure\b/i, "Infra"], [/\bInfraprojects\b/i, "Infra"],
@@ -296,7 +296,7 @@ const INDIA_CONTEXT = /\bIndian?\b|₹|\bRs\.?\s|\bcrores?\b|\blakh\b|\bNSE\b|\b
 const SUBSIDIARY_WORD = /^(Renewables?|Green|Energy|Power|Wealth|Securities|Finance|Financial|Housing|Life|Insurance|Asset|Infra|Infrastructure|Solar|Ports?|Logistics|Retail|Digital|Foods?|Consumer|Healthcare|Pharma|Electric|Motors?|Steel|Cement|Chemicals|Realty|Properties|Hotels?|Airports?|Holdings?|International|Global|Overseas|Mobility|Auto|Agri|Telecom|Media|Bank|AMC|Investments?|Ventures)$/i;
 const SUB_BRAND = /^\s+(Mutual\s+Fund|MF\b|AMC\b|Asset\s+Management|Life\s+Insurance|General\s+Insurance|Cards?\b|Securities\b|Pension\b|Foundation\b)/i;
 
-export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "contained" | "selling-shareholder" | "analyst";
+export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "contained" | "selling-shareholder" | "analyst" | "context";
 
 /** "Jefferies, CLSA, Nuvama see up to 50% rise": brokers giving a view. */
 const BROKER = /^(Goldman Sachs|Goldman|Morgan Stanley|JPMorgan|JP Morgan|J\.P\. Morgan|Jefferies|CLSA|Nomura|Citi|Citigroup|UBS|BofA|Bank of America|Macquarie|Bernstein|HSBC|Barclays|Deutsche Bank|Motilal Oswal|Kotak Institutional Equities|Nuvama|ICICI Securities|Emkay|Elara|Ambit|Axis Capital)$/i;
@@ -323,6 +323,25 @@ function demotionFor(title: string, span: [number, number], company: NamedCompan
   // with no other winner is left alone.
   const named = /^\s*(?:'s\s+)?((?:[\w-]+\s+){0,2}?)(orders?|contracts?|tenders?)\b(?!\s*(book|backlog|inflow|wins?))/i.exec(after);
   if (named && !WINNER_VERB.test(named[1]) && WINNER_VERB.test(title.slice(0, span[0]))) return "customer";
+
+  // "joins the Nasdaq 100 along with tech giants like Apple, Nvidia": a comparison list.
+  if (/\b(giants?|peers?|rivals?|names|majors|heavyweights|players|leaders)\s+(like|such as|including)\s+(?:[A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*)?(?:,\s*|\s+and\s+))*$/.test(before)) return "context";
+  // "Former Delhivery CFO Ajith Pai joins Modern Kitchens": a person's old employer.
+  if (/\b(former|erstwhile|ex-)\s*$/i.test(before) && /^\s*(?:['’]s\s+)?(CEO|CFO|COO|CTO|MD|chairman|chairperson|executive|director|president|head|chief|boss)\b/i.test(after)) return "context";
+  // "Anupam Mittal, Goldman Sachs-backed Travelstack Tech IPO": the backers, not the issuer.
+  if (/^(?:\s*(?:,|and|&)?\s*[A-Z][\w.'’&]*)*-backed\b/.test(after)) return "context";
+  // "Halliburton (HAL) stock slides": a ticker in brackets after another firm's name.
+  if (/\(\s*$/.test(before) && /^\s*\)/.test(after)) {
+    const prev = /([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,3})\s*\(\s*$/.exec(before);
+    const own = company.name.toLowerCase();
+    const ticker = company.symbol.replace(/\.(NS|BO)$/, "").toLowerCase();
+    const words = prev ? prev[1].toLowerCase().split(/\s+/) : [];
+    if (prev && !words.some((w) => (w.length > 2 && own.includes(w)) || w === ticker)) return "context";
+  }
+  // "Constellation Brands" (not Constellation Energy), "IDBI Trusteeship" (not IDBI Bank):
+  // the matched name runs on into another company's name.
+  const runOn = /^\s+(Brands|Bank|Motors|Capital|Pharma|Foods|Airlines|Airways|Entertainment|Financial|Trusteeship|Trustee)\b/.exec(after);
+  if (runOn && !new RegExp(`\\b${runOn[1]}\\b`, "i").test(company.name)) return "context";
 
   // "IPO allotment: how to check status on KFin Technologies": the registrar.
   if (/\b(IPO|allotment)\b/i.test(title) && /\b(check\w*\s+(\w+\s+){0,3}(on|at|via)|status on|registrar,?)\s+$/i.test(before)) return "source";

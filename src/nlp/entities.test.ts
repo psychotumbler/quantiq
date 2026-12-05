@@ -78,3 +78,22 @@ describe("heldout2 misses (4 Dec 2026)", () => {
     ["JPMorgan Chase says temporary software bug is affecting consumer banking", "JPM"],
   ])("finds the company: %s", (t, sym) => expect(primary(t)).toContain(sym));
 });
+
+describe("heldout4 misses (5 Dec 2026)", () => {
+  it.each([
+    ["Anthropic to join Nasdaq 100: Artificial intelligence company goes elite along with tech giants like Apple, Nvidia", "AAPL"],
+    ["Halliburton (HAL) Stock Slides as Market Rises: Facts to Know Before You Trade", "HAL.NS"],
+    ["Former Delhivery CFO Ajith Pai joins Modern Kitchens as CEO; firm raises $5 million", "DELHIVERY.NS"],
+    ["Why Does Constellation Brands Stock Look So Cheap?", "CEG"],
+    ["Anupam Mittal, Goldman Sachs-backed Travelstack Tech IPO opens for subscription today: Should you apply?", "GS"],
+    ["IDBI Trusteeship sells 3.38% stake in Steel Exchange after default", "IDBI.NS"],
+  ])("not the subject: %s", (t, sym) => expect(primary(t)).not.toContain(sym));
+  it.each([
+    ["SAIL (Steel Authority of India) Q4 Results 2026", "SAIL.NS"],
+    ["Palantir Technologies (PLTR) Signed A Poland Defense Software Agreement", "PLTR"],
+    ["LG Electronics Inc to divest 2% stake in Indian subsidiary", "LGEINDIA.NS"],
+    ["Swan Defence and Garden Reach sign pact to pursue commercial ship orders", "GRSE.NS"],
+    ["Interarch completes Rs 175 crore QIP at 4.82% discount", "INTERARCH.NS"],
+    ["Zetwerk to acquire OGOEnergy India for Rs 8 crore", "ZETWERK.NS"],
+  ])("finds the company: %s", (t, sym) => expect(primary(t)).toContain(sym));
+});

@@ -42,19 +42,19 @@ weak or failed, it says so. Each line names its method and where it is recorded.
   opinion pieces). Round-up detection is unreliable on this set (6 true round-ups).
 - **Tuning sets don't count:** after tuning on a set, its scores rise sharply. Those are
   tuning results, not accuracy claims. For transparency, here they are as of 4 Dec 2026
-  (after the fixes in `docs/autopilot.md` T26-T31). **These sets were tuned on, so these
+  (after the fixes in `docs/autopilot.md` T26-T31 and T42). **These sets were tuned on, so these
   are not held-out results:**
 
   | Set (tuned on) | Company precision | Company recall | Event correct | Amount correct | Round-up recall / precision |
   |---|---|---|---|---|---|
-  | dev | 100% | 97.6% | 97.0% | 99.0% | 100% / 100% |
-  | heldout1 | 100% | 95.8% | 97.9% | 99.4% | 100% / 100% |
+  | dev | 100% | 97.6% | 97.5% | 99.0% | 100% / 100% |
+  | heldout1 | 100% | 96.8% | 97.9% | 99.4% | 100% / 100% |
   | heldout2 | 97.6% | 96.0% | 94.4% | 95.8% | 90.0% / 81.8% |
-  | heldout3 | 98.7% | 96.9% | 95.4% | 97.9% | 84.6% / 91.7% |
+  | heldout3 | 98.7% | 96.9% | 95.4% | 98.6% | 84.6% / 91.7% |
+  | heldout4 | 98.1% | 98.9% | 92.5% | 99.3% | 66.7% / 40.0% (n=6) |
 
   The gap between these and the untouched rows above is roughly how much tuning flatters
-  a set. The next honest number is **heldout4**, a fresh blind sample of news published
-  after 4 Dec, drawn after 6 Dec and scored once before any tuning on it.
+  a set. The next honest number will be **heldout5**, a fresh blind sample drawn later.
 - **Regression floors:** every change must keep all four sets above fixed floors
   (`src/nlp/eval/regression.test.ts`).
 - **Archive check:** every engine change is also diffed against about 5,000 real archived

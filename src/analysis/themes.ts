@@ -217,6 +217,10 @@ const ALIASES: Record<string, string[]> = {
     "re:Reliance|(?<![\\w])Reliance(?![\\w])(?!\\s+(Power|Infra\\w*|Capital|Home|Communications|General|Nippon|Securities|Consumer Finance|Mutual|MF|Big|Entertainment|Naval))",
     "re:Jio|(?<![\\w])Jio(?![\\w])(?!\\s+Financial)"],
   "EICHERMOT.NS": ["Royal Enfield"],
+  // Coined one-word names (short forms keep two words by default).
+  "INTERARCH.NS": ["Interarch"],
+  "INDOCO.NS": ["Indoco"],
+  "ZETWERK.NS": ["Zetwerk"],
   "TMPV.NS": ["re:Tata Motors PV|Tata Motors(?:\\s+|['’]s\\s+)(?:PV|Passenger Vehicles?)\\b", "TMPV"],
   "SWSOLAR.NS": ["re:SWREL|\\bSWREL\\b", "Sterling & Wilson", "Sterling and Wilson"],
   "ZYDUSLIFE.NS": ["Zydus Life", "re:Zydus|(?<![\\w])Zydus(?![\\w])(?!\\s+Wellness)"],
