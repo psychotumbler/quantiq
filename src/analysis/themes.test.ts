@@ -110,6 +110,7 @@ describe("theme rings (who is drawn around a theme)", () => {
     { symbol: "ITC.NS", name: "ITC Ltd.", industry: "Fast Moving Consumer Goods", market: "IN" },
     { symbol: "HCLTECH.NS", name: "HCL Technologies Ltd.", industry: "Information Technology", market: "IN" },
     { symbol: "GESHIP.NS", name: "Great Eastern Shipping Company Ltd.", industry: "Services", market: "IN" },
+    { symbol: "PARAS.NS", name: "Paras Defence and Space Technologies Ltd.", industry: "Capital Goods", market: "IN" },
   ];
   const ring = (titles: string[], id: string) =>
     buildNexus(titles.map((title) => ({ ...h, title })), uni).themes.find((t) => t.id === id)?.companies.map((c) => c.symbol) ?? [];
@@ -125,6 +126,8 @@ describe("theme rings (who is drawn around a theme)", () => {
   it("own-industry and unmapped-industry companies are kept", () => {
     expect(ring(["Mphasis wins IT services deal from a US bank"], "it")).toEqual(["MPHASIS.NS"]);
     expect(ring(["Great Eastern Shipping in IT outsourcing pact"], "it")).toEqual(["GESHIP.NS"]);
+    // Capital goods spans defence and infrastructure.
+    expect(ring(["Paras Defence wins drone order from the Army"], "defence")).toEqual(["PARAS.NS"]);
   });
 });
 

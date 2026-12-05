@@ -159,7 +159,11 @@ export function buildNexus(
     // this theme's curated list. Policy & macro takes anyone.
     const fits = (symbol: string) => {
       if (def.id === "macro" || curated.has(symbol)) return true;
-      const home = themeForIndustry(bySymbol.get(symbol)?.industry ?? "");
+      const industry = bySymbol.get(symbol)?.industry ?? "";
+      // NSE's "Capital Goods" spans defence (Paras), power gear and
+      // infrastructure, so it does not rule a company out of any theme.
+      if (/capital goods|diversified/i.test(industry)) return true;
+      const home = themeForIndustry(industry);
       return home === null || home === def.id;
     };
     const mentioned = [...new Set(own.filter((h) => h.companies.length <= MAX_RING_LIST).flatMap((h) => h.companies))]
