@@ -57,6 +57,10 @@ describe("dcf", () => {
     expect(a.sharesOutstanding).toBe(100);
     // Re = 0.04 + 1×0.05 = 0.09; Rd = 0.055×0.79 = 0.04345; weights 0.9 / 0.1.
     expect(a.discountRate).toBeCloseTo(0.9 * 0.09 + 0.1 * 0.04345, 10);
+    // Terminal growth follows the currency's risk-free rate: 4% -> 2%.
+    expect(a.terminalGrowth).toBeCloseTo(0.02, 10);
+    const inr = defaultDcfAssumptions({ financials: [period("2026", 300, 100, 40)], marketCap: 900, price: 9, beta: 1, riskFreeRate: 0.068 })!;
+    expect(inr.terminalGrowth).toBeCloseTo(0.048, 10);
   });
 });
 

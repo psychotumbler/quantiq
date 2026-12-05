@@ -103,6 +103,11 @@ export function cagr(newest: number | null, oldest: number | null, years: number
  *   (`riskFree + beta × 5%`) and cost of debt at `riskFree + 1.5%` after tax;
  *   clamped to 6–15%.
  *
+ * - terminal growth: the risk-free rate minus 2 points, clamped to 2–5%. Long-run
+ *   growth has to be in the same currency as the discount rate: a USD rate near
+ *   4% gives about 2%, an INR rate near 6.8% (which already carries Indian
+ *   inflation) about 4.8%. A flat 2.5% undervalued every INR cash flow.
+ *
  * Returns `null` when free cash flow is not positive — a DCF on negative cash
  * flow needs a turnaround story the model cannot supply.
  */
@@ -142,7 +147,7 @@ export function defaultDcfAssumptions(input: {
   return {
     baseFcf,
     growthRate: clamp(growth, 0, 0.15),
-    terminalGrowth: 0.025,
+    terminalGrowth: clamp(riskFreeRate - 0.02, 0.02, 0.05),
     discountRate: clamp(wacc, 0.06, 0.15),
     years: 5,
     netDebt: debt - cash,

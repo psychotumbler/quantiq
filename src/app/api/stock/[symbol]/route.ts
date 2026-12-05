@@ -367,9 +367,18 @@ export async function GET(
       beta,
       riskFreeRate: riskFreeRate.value,
     });
-    const dcfResult = assumptions
+    let dcfResult = assumptions
       ? computeDcf(assumptions, quote?.price ?? null)
       : null;
+    // Net debt larger than the value of the projected cash flows gives a zero or
+    // negative "intrinsic value": the simple FCF model has broken (heavy capex,
+    // or a consolidated lending arm's debt), so say so instead of showing it.
+    if (dcfResult && (dcfResult.intrinsicValue ?? 0) <= 0) {
+      notes.push("DCF not shown: net debt is larger than the value of the projected free cash flows. The simple model does not fit companies with heavy capex or a consolidated lending arm.");
+      dcfResult = null;
+    } else if (dcfResult?.upside != null && (dcfResult.upside < -0.75 || dcfResult.upside > 3)) {
+      notes.push(`The DCF value is ${dcfResult.upside < 0 ? "far below" : "far above"} the share price (${Math.round(dcfResult.upside * 100)}%). Treat it with caution: five years of trailing free cash flow and consolidated net debt can misstate a company like this. Adjust the assumptions to test it.`);
+    }
 
     return json<StockRouteData>(
       {
