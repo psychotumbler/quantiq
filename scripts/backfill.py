@@ -584,6 +584,17 @@ def freshcheck(base):
             print(f"FRESH {p} FAILED after {round(time.time() - t, 1)}s: {e}")
 
 
+def nexusdump(base):
+    """Each theme's headlines and the companies each one names (to check theme rings)."""
+    with urllib.request.urlopen(urllib.request.Request(f"{base}/api/nexus", headers={"User-Agent": UA}), timeout=120) as r:
+        d = json.load(r)
+    d = d.get("data", d)
+    for t in d["themes"]:
+        print(f"NX THEME {t['label']} count={t['count']} ring={[c['symbol'] + ':' + str(c['mentions']) for c in t['companies']]}")
+        for h in t["headlines"]:
+            print(f"NX   [{len(h['companies'])}] {h['title'][:120]} | {','.join(h['companies'])[:160]}")
+
+
 def timing(base):
     """Wall-clock time of the main API routes, three calls each (first is often cold)."""
     paths = ["/api/stock/HDFCBANK.NS", "/api/stock/AAPL", "/api/intel", "/api/market", "/api/nexus",
@@ -837,6 +848,8 @@ if __name__ == "__main__":
         topstories(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "intelsize":
         intelsize(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
+    elif part == "nexusdump":
+        nexusdump(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "freshcheck":
         freshcheck(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "timing":
