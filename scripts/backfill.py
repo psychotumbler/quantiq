@@ -569,6 +569,21 @@ def smelist(out):
     print("wrote", len(sme), "SME listings; e.g.", sme[:5])
 
 
+def freshcheck(base):
+    """Time a fresh Intel sweep (core feeds, then all) and the collector's audit route."""
+    for p in ("/api/intel?fresh=1&depth=core", "/api/intel?fresh=1", "/api/audit?kind=collect"):
+        t = time.time()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"{base}{p}", headers={"User-Agent": UA}), timeout=120) as r:
+                body = json.load(r)
+            d = body.get("data", body)
+            st = d.get("stats", {})
+            print(f"FRESH {p} {round(time.time() - t, 1)}s elapsedMs={st.get('elapsedMs')} unique={st.get('uniqueHeadlines')} "
+                  f"feeds={st.get('feedsOk')}/{st.get('feedsTried')} failures={[f.get('source') for f in st.get('failures', [])][:10]}")
+        except Exception as e:
+            print(f"FRESH {p} FAILED after {round(time.time() - t, 1)}s: {e}")
+
+
 def timing(base):
     """Wall-clock time of the main API routes, three calls each (first is often cold)."""
     paths = ["/api/stock/HDFCBANK.NS", "/api/stock/AAPL", "/api/intel", "/api/market", "/api/nexus",
@@ -815,6 +830,8 @@ if __name__ == "__main__":
         topstories(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "intelsize":
         intelsize(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
+    elif part == "freshcheck":
+        freshcheck(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "timing":
         timing(os.environ.get("BASE_URL", "https://quantiq-kappa.vercel.app"))
     elif part == "ydebug":
