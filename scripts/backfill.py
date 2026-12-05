@@ -619,7 +619,7 @@ def stocksweep(base):
         dcf = (d.get("dcf") or {}).get("result") or {}
         risk = d.get("risk") or {}
         price = num(q.get("price"))
-        iv = num(dcf.get("intrinsicValuePerShare") or dcf.get("perShare") or dcf.get("fairValue"))
+        iv = num(dcf.get("intrinsicValue"))
         flags = []
         if not price: flags.append("no price")
         pe = num(f.get("peRatio") or f.get("pe"))
@@ -631,11 +631,11 @@ def stocksweep(base):
         if any(p is not None and not (0 <= p <= 100) for p in pcts): flags.append(f"percentiles={pcts}")
         if not (d.get("priceHistory") or []): flags.append("no history")
         if bad: flags.append("text:" + ",".join(bad))
-        print(f"SW {sym:14s} {dt_:5.1f}s price {price} pe {pe} score {num(comp.get('score'))} factors {len(pcts)} "
+        print(f"SW {sym:14s} {dt_:5.1f}s price {price} pe {pe and round(pe, 1)} score {num(comp.get('totalScore'))} {comp.get('signal')} factors {len(pcts)} "
               f"dcf {round(iv, 1) if iv else None} beta {beta} news {len(d.get('news') or [])} notes {len(d.get('notes') or [])} "
               f"class {(d.get('classification') or {}).get('sector')} | FLAGS {flags}")
-        if sym in ("RELIANCE.NS", "AAPL"):
-            print("   keys:", sorted(d.keys())); print("   fundamentals keys:", sorted(f.keys())[:40]); print("   dcf keys:", sorted(dcf.keys())); print("   composite:", json.dumps(comp)[:300])
+        if sym in ("RELIANCE.NS", "TMPV.NS", "AAPL"):
+            print("   risk:", json.dumps(risk)[:300]); print("   fundamentals:", json.dumps(f)[:500]); print("   dcf:", json.dumps({k: v for k, v in dcf.items() if k != "projectedFCF"}))
 
 
 def topstories(base, cutoff="2026-12-03T18:30:00Z", n=120):

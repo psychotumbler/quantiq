@@ -127,3 +127,29 @@ export function computeRiskMetrics(
     beta,
   };
 }
+
+/**
+ * Beta against an index from weekly returns over the last ~2 years (dates
+ * aligned; a "week" is every 5th shared trading day). Yahoo gives no beta for
+ * Indian listings, so the stock page computes one against the Nifty 50.
+ * Returns null with fewer than 52 shared weeks.
+ */
+export function computeBeta(stock: PriceData[], index: PriceData[], weeks = 104): { beta: number; weeks: number } | null {
+  const px = (b: PriceData) => b.adjClose ?? b.close;
+  const idx = new Map(index.filter((b) => (px(b) ?? 0) > 0).map((b) => [b.date.slice(0, 10), px(b) as number]));
+  const shared = stock
+    .filter((b) => (px(b) ?? 0) > 0 && idx.has(b.date.slice(0, 10)))
+    .map((b) => ({ s: px(b) as number, i: idx.get(b.date.slice(0, 10)) as number }));
+  const sampled = shared.filter((_, k) => (shared.length - 1 - k) % 5 === 0).slice(-(weeks + 1));
+  if (sampled.length < 53) return null;
+  const rs: number[] = [], ri: number[] = [];
+  for (let k = 1; k < sampled.length; k++) {
+    rs.push(sampled[k].s / sampled[k - 1].s - 1);
+    ri.push(sampled[k].i / sampled[k - 1].i - 1);
+  }
+  const ms = rs.reduce((a, b) => a + b, 0) / rs.length, mi = ri.reduce((a, b) => a + b, 0) / ri.length;
+  let cov = 0, varI = 0;
+  for (let k = 0; k < rs.length; k++) { cov += (rs[k] - ms) * (ri[k] - mi); varI += (ri[k] - mi) ** 2; }
+  if (varI <= 0) return null;
+  return { beta: Math.round((cov / varI) * 100) / 100, weeks: rs.length };
+}

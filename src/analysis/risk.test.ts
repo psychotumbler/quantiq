@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeRiskMetrics, dailyReturns, historicalVar, maxDrawdown } from "@/analysis/risk";
+import { computeRiskMetrics, dailyReturns, historicalVar, maxDrawdown, computeBeta } from "@/analysis/risk";
 import type { PriceData } from "@/types/stock";
 
 const bars = (prices: number[]): PriceData[] =>
@@ -49,5 +49,23 @@ describe("risk metrics", () => {
     expect(risk.sharpeRatio).toBeNull();
     expect(risk.volatility).toBeNull();
     expect(risk.beta).toBe(1.1);
+  });
+});
+
+describe("computeBeta", () => {
+  const series = (f: (k: number) => number, n = 600) =>
+    Array.from({ length: n }, (_, k) => ({ date: new Date(Date.UTC(2024, 0, 1) + k * 86400000).toISOString().slice(0, 10),
+      open: null, high: null, low: null, volume: null, close: f(k), adjClose: f(k) }));
+  it("recovers a known beta", () => {
+    const wiggle = (k: number) => Math.sin(k / 3) * 0.02 + Math.cos(k / 7) * 0.015;
+    const index = series((k) => 100 * (1 + wiggle(k)));
+    const stock = series((k) => 50 * (1 + 1.5 * wiggle(k)));
+    const b = computeBeta(stock, index);
+    expect(b).not.toBeNull();
+    expect(b!.beta).toBeGreaterThan(1.35);
+    expect(b!.beta).toBeLessThan(1.65);
+  });
+  it("needs a year of shared weeks", () => {
+    expect(computeBeta(series(() => 1, 100), series(() => 1, 100))).toBeNull();
   });
 });

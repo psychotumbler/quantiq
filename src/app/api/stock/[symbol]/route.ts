@@ -32,7 +32,7 @@ import { getProvider, isSampleData } from "@/services";
 import type { ProviderId } from "@/services";
 import { computeTechnicalIndicators } from "@/analysis/technicals";
 import { interpretTechnicals } from "@/analysis/signals";
-import { computeRiskMetrics, DEFAULT_RISK_FREE_RATE } from "@/analysis/risk";
+import { computeRiskMetrics, computeBeta, DEFAULT_RISK_FREE_RATE } from "@/analysis/risk";
 import {
   computeDcf,
   defaultDcfAssumptions,
@@ -47,7 +47,7 @@ import { getRiskFreeRate } from "@/services/fred";
  */
 const INDIA_RISK_FREE_RATE = 0.068;
 import { getNews, sampleNews } from "@/services/news";
-import { getMarketRegime } from "@/services/market";
+import { getChart, getMarketRegime } from "@/services/market";
 import { getMacro } from "@/services/fred";
 import {
   getCompanyFilings,
@@ -172,7 +172,9 @@ export async function GET(
     // Second wave: needs the company name, and must not delay a 404.
     const found = rawQuote !== null || priceHistory.length > 0;
     const indianListing = /\.(NS|BO)$/i.test(symbol);
-    const [liveRate, news, shareholding, filings, regime, usMacro] =
+    // Yahoo gives no beta for Indian listings: fetch the Nifty 50 to compute one.
+    const needBeta = indianListing && found && !sample && (rawQuote?.beta ?? null) === null;
+    const [liveRate, news, shareholding, filings, regime, usMacro, niftyBars] =
       found && !sample
         ? await Promise.all([
             getRiskFreeRate(),
@@ -181,8 +183,9 @@ export async function GET(
             getCompanyFilings(symbol),
             getMarketRegime(indianListing ? "IN" : "US"),
             indianListing ? Promise.resolve([]) : getMacro(),
+            needBeta ? getChart("^NSEI", "5y").then((c) => c.bundle?.bars ?? []).catch(() => []) : Promise.resolve([]),
           ])
-        : [null, found ? sampleNews(symbol) : null, [], [], null, []];
+        : [null, found ? sampleNews(symbol) : null, [], [], null, [], []];
 
     const macro = regime
       ? {
@@ -311,16 +314,27 @@ export async function GET(
         ? []
         : interpretTechnicals(priceHistory, technicals);
 
+    const computedBeta = needBeta && niftyBars.length ? computeBeta(longHistory, niftyBars) : null;
+    if (computedBeta) notes.push(`Beta ${computedBeta.beta.toFixed(2)} is computed here against the Nifty 50 from ${computedBeta.weeks} weekly returns (about 2 years); Yahoo does not publish one for Indian listings.`);
+    const beta = quote?.beta ?? computedBeta?.beta ?? null;
     const risk =
       priceHistory.length > 0
         ? computeRiskMetrics(priceHistory, {
-            beta: quote?.beta ?? null,
+            beta,
             riskFreeRate: riskFreeRate.value,
           })
         : null;
 
+    // An earnings yield above ~33% (P/E under 3) almost always means trailing
+    // earnings include a one-off gain (a demerger, an asset sale). Show the
+    // number, but keep it out of the scores so it cannot fake "deep value".
+    const pe = fundamentals.peRatio;
+    const oneOffEarnings = pe !== null && pe > 0 && pe < 3;
+    if (oneOffEarnings) notes.push(`Trailing P/E is ${pe!.toFixed(1)}, implausibly low: trailing earnings almost certainly include a one-off gain (for example a demerger or an asset sale). It is shown but left out of the scores.`);
+    const scored = oneOffEarnings ? { ...fundamentals, peRatio: null } : fundamentals;
+
     const composite = computeComposite({
-      fundamentals,
+      fundamentals: scored,
       technicalSignals,
       risk,
       analysts,
@@ -339,7 +353,7 @@ export async function GET(
       : null;
     const factorProfile = computeFactorProfile({
       symbol,
-      fundamentals: currencyMismatch && !officialApplied ? { ...fundamentals, fcfYield: null } : fundamentals,
+      fundamentals: currencyMismatch && !officialApplied ? { ...scored, fcfYield: null } : scored,
       closes: longHistory.map((b) => b.adjClose ?? b.close).filter((x): x is number => x !== null && x > 0),
       volatility: risk?.volatility ?? null,
       financialSector,
@@ -350,7 +364,7 @@ export async function GET(
       financials,
       marketCap: quote?.marketCap ?? null,
       price: quote?.price ?? null,
-      beta: quote?.beta ?? null,
+      beta,
       riskFreeRate: riskFreeRate.value,
     });
     const dcfResult = assumptions
