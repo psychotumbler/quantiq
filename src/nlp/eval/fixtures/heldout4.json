@@ -1,0 +1,4187 @@
+{
+ "articles": [
+  {
+   "sid": "s000",
+   "title": "South African grocer SPAR posts 50 pc drop in annual earnings",
+   "body": "",
+   "source": "ET Retail",
+   "publishedAt": "2026-12-04T07:36:47.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  {
+   "sid": "s001",
+   "title": "Fincantieri signs contract with Albanian Ministry of Defence for one new naval vessel",
+   "body": "",
+   "source": "Naval News",
+   "publishedAt": "2026-12-04T10:31:47.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s002",
+   "title": "Markets end three-day losing run as bank stocks lead rally after RBI rate hike",
+   "body": "",
+   "source": "Deccan Herald",
+   "publishedAt": "2026-12-04T11:20:50.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s003",
+   "title": "Interarch completes Rs 175 crore QIP at 4.82% discount",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-04T19:37:12.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s004",
+   "title": "Costs rose at HUL and Nestlé. One still widened margins and grew Q2 profit 35.8%",
+   "body": "",
+   "source": "The Financial Express",
+   "publishedAt": "2026-12-04T23:35:00.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  {
+   "sid": "s005",
+   "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
+   "body": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate hike.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T02:50:35.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s006",
+   "title": "Sisley Paris Enters India With Shoppers Stop Subsidiary",
+   "body": "",
+   "source": "Retail News Asia",
+   "publishedAt": "2026-12-04T06:53:21.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  {
+   "sid": "s007",
+   "title": "Flipkart ESOP liquidity: Walmart allows employees to cash out 5-8% of vested options at  ₹713.40, says report",
+   "body": "Walmart will reportedly let eligible Flipkart employees sell 5–8% of their vested stock options at  ₹713.40 per option, the same price as the previous programme. Payments are expected by January 31, 2027, subject to offer conditions.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T17:19:04.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s008",
+   "title": "Banks shrug off RBI’s 50 bps hike, lead market recovery",
+   "body": "Nifty PSU Bank rose 1.94 per cent, Nifty Private Bank gained 1.44 per cent, and Nifty Bank advanced 1.33 per cent",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T12:53:14.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s009",
+   "title": "Stock Market Live Updates: Sensex surges over 550 pts, Nifty above 25,700; RBI hikes repo rate by 50 bps",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T01:48:23.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s010",
+   "title": "Live Chennai: EBG Group Opens India's FIRST Daewoo Experience Store, Bringing the South Korean Appliances Closer to Indian Consumers,EBG Group Opens Indias FIRST Daewoo Experience Store, Bringing the South Korean Appliances Closer to Indian",
+   "body": "",
+   "source": "LiveChennai",
+   "publishedAt": "2026-12-04T04:15:02.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  {
+   "sid": "s011",
+   "title": "Airpro Technology India IPO Listing Today: Share Price, Listing Price",
+   "body": "",
+   "source": "Univest",
+   "publishedAt": "2026-12-04T06:59:00.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s012",
+   "title": "Ola Electric ordered to refund ₹11 lakh over faulty e-scooter",
+   "body": "",
+   "source": "Inshorts",
+   "publishedAt": "2026-12-04T08:27:58.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s013",
+   "title": "RBI to set up dedicated help desks for forex queries",
+   "body": "The new interface, modelled on RBI's Finquiry platform for fintechs, will offer walk-in, email and virtual channels from 1 January 2027.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T07:58:48.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s014",
+   "title": "RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC",
+   "body": "The RBI raised the repo rate by 50 basis points to 6%, upgraded FY27 GDP growth projections and revised inflation estimates. Key policy changes aim to strengthen bank fundraising, expand overseas investor access to corporate debt and support India's external stability.",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T11:52:24.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s015",
+   "title": "Veritas Finance IPO to open on Dec 9; price band fixed at ₹333-351",
+   "body": "The public issue will close on December 11, while bidding for anchor investors will open on December 8",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T04:35:26.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s016",
+   "title": "Arvind Fashions India Retail Expansion Plans",
+   "body": "",
+   "source": "Kalkine India",
+   "publishedAt": "2026-12-04T05:31:00.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  {
+   "sid": "s017",
+   "title": "India lenders may get deposit relief as RBI allows general-purpose debt sales",
+   "body": "",
+   "source": "bfsi.economictimes.indiatimes.com",
+   "publishedAt": "2026-12-04T11:15:02.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s018",
+   "title": "Vikram Solar Shares Down 50% After 95% Profit Crash in Q2: Why Is PL Capital Bullish Now?",
+   "body": "",
+   "source": "Trade Brains",
+   "publishedAt": "2026-12-04T13:30:37.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s019",
+   "title": "Sensex, Nifty recover sharply after RBI's 50 bps repo rate hike; gain over 700 points",
+   "body": "",
+   "source": "Telegraph India",
+   "publishedAt": "2026-12-04T06:12:40.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s020",
+   "title": "What Explains Thursday's Move In AMD Stock?",
+   "body": "Advanced Micro Devices stock rose 7.1% on Thursday, December 3, closing at about $490, while the S&P 500 gained 0.1%. AMD itself put out no earnings report or SEC filing around the move. The rise came on a day when traders moved money out of Nvidia and into other chip makers, and AMD rose more than any of the companies on Trefis's peer list for it.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T16:11:13.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s021",
+   "title": "Indoco’s Goa sterile manufacturing facility receives EIR from the USFDA",
+   "body": "",
+   "source": "Express Pharma",
+   "publishedAt": "2026-12-04T10:32:39.000Z",
+   "sector": "Pharma & Health",
+   "trust": 0.55
+  },
+  {
+   "sid": "s022",
+   "title": "Zetwerk to acquire OGOEnergy India for Rs 8 crore",
+   "body": "",
+   "source": "Manufacturing Today India",
+   "publishedAt": "2026-12-04T10:08:30.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s023",
+   "title": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q Filing",
+   "body": "The major indexes essentially erased weekly stock market gains as Nvidia and OpenAI slammed AI stocks on Friday.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-05T02:00:22.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s024",
+   "title": "Puravankara eyes Rs 650cr revenue from new housing project in Bengaluru",
+   "body": "Puravankara Ltd plans to launch a new luxury residential project named Purva Horizon in Bengaluru soon. The project is expected to generate an estimated revenue of Rs 650 crore upon completion. Located at Kalyan Nagar, this housing development will feature a total of 192 flats. Furthermore, the company recently acquired additional land for a commercial project to support its expansion.",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T13:01:22.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s025",
+   "title": "India bonds steady, shrug off outsized RBI rate hike",
+   "body": "Indian government bonds ended steady after the Reserve Bank of India announced a 50 basis-point rate hike. The benchmark 6.94% 2036 bond yield settled slightly higher following the policy announcement. Investors are expected to shift toward longer-duration debt amid rising yields and monetary tightening. Short-term overnight index swaps also remained elevated after the repo rate hike. Traders will",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T12:57:30.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s026",
+   "title": "RITES targets Rs 12,000-15,000-crore order book in 2-3 years via exports, ports and shipbuilding: CMD",
+   "body": "",
+   "source": "Moneycontrol.com",
+   "publishedAt": "2026-12-04T09:20:14.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  {
+   "sid": "s027",
+   "title": "Shukra Medtech to Raise Rs 526.50 Cr from Promoter Entity",
+   "body": "",
+   "source": "Rediff MoneyWiz",
+   "publishedAt": "2026-12-04T12:26:46.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s028",
+   "title": "Tim Cook, Lisa Su join Trump for TSMC groundbreaking at next phase of Arizona chip campus",
+   "body": "President Donald Trump and U.S. Commerce Secretary Howard Lutnick are also expected to speak at the TSMC groundbreaking.",
+   "source": "CNBC",
+   "publishedAt": "2026-12-04T19:08:29.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s029",
+   "title": "Matangi Rubber IPO allotment today: How to check status on Bigshare Services, NSE and BSE",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-04T02:38:00.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s030",
+   "title": "Google surpasses Nvidia in market cap as Jensen Huang's company delayed an SEC quarterly filing over ‘material weakness’",
+   "body": "Nvidia Corp. delayed a long-awaited quarterly filing over concerns about “material weaknesses” in its internal controls, widening the crisis surrounding embattled Chief Executive Officer Jensen Huang.",
+   "source": "Mint",
+   "publishedAt": "2026-12-05T03:14:31.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s031",
+   "title": "Can AMD Stock Climb 30% Back To Its High?",
+   "body": "If you watched Advanced Micro Devices more than double over the past year without owning it, it's fair to ask whether you could have seen it coming. From Dec 2, 2025 to Thursday's close on Dec 3, 2026, the shares rose about 128%, against about 10% for the S&P 500. The run was about the chips AMD sells for data centers, and the direction was readable well before that year began, even if the size wa",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T14:19:40.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s032",
+   "title": "Infosys Share Price Live Updates: Infosys Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:49.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s033",
+   "title": "Om Infra plans Rs 12.52 crore promoter-group stake sale",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-04T13:49:55.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s034",
+   "title": "JSW Steel Share Price Live Updates: JSW Steel Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:11.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s035",
+   "title": "Radu Oprea explains the signing of the contract with Rheinmetall and accuses Radu Miruță of having endangered arms production in Romania",
+   "body": "",
+   "source": "Informat.ro",
+   "publishedAt": "2026-12-04T09:59:51.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s036",
+   "title": "Tesla-SpaceX merger: How Elon Musk plans to combine electric cars, rockets, robotics and AI",
+   "body": "If completed, the tie-up between SpaceX and Tesla would be the largest corporate merger in history.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T02:58:02.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s037",
+   "title": "Nvidia's red-hot stock just hit a paperwork snag: Its quarterly filing is reportedly delayed, and the Nasdaq is sinking",
+   "body": "The news piled onto AI worries after a Wall Street Journal report said ChatGPT maker OpenAI is falling behind its fourth-quarter revenue targets.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T17:05:00.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s038",
+   "title": "RBI repo rate at 6%: Impact on your EMI and FD",
+   "body": "",
+   "source": "SunCrypto",
+   "publishedAt": "2026-12-04T12:37:22.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s039",
+   "title": "Can Apple Turn $10,000 Into $11 Million Again?",
+   "body": "Today's big story: What's Next With Nvidia Stock.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T11:07:02.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s040",
+   "title": "Stock Market Today: Dow Rises, Nasdaq Tumbles; OpenAI News Hits Anthropic, Nvidia; Jobs Report Due (Live Coverage)",
+   "body": "The Dow Jones rose while the Nasdaq tumbled as AI stocks sold off on an OpenAI revenue report. November jobs data is due.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T13:18:33.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s041",
+   "title": "Andhra Pradesh approves Shree Cement’s INR71.1bn Kadapa plant",
+   "body": "",
+   "source": "https://megaproject.com/",
+   "publishedAt": "2026-12-04T20:15:49.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  {
+   "sid": "s042",
+   "title": "India Raises Anti-Dumping Duty on Chinese Glufosinate Herbicide",
+   "body": "",
+   "source": "Global Agriculture",
+   "publishedAt": "2026-12-04T16:19:54.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  {
+   "sid": "s043",
+   "title": "Inside the Flipkart reset: Can Rohit Bhagat finally get Flipkart to deliver for Walmart?",
+   "body": "We take a look at events that played out in the runup to Rohit Bhagat being announced as Kalyan Krishanmurthy’s successor as Flipkart CEO. And the daunting challenges that he will inherit. Buckle up.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T07:43:20.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s044",
+   "title": "Dow Jones Futures: Techs Tumble As OpenAI News Hit Anthropic, Nvidia, Other AI Stocks",
+   "body": "Tech futures tumble as OpenAI news hits Anthropic, Nvidia on renewed AI fears. The jobs report looms.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T11:13:08.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s045",
+   "title": "NIFTY50 and SENSEX jump 0.3% after 50 bps rate hike; NIFTY Bank surges 800 points; FY27 GDP forecast raised to 7.5%",
+   "body": "",
+   "source": "Upstox",
+   "publishedAt": "2026-12-04T05:03:55.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s046",
+   "title": "Walmart offers to buy Flipkart employees’ stock as IPO is delayed",
+   "body": "The US retailer will buy back as much as 14% of the eligible shares, depending on when they were granted to Flipkart staff, according to an internal memo reviewed by Bloomberg News",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T06:49:31.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s047",
+   "title": "KKR-backed InCred Holdings seeks $1 billion valuation in India IPO",
+   "body": "InCred Holdings has announced a price band for its IPO, seeking a valuation up to $1.02 billion. The IPO subscription will run from December 9 to December 11, with anchor investor bidding on December 8. Additionally, InCred has reduced its fresh issue size and offer for sale volume without providing reasons. Proceeds from the IPO will strengthen capital for lending growth and regulatory requiremen",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T02:42:52.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s048",
+   "title": "Bajaj Finance allots QIP shares at ₹1,025, raising ₹11,700 crore",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-03T19:21:15.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s049",
+   "title": "The Karnataka Bank: A press release dated December 04, 2026, titled \"Mr Udaya Kumar Hebbar assumes charge as Managing Director & CEO of the Karnataka Bank Limited\".",
+   "body": "",
+   "source": "NSE filing",
+   "publishedAt": "2026-12-04T10:48:54.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  {
+   "sid": "s050",
+   "title": "Stock Market Today, Dec. 3: Cybersecurity Stocks Soar as Nvidia Faces Congress and the Dow Slips",
+   "body": "Federal encryption warnings are fueling a cybersecurity stock rally as Nvidia's CEO testified in Congress and the Dow's winning streak comes to an end.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-03T22:05:55.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s051",
+   "title": "Uniparts India to host investor plant visit in Noida on Dec 9",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-04T05:10:28.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  {
+   "sid": "s052",
+   "title": "Oracle shares sink toward their worst year since 2001 as debt fears mount",
+   "body": "Fresh questions about OpenAI&#x2019;s growth trajectory are hanging over Oracle&#x2019;s stock and credit markets.",
+   "source": "MarketWatch",
+   "publishedAt": "2026-12-04T20:16:00.000Z",
+   "sector": null,
+   "trust": 0.75
+  },
+  {
+   "sid": "s053",
+   "title": "Jio Platforms Ltd. Gets 13 Buy Ratings After $3.1 Billion IPO",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-04T13:00:39.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s054",
+   "title": "NBCC bags Rs 3400 crore contract in Patna",
+   "body": "NBCC Ltd has signed a Memorandum of Understanding with the Building Construction Department of Patna, Bihar. The project involves developing land parcels located at Nehru Path and Mangles Road. The expected project cost is approximately Rs 3,400 crore, inclusive of GST. NBCC will earn a project management fee and a marketing fee based on actual sales proceeds.",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T11:06:34.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s055",
+   "title": "India orders SpiceJet to suspend operations for a few days, source says | Reuters",
+   "body": "",
+   "source": "Howl.Link",
+   "publishedAt": "2026-12-04T15:47:36.000Z",
+   "sector": null,
+   "trust": 0.85
+  },
+  {
+   "sid": "s056",
+   "title": "Indian bonds drop as RBI surprises with 50 bps rate hike",
+   "body": "The ten-year bond yield jumped as much as 9 bps to 7.39%, the most in nearly eight weeks, after the RBI delivered outsized repo rate hike today.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T05:49:36.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s057",
+   "title": "UPL Share Price Highlights: UPL Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:31:54.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s058",
+   "title": "GE Vernova Stock Drops as Analyst Cuts Price Target by More Than Half",
+   "body": "Rothschild & Co Redburn cut its target to $590 from $1,200, citing the risk of a gas turbine glut. A report on OpenAI’s revenue also weighed on AI stocks.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T14:56:00.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s059",
+   "title": "Airpro Technology India Ltd. IPO: Check Issue Date, Price, Subscription, Financials & Other Details",
+   "body": "",
+   "source": "CNBC TV18",
+   "publishedAt": "2026-12-03T20:27:55.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s060",
+   "title": "US-India tech ties stay strong despite political tensions, $46 billion investment flows in: USISPF MD",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-04T09:14:08.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  {
+   "sid": "s061",
+   "title": "Hindustan Construction Wins ₹204 Crore Hindalco Order For Aditya Aluminium Expansion",
+   "body": "",
+   "source": "Sahi",
+   "publishedAt": "2026-12-04T09:27:40.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  {
+   "sid": "s062",
+   "title": "Aditya Birla Capital Ltd. health GWP rose 4.2 times in FY26",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-04T12:25:01.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s063",
+   "title": "Sensex, Nifty, Rupee rebound after RBI steps up inflation fight with outsized rate hike",
+   "body": "Nifty 50 and Sensex rebounded 0.5% and 0.9%, respectively, after falling as much as 0.5% after the RBI policy announcement.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T02:50:35.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s064",
+   "title": "Port Authority’s $1.1 Billion Muni Deal Attracts Solid Demand",
+   "body": "The Port Authority of New York and New Jersey drew robust investor interest this week for a roughly $1.1 billion municipal bond sale for capital expenses and debt refinancing.",
+   "source": "Mint",
+   "publishedAt": "2026-12-03T19:43:19.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s065",
+   "title": "Axis Bank Share Price Live Updates: Axis Bank Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:13.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s066",
+   "title": "Aeron Composite Limited Reports ₹129.81 Crore H1 Revenue Under Ind AS",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-04T22:48:57.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s067",
+   "title": "Billionaire family offices bet on robotics startups outside the U.S.",
+   "body": "Despite a Wall Street slump, the maker of a glove-wearing robot raised $500 million from three billionaire family offices.",
+   "source": "CNBC",
+   "publishedAt": "2026-12-03T18:33:23.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s068",
+   "title": "AI Coding Startup Cognition Valued at $78 Billion in New Round",
+   "body": "Cognition AI Inc. has raised more than $3 billion in funding at a $78 billion valuation, propelling the artificial intelligence coding company into the upper ranks of the most valuable startups. The round, set to be announced Thursday, was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners. The valuation includes the money raised. Bloomberg previously r",
+   "source": "Mint",
+   "publishedAt": "2026-12-03T18:39:43.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s069",
+   "title": "Russian defence ministry plans to increase sign-up bonuses for contract soldiers by 50%",
+   "body": "",
+   "source": "Українська правда",
+   "publishedAt": "2026-12-04T16:06:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s070",
+   "title": "Oswal Pumps bags ₹234 crore Maharashtra order for 9,900 solar pumps",
+   "body": "",
+   "source": "ET EnergyWorld",
+   "publishedAt": "2026-12-04T12:18:59.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s071",
+   "title": "ITC Share Price Live Updates: ITC Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:31:46.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s072",
+   "title": "Panasonic to Invest Rs 470 Crore in India to Expand Manufacturing",
+   "body": "",
+   "source": "Siliconindia",
+   "publishedAt": "2026-12-04T04:22:11.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  {
+   "sid": "s073",
+   "title": "RBI proposes allowing banks to issue general purpose bonds to raise capital",
+   "body": "The move would align India with established international practices and provide banks with an additional longer-tenor funding source, amid persistent deposit mobilization challenges",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T12:52:18.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s074",
+   "title": "HUL Share Price Highlights: HUL Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:02.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s075",
+   "title": "Oval Projects Engineering Ltd receives LOI for EPC contract worth Rs. 31.10 crore | EquityBulls",
+   "body": "",
+   "source": "Howl.Link",
+   "publishedAt": "2026-12-04T18:20:41.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s076",
+   "title": "Anthropic’s blockbuster IPO delivers tax jackpot: $1 billion for California, $60 million for New York City",
+   "body": "Anthropic’s November IPO generated $1 billion in California income tax revenue, equal to half the state’s projected $2 billion budget shortfall but less than 0.5% of its annual budget.&nbsp;",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T03:36:11.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s077",
+   "title": "Tata Steel’s debt may rise to ₹1.2 lakh crore over next 12-18 months: Moody’s",
+   "body": "",
+   "source": "ET Manufacturing",
+   "publishedAt": "2026-12-04T15:10:49.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  {
+   "sid": "s078",
+   "title": "Power Grid Share Price Highlights: Power Grid Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:24.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s079",
+   "title": "Palantir Stock Monitors Multiple Buy Points. Wall Street Watches.",
+   "body": "AI juggernaut Palantir stock targets two potential buy zones as leading money managers scoop up shares.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-03T21:13:04.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s080",
+   "title": "RBI raises repo rate by 50 bps to 6%, retains calibrated tightening stance amid global uncertainties",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:51:03.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s081",
+   "title": "Dr. Reddy's Laboratories: A press release dated December 05, 2026, titled \"Dr. Reddy s receives U.S. FDA approval for denosumab biosimilars SYBDENSI and FIDONCY \".",
+   "body": "",
+   "source": "NSE filing",
+   "publishedAt": "2026-12-05T03:33:36.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  {
+   "sid": "s082",
+   "title": "Nvidia's Huang Faced a Grilling in Congress. Stocks Were Mixed.",
+   "body": "The markets are also looking at the possibility that Tesla and SpaceX will announce a merger before the end of the year.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-03T21:04:24.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s083",
+   "title": "Anthropic to join Nasdaq 100: Artificial intelligence company goes elite along with tech giants like Apple, Nvidia",
+   "body": "Anthropic debuted on Nasdaq at $83 per share, raising about $81.3 billion, and will join the Nasdaq 100 on December 21. Index-tracking funds could bring billions in new demand.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T04:23:37.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s084",
+   "title": "Metro Station to transform Pyrmont with contract awarded",
+   "body": "",
+   "source": "The National Tribune",
+   "publishedAt": "2026-12-03T23:32:05.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  {
+   "sid": "s085",
+   "title": "Hyundai 1 Crore Sales in India: i10 Leads the List",
+   "body": "",
+   "source": "Auto India Daily",
+   "publishedAt": "2026-12-04T03:30:04.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  {
+   "sid": "s086",
+   "title": "Ripley Group confirms Rs 2,500 crore investment in Bengal projects",
+   "body": "",
+   "source": "The Times of India",
+   "publishedAt": "2026-12-04T01:51:00.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  {
+   "sid": "s087",
+   "title": "Nasdaq futures slide 2.1% as OpenAI report sparks fresh doubts over AI returns",
+   "body": "Investing.com - Tech stocks fell on Friday, after a report showing OpenAI falling short of its fourth-quarter revenue targets raised more doubts over the artificial intelligence trade.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T06:47:07.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s088",
+   "title": "OpenAI tells employees it must ‘lean into the pressures’ of being public company",
+   "body": "Brockman's memo comes as OpenAI is gearing up for a potentially massive IPO that is expected to take place next year.",
+   "source": "CNBC",
+   "publishedAt": "2026-12-04T20:51:32.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s089",
+   "title": "Integris Medtech IPO: the profit is smaller than it looks",
+   "body": "",
+   "source": "Value Research",
+   "publishedAt": "2026-12-04T12:57:30.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s090",
+   "title": "India’s Wind Power Push: Record Capacity Addition, New Policies and a 156 GW Target by 2036",
+   "body": "",
+   "source": "Indian Masterminds",
+   "publishedAt": "2026-12-04T00:53:32.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s091",
+   "title": "B.R. Goyal Infrastructure wins ₹9.25 crore NHAI toll order for Chhattisgarh",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-04T12:04:08.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  {
+   "sid": "s092",
+   "title": "Sensex Today Ends 430 Points Higher | Nifty Above 25,650 | Paras Defence and Space Technologies Up 7%",
+   "body": "",
+   "source": "Equitymaster",
+   "publishedAt": "2026-12-04T10:28:09.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s093",
+   "title": "Larsen & Toubro to build two corvettes for the Indian Navy",
+   "body": "",
+   "source": "Asian Military Review",
+   "publishedAt": "2026-12-04T02:19:50.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s094",
+   "title": "T&S Law advises BLS Polymers on USD27m IPO",
+   "body": "",
+   "source": "Law.asia",
+   "publishedAt": "2026-12-04T10:05:41.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s095",
+   "title": "Best Defence Stocks in India 2027: HAL, BEL, Solar and 6 More",
+   "body": "",
+   "source": "Univest",
+   "publishedAt": "2026-12-04T06:35:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s096",
+   "title": "Maruti Suzuki Share Price Live Updates: Maruti Suzuki Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:49.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s097",
+   "title": "Stocks to Watch Today, Dec 4: KSH's ₹1,850-Cr Deal, Paras Defence's Airbus Pact and 7 Others",
+   "body": "",
+   "source": "NiftyTrader",
+   "publishedAt": "2026-12-04T03:24:47.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s098",
+   "title": "IDBI Trusteeship sells 3.38% stake in Steel Exchange after default",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-04T05:10:28.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s099",
+   "title": "Bitcoin slides after encryption alert, Nvidia dips as CEO grilled",
+   "body": "Bitcoin slumped more than 12 percent Thursday after US security agencies urged upgrades to encryption systems, while Wall Street stocks finished mixed after digesting a Senate grilling of Nvidia CEO Jensen Huang.Bitcoin prices tumbled to just over $52,000 -- its lowest level since February 2024 -- after a warning from the US National Security Agency (NSA) about threats posed by AI to widely used c",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-03T22:20:47.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s100",
+   "title": "Stock Market Today: Sensex, Nifty Turn Volatile Ahead Of RBI MPC Repo Rate Announcement",
+   "body": "",
+   "source": "ETV Bharat",
+   "publishedAt": "2026-12-04T03:56:40.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s101",
+   "title": "RBI hikes repo rate by 50 bps to 6% as inflation breaches tolerance band",
+   "body": "Retail inflation in India was 6.1% in October, higher than the RBI's comfort level of 4%.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T04:35:07.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s102",
+   "title": "Pharma, auto, EV makers to sign multi-crore MoUs",
+   "body": "",
+   "source": "The Hans India",
+   "publishedAt": "2026-12-04T20:30:00.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  {
+   "sid": "s103",
+   "title": "Razorpay heads to IPO with a profitable core and costly new bets to fund",
+   "body": "Razorpay plans to use 63% of its  ₹2,700 crore IPO proceeds on technology and operating expenses, even as its profitable core business funds loss-making growth bets.",
+   "source": "Mint",
+   "publishedAt": "2026-12-05T00:30:38.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s104",
+   "title": "BASF, Aether to set up light stabilisers manufacturing plant in Gujarat",
+   "body": "The joint venture will initially focus on hindered amine light stabilisers",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T15:56:17.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s105",
+   "title": "Sebi tightens disaster recovery norms for exchanges, clearing corporations",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-04T02:05:53.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  {
+   "sid": "s106",
+   "title": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+   "body": "Huang faced tough questions from both sides of the aisle over his relationship with former Megaspeed executive Alice Huang.",
+   "source": "CNBC",
+   "publishedAt": "2026-12-04T18:58:12.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s107",
+   "title": "Hindustan Construction Company: A press release dated December 04, 2026, titled \"HCC wins &#8377;204 crore repeat order from Hindalco\".",
+   "body": "",
+   "source": "NSE filing",
+   "publishedAt": "2026-12-04T09:24:27.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  {
+   "sid": "s108",
+   "title": "Zetwerk to Acquire OGO Energy India for ₹8 Crore to Expand Battery Capabilities",
+   "body": "",
+   "source": "Autocar Professional",
+   "publishedAt": "2026-12-04T09:04:25.000Z",
+   "sector": "Auto & EV",
+   "trust": 0.55
+  },
+  {
+   "sid": "s109",
+   "title": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
+   "body": "On Dec. 4, 2026, UiPath shares slid as weaker-than-expected revenue guidance rattled investors watching demand and sales cycles.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T23:10:03.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s110",
+   "title": "RBI repo rate hike: TCS, Wipro, HCL Tech to TechM — IT stocks rise up to 4%; which one to buy? Target prices, stop-loss",
+   "body": "RBI's repo rate hike by 50 bps is expected to srengthen Indian Rupee, a scenario, which may bebefit IT stocks, say experts",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T07:33:41.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s111",
+   "title": "Inox India promoter member disposes shares for ₹9.30 lakh",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-03T18:43:47.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s112",
+   "title": "SBI Share Price Highlights: SBI Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:12.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s113",
+   "title": "Stock Market Live Updates: Sensex rebounds over 900 pts from day’s low as D-St digests 50 bps RBI rate hike; Nifty Bank surges 600 points",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T01:48:23.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s114",
+   "title": "CV retail rises 14% in November; Tata Motors’ electric sales nearly triple",
+   "body": "Overall CV retail increased 14.1% year-on-year from 92,489 units in November 2025 to an estimated 1,05,528 units in November 2026, despite a 5.6% sequential contraction from 1,11,730 units in October 2026",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T06:42:30.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s115",
+   "title": "Congress is fired up about Nvidia. Jensen Huang&#x2019;s Washington problems are just beginning.",
+   "body": "Several senators who questioned Nvidia CEO Jensen Huang Thursday have called for more questioning and subpoenas.",
+   "source": "MarketWatch",
+   "publishedAt": "2026-12-03T21:26:00.000Z",
+   "sector": null,
+   "trust": 0.75
+  },
+  {
+   "sid": "s116",
+   "title": "Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar",
+   "body": "The Indian rupee closed nearly unchanged against the dollar following a larger than expected rate hike. The Reserve Bank of India increased its benchmark repo rate by 50 basis points to 6%. This decision reflected ongoing inflationary pressures and an open-ended policy path moving forward. Economists now anticipate upcoming US non-farm payroll data that could impact Federal Reserve rate hike expec",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T10:31:45.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s117",
+   "title": "SpiceJet crisis deepens: Airline seeks govt nod to suspend all scheduled flights from December 5 to 10; what did it say?",
+   "body": "SpiceJet has asked the government to approve a temporary pause in scheduled flights from December 5 to 10 as it reorganises operations. It plans to resume with a revised schedule on December 11, while continuing charter services, and says it is pursuing fundraising to support its recovery.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T18:23:06.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s118",
+   "title": "Fusion CX: Agreements",
+   "body": "",
+   "source": "NSE filing",
+   "publishedAt": "2026-12-04T19:09:09.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  {
+   "sid": "s119",
+   "title": "Alvotech Receives U.S. FDA Approval for AVT05, its Biosimilar to Simponi® and Simponi Aria®",
+   "body": "",
+   "source": "GlobeNewswire",
+   "publishedAt": "2026-12-04T16:40:00.000Z",
+   "sector": "Pharma & Health",
+   "trust": 0.55
+  },
+  {
+   "sid": "s120",
+   "title": "Pradhin auditor disclaims opinion on FY26 standalone results",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-03T20:32:34.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s121",
+   "title": "JK Tyre ties up with HPCL to offer products, services at over 100 fuel outlets",
+   "body": "JK Tyre to make its passenger car, SUV, and commercial vehicle tyre range alongside tyre-care offerings available at select HPCL fuel stations",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T09:59:57.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s122",
+   "title": "FIIs hit the sell button for second straight day, dump Rs 456 crore despite RBI easing foreign debt norms",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-04T14:51:52.000Z",
+   "sector": "Technology",
+   "trust": 0.55
+  },
+  {
+   "sid": "s123",
+   "title": "Goldman Sachs, JPMorgan and other Wall Street banks see more upside in Jio Platforms after its bumper IPO",
+   "body": "At least eight Wall Street banks have initiated buy ratings on Jio Platforms, citing its wireless market dominance, digital expansion and strong cash-flow prospects. Following its record-breaking $3.1 billion IPO, analysts see further upside, supported by earnings growth, improving profitability and potential tariff hikes, despite valuation and investor selling risks.",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T05:45:31.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s124",
+   "title": "Waaree Renewable Technologies Ratings Reaffirmed at A+; Stable / A1+",
+   "body": "",
+   "source": "Kalkine India",
+   "publishedAt": "2026-12-04T09:02:00.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s125",
+   "title": "Tata Motors PV Share Price Highlights: Tata Motors PV Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:03.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s126",
+   "title": "Canadian Solar Q3 2026 Revenue Hits $1.41 Billion as Energy Storage Orders Reach $3.1 Billion",
+   "body": "",
+   "source": "GreentechLead",
+   "publishedAt": "2026-12-04T15:23:28.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s127",
+   "title": "HMM Plans $3.14 Billion in Terminal Acquisitions",
+   "body": "",
+   "source": "Wisevoter",
+   "publishedAt": "2026-12-04T06:50:19.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  {
+   "sid": "s128",
+   "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+   "body": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 basis points. Economists are divided on the appropriate size of the hike, with some favoring a more aggressive approach to control inflation. A 50-basis-point increase could cause a short-term rally for t",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:24:05.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s129",
+   "title": "Year-Ender 2026: 7 key RBI rule changes and how they affect your bank deposits",
+   "body": "",
+   "source": "Upstox",
+   "publishedAt": "2026-12-04T11:58:18.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s130",
+   "title": "Gujarat govt terminates Sterling Port’s contract for berth facilities at Dahej port",
+   "body": "",
+   "source": "Projects Today",
+   "publishedAt": "2026-12-04T06:28:58.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  {
+   "sid": "s131",
+   "title": "HAL's New 5.7-Tonne Utility Helicopter–Maritime (UH-M) Completes Maiden Flight, Paving the Way to Replace Ageing Chetak Fleet",
+   "body": "",
+   "source": "Defence.in",
+   "publishedAt": "2026-12-04T18:56:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s132",
+   "title": "Why Nvidia&#x2019;s CEO says he cut off contact with Alice Huang &#x2014; and other takeaways from his House testimony",
+   "body": "Transcript of closed-door hearing released moments after Nvidia acknowledged delay of a key filing.",
+   "source": "MarketWatch",
+   "publishedAt": "2026-12-05T03:07:00.000Z",
+   "sector": null,
+   "trust": 0.75
+  },
+  {
+   "sid": "s133",
+   "title": "Bajaj Auto Share Price Live Updates: Bajaj Auto Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:15.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s134",
+   "title": "Who is Devyani Jaipuria? RJ Corp appoints her as director to lead its $1.5 billion solar energy expansion across Africa",
+   "body": "Devyani Jaipuria has taken on a bigger role at RJ Corp, leading its global expansion and new businesses. The group plans to invest $1.5 billion in a major solar power programme across Zambia, DR Congo and Zimbabwe.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T16:07:29.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s135",
+   "title": "Hindalco Share Price Live Updates: Hindalco Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:35.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s136",
+   "title": "RBI's first outsized rate hike in 4 years drags Indian bonds lower",
+   "body": "Indian government bonds fell after the RBI delivered a larger-than-expected 50-basis-point repo rate hike to 6%, triggering a sharp rise in bond yields and overnight index swap rates. The central bank also signalled that further increases remain possible, leaving investors uncertain about the scale and duration of the tightening cycle.",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T05:50:47.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s137",
+   "title": "FD rates may rise: How can investors get the best deal after RBI's hike?",
+   "body": "",
+   "source": "Business Standard",
+   "publishedAt": "2026-12-04T06:39:25.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s138",
+   "title": "InCred Holdings to launch ₹1,494-crore IPO on December 9",
+   "body": "The company has fixed a price band of ₹123-130 per share, valuing it at around ₹9,005 crore at the lower end and ₹9,475 crore at the upper end of the price band",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T04:18:01.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s139",
+   "title": "Stock Market LIVE: GIFT Nifty signals negative open ahead of RBI MPC rate decision; Asia mkts rise",
+   "body": "",
+   "source": "Business Standard",
+   "publishedAt": "2026-12-04T02:37:46.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s140",
+   "title": "A J Packaging IPO IPO Result 2026: Check Allotment Status Online",
+   "body": "",
+   "source": "HDFC Sky",
+   "publishedAt": "2026-12-04T05:47:08.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s141",
+   "title": "Anuh Pharma concludes GST probe, pays ₹1.87 crore in dues and interest",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-04T17:13:06.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  {
+   "sid": "s142",
+   "title": "RBI MPC Meeting: Big announcement! Banks allowed to raise funds through issue of general-purpose bonds",
+   "body": "RBI Governor Sanjay Malhotra announced a proposal for banks to issue general-purpose bonds domestically, with conditions still to be specified.&nbsp;",
+   "source": "What Guv said",
+   "publishedAt": "2026-12-04T06:45:04.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s143",
+   "title": "East India Drums promoter Madhav Jayesh Valia raises stake to 61.24%",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-04T05:08:32.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s144",
+   "title": "Dow Jones Futures: Stocks Resilient As Nvidia's Jensen Huang Grilled; CrowdStrike, Palo Alto, Anthropic Flash Buy Signals",
+   "body": "The stock market held support as senators grilled Nvidia CEO Jensen Huang. Cybersecurity stocks soared on an encryption warning.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-03T22:12:39.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s145",
+   "title": "Sensex today | Stock Market Live: Sensex rises 400 pts, Nifty trades breaches 25,700; RBI hikes repo rate by 50 bps",
+   "body": "Sensex, Nifty, Share Prices LIVE: Equity benchmarks trade marginally higher on Friday, December 4, 2026, as losses in banking and financial stocks offset gains in information technology shares and RBI hikes repo rate to 6%",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T04:56:26.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s146",
+   "title": "Stock Market Today: Nasdaq Sinks As S&P 500 Breaks A Key Level; Nvidia, Taiwan Semi Tumble (Live Coverage)",
+   "body": "The Dow slipped and the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports. Jobs unexpectedly fell in November.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T21:28:19.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s147",
+   "title": "India's Investment Growth Outpaces Consumption As Private Firms Expand Capacity",
+   "body": "",
+   "source": "BW Businessworld",
+   "publishedAt": "2026-12-04T03:02:16.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  {
+   "sid": "s148",
+   "title": "SG Finserve shareholders approve enhanced borrowing limits",
+   "body": "",
+   "source": "scanx.trade",
+   "publishedAt": "2026-12-04T11:16:02.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s149",
+   "title": "Micron&#x2019;s stock tends to look cheapest right before a bust. Is this time different?",
+   "body": "A simple math exercise shows just how resilient Micron shares would be if the boom in memory-chip prices subsided.",
+   "source": "MarketWatch",
+   "publishedAt": "2026-12-04T12:29:00.000Z",
+   "sector": null,
+   "trust": 0.75
+  },
+  {
+   "sid": "s150",
+   "title": "Halliburton (HAL) Stock Slides as Market Rises: Facts to Know Before You Trade",
+   "body": "In the closing of the recent trading day, Halliburton (HAL) stood at $31.57, denoting a -2.14% move from the preceding trading day.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-03T22:15:01.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s151",
+   "title": "Mukul Agrawal-backed Integris Medtech IPO opens for subscription. All you need to know",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-04T02:30:33.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s152",
+   "title": "Wealthfront Stock Jumps After Earnings Beat Estimates, Customer Growth Continues",
+   "body": "The company also said it has launched a proprietary long/short direct-indexing strategy.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T19:05:00.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s153",
+   "title": "Sensex today | Stock Market Live: Sensex up 489 pts, Nifty breaches 25,700; RBI hikes repo rate by 50 bps; Banks, IT, FMCG lead gains",
+   "body": "Sensex, Nifty, Share Prices LIVE: Equity benchmarks recovered from early losses and traded higher on Friday afternoon, December 4, 2026, as banking stocks gained after the Reserve Bank of India raised the repo rate by 50 basis points.",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T08:26:17.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s154",
+   "title": "Takeaways from a combative Senate hearing for Nvidia CEO Jensen Huang",
+   "body": "It was in many ways a remarkable grilling of a man whose advanced chips are at the center of artificial intelligence technology that could transform the economy.",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T02:52:19.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s155",
+   "title": "India accelerates maritime expansion, targets over 700 MTPA additional port capacity by 2030",
+   "body": "",
+   "source": "DD News",
+   "publishedAt": "2026-12-04T08:39:24.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  {
+   "sid": "s156",
+   "title": "Investors acquire 22% stake in SeedWorks NeuVeg",
+   "body": "",
+   "source": "Law.asia",
+   "publishedAt": "2026-12-04T09:51:11.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  },
+  {
+   "sid": "s157",
+   "title": "City Union Bank shares crash 6% despite Bank Nifty's big fly after RBI repo rate hike; what went wrong for the PSU bank?",
+   "body": "City Union Bank shares fell 6.15% on December 4, extending a two-session decline to about 11%, even as the Nifty Bank rose. Investors are weighing higher deposit costs and pressure on margins against the RBI’s proposed bond-funding route, while slower gold lending could constrain loan growth.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T10:13:52.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s158",
+   "title": "Former Delhivery CFO Ajith Pai joins Modern Kitchens as CEO; firm raises $5 million",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-05T00:30:00.000Z",
+   "sector": "Consumer",
+   "trust": 0.55
+  },
+  {
+   "sid": "s159",
+   "title": "Public listing helps improve management, financial strength: RBI Governor Sanjay Malhotra",
+   "body": "Malhotra’s comments come amid the controversy surrounding Tata Sons’ proposed IPO",
+   "source": "BusinessLine",
+   "publishedAt": "2026-12-04T15:26:02.000Z",
+   "sector": null,
+   "trust": 0.78
+  },
+  {
+   "sid": "s160",
+   "title": "TARIL Share Price, Stock Price - NSE/BSE Live",
+   "body": "",
+   "source": "NDTV Profit",
+   "publishedAt": "2026-12-04T06:28:11.000Z",
+   "sector": "Metals & Mining",
+   "trust": 0.55
+  },
+  {
+   "sid": "s161",
+   "title": "Why Does Constellation Brands Stock Look So Cheap?",
+   "body": "Constellation Brands, the company behind Corona and Modelo beer, trades at about 13 times its earnings over the past year, while the median S&P 500 company trades at about 22 times. That is a low price for a business that keeps about 32 cents of every sales dollar as operating profit. It stays low even after the stock gained about 13% with dividends since September 3, while the S&P 500 lost about ",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T12:00:06.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s162",
+   "title": "RBI delivers outsized 50 bps repo rate hike as inflation risks grow",
+   "body": "The RBI’s Monetary Policy Committee voted to raise the repo rate by 50 basis points to 6% and retained its stance of calibrated tightening.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T04:35:07.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s163",
+   "title": "Saatvik Green Energy: Bagging/Receiving of orders/contracts",
+   "body": "",
+   "source": "NSE filing",
+   "publishedAt": "2026-12-04T13:28:38.000Z",
+   "sector": null,
+   "trust": 0.95
+  },
+  {
+   "sid": "s165",
+   "title": "HAL’s naval helicopter takes flight: Can indigenous UH-M beat foreign rivals for Navy order?",
+   "body": "",
+   "source": "The Times of India",
+   "publishedAt": "2026-12-04T12:54:00.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s166",
+   "title": "Sealmatic India Allots 3,61,620 Equity Shares Worth Rs 15 Crore in a Preferential Issue | EquityBulls",
+   "body": "",
+   "source": "Howl.Link",
+   "publishedAt": "2026-12-04T09:11:10.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s167",
+   "title": "Microsoft, Oracle, Nvidia, Anthropic, and More Stocks That Explain Today’s Market",
+   "body": "The AI trade takes a hit after The Wall Street Journal reports OpenAI is in danger of missing its internal fourth-quarter revenue targets.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T12:36:00.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s168",
+   "title": "RateGain Travel Technologies secures ₹340 crore loan from HDFC Bank for subsidiary refinancing",
+   "body": "",
+   "source": "Business Upturn",
+   "publishedAt": "2026-12-04T08:05:26.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s169",
+   "title": "Grasim Inds Share Price Live Updates: Grasim Inds. Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:26.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s170",
+   "title": "Zydus Lifesciences' Ahmedabad plant clears USFDA inspection with zero observations",
+   "body": "",
+   "source": "CNBC TV18",
+   "publishedAt": "2026-12-04T11:07:12.000Z",
+   "sector": "Pharma & Health",
+   "trust": 0.55
+  },
+  {
+   "sid": "s171",
+   "title": "El Nino impact: Pulses industry calls for import duty waiver",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-03T18:37:27.000Z",
+   "sector": "Policy",
+   "trust": 0.55
+  },
+  {
+   "sid": "s172",
+   "title": "Monomark Engineering IPO booked nearly 140x on Day 3; allotment likely on December 7",
+   "body": "",
+   "source": "Moneycontrol.com",
+   "publishedAt": "2026-12-04T05:18:08.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s173",
+   "title": "Anupam Mittal, Goldman Sachs-backed Travelstack Tech IPO opens for subscription today: Should you apply?",
+   "body": "",
+   "source": "The Economic Times",
+   "publishedAt": "2026-12-04T02:23:58.000Z",
+   "sector": "Capital markets",
+   "trust": 0.55
+  },
+  {
+   "sid": "s174",
+   "title": "Fidelity Expert Says: This S&P 500 Correction Is \"Garden Variety\"",
+   "body": "Although it can feel worrisome, a 10% decline in the S&P 500 is no big deal. Stock market sell-offs of this size happen every year on average.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T18:20:02.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s175",
+   "title": "iValue Infosolutions shares hit 20% upper circuit, gain 29% in a month: Analyst sees more upside; key level to watch",
+   "body": "iValue Infosolutions shares surged 20% on Friday as trading volume exceeded 150 times its one-week average. The rally followed a technical breakout and came ahead of an investor conference, though no major company announcement was made that day.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T08:25:06.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s176",
+   "title": "Is The Buyback A Reason To Invest In Exelixis?",
+   "body": "Exelixis stock closed at $68.80 on Thursday, and it returned about 58% over the past year, against about 10% for the S&P 500. It pays no dividend and buys back its own shares instead, cutting its share count by about a fifth in three years. That keeps working for you only as long as one cancer pill, Cabometyx, earns enough cash to pay for it. So far it has, with a little help from the company's sa",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T11:27:57.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s177",
+   "title": "RITES eyes G7 markets, post-war reconstruction opportunities in West Asia as it expands global footprint",
+   "body": "",
+   "source": "Moneycontrol.com",
+   "publishedAt": "2026-12-04T04:11:29.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  {
+   "sid": "s178",
+   "title": "Tata Motors PV Share Price Live Updates: Tata Motors PV Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:03.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s179",
+   "title": "BEML order book reaches Rs 21,388 crore on high-speed rail win",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-04T03:48:04.000Z",
+   "sector": "Defence",
+   "trust": 0.55
+  },
+  {
+   "sid": "s180",
+   "title": "M&M Share Price Live Updates: M&M Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:31:33.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s181",
+   "title": "Razorpay Reveals RM21.67 Million Curlec Breach Ahead of IPO",
+   "body": "",
+   "source": "Fintech News Malaysia",
+   "publishedAt": "2026-12-04T02:00:36.000Z",
+   "sector": "Financials",
+   "trust": 0.55
+  },
+  {
+   "sid": "s182",
+   "title": "Akme Fintrade (India) Limited raises Rs 25 crore at 11.50%",
+   "body": "",
+   "source": "Multibagg AI",
+   "publishedAt": "2026-12-04T06:26:52.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s183",
+   "title": "Walmart offers to buy back up to 14% of Flipkart employees' shares as IPO gets delayed",
+   "body": "When an IPO is delayed, employees holding large amounts of stock have few ways to cash out. A buyback gives them a chance to convert at least part of their holdings into money without waiting for the listing.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T10:46:14.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s184",
+   "title": "ICICI Bank Share Price Live Updates: Newspaper Advertisement",
+   "body": "",
+   "source": "Special Window For Transfer And Dematerialisation Of Physical Securities",
+   "publishedAt": "2026-12-04T04:31:46.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s185",
+   "title": "GE Vernova T&D India Share Price Falls 3.5% Despite Sensex and Nifty Gains",
+   "body": "",
+   "source": "Equitypandit",
+   "publishedAt": "2026-12-04T08:21:00.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s186",
+   "title": "Why Did Micron Stock Jump On Thursday?",
+   "body": "Micron Technology stock rose 5.8% on Thursday, Dec 3, while the S&P 500 barely moved. The company put out no earnings report or SEC filing around the move. That day, Goldman Sachs upgraded Micron to Buy, and money moved out of Nvidia and into other chipmakers. If you own the stock, the report Micron is expected to give later this month matters more than one good day.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T15:06:35.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s187",
+   "title": "Infosys Share Price Highlights: Infosys Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:49.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s188",
+   "title": "Hero MotoCorp Share Price Live Updates: Disclosure Under Regulation 30 Of The SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:31:46.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s189",
+   "title": "MCX gold recovers  ₹3,300 from day's low, silver pares losses; what changed after US jobs data ahead of US Fed meet?",
+   "body": "MCX gold rebounded by  ₹3,300 per 10 grams from its intraday low after US employment data missed expectations, pressuring the dollar. Gold and silver pared losses and were poised to post weekly gains, while markets slightly reduced expectations for future Fed rate hikes.",
+   "source": "Mint",
+   "publishedAt": "2026-12-04T15:28:55.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s190",
+   "title": "Government approves ₹694 crore for two-lane upgrade of NH-216H in Andhra Pradesh",
+   "body": "",
+   "source": "ET Infra",
+   "publishedAt": "2026-12-04T10:23:59.000Z",
+   "sector": "Infrastructure",
+   "trust": 0.55
+  },
+  {
+   "sid": "s191",
+   "title": "Adani Ports SEZ Share Price Live Updates: Adani Ports SEZ Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:14.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s192",
+   "title": "Sensex rebounds 430 points, Nifty tops 25,650 as RBI’s rate hike boosts sentiment",
+   "body": "",
+   "source": "DD News",
+   "publishedAt": "2026-12-04T10:39:55.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s193",
+   "title": "TCS Share Price Highlights: TCS Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:32:24.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s194",
+   "title": "Dow Jones Futures Rise But Techs Tumble As OpenAI News Hit Anthropic, Nvidia, Other AI Stocks",
+   "body": "Tech futures tumble as OpenAI news hits Anthropic, Nvidia on renewed AI fears. The jobs report looms.",
+   "source": "Yahoo Finance",
+   "publishedAt": "2026-12-04T11:42:14.000Z",
+   "sector": null,
+   "trust": 0.7
+  },
+  {
+   "sid": "s195",
+   "title": "Adani Ports SEZ Share Price Highlights: Adani Ports SEZ Stock Price History",
+   "body": "",
+   "source": "Economic Times",
+   "publishedAt": "2026-12-04T04:33:14.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s196",
+   "title": "Dharavi redevelopment project gets Supreme Court clearance",
+   "body": "",
+   "source": "Urban Acres",
+   "publishedAt": "2026-12-04T15:57:29.000Z",
+   "sector": "Railways",
+   "trust": 0.55
+  },
+  {
+   "sid": "s197",
+   "title": "Tesla CEO Elon Musk warns of Cybercab risks: ‘Taxi life is a hard life’",
+   "body": "Musk told Tesla shareholders that the company isn't quite ready to sell its Cybercab driverless vehicles to the masses.",
+   "source": "CNBC",
+   "publishedAt": "2026-12-04T00:38:44.000Z",
+   "sector": null,
+   "trust": 0.8
+  },
+  {
+   "sid": "s198",
+   "title": "Sensex, Nifty end in green as RBI rate hike lifts financials: 5 factors that drove D-Street - CNBC TV18",
+   "body": "",
+   "source": "LinkedIn",
+   "publishedAt": "2026-12-04T10:24:44.000Z",
+   "sector": null,
+   "trust": 0.6
+  },
+  {
+   "sid": "s199",
+   "title": "Vestas bags 84MW New Zealand order",
+   "body": "",
+   "source": "reNEWS",
+   "publishedAt": "2026-12-04T08:34:14.000Z",
+   "sector": "Energy & Power",
+   "trust": 0.55
+  }
+ ],
+ "gold": {
+  "s000": {
+   "subjects": [
+    "?SPAR"
+   ],
+   "event": "earnings",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s001": {
+   "subjects": [
+    "?Fincantieri"
+   ],
+   "event": "order-win",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s002": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s003": {
+   "subjects": [
+    "Interarch Building Solutions"
+   ],
+   "event": "fundraise",
+   "amount": {
+    "unit": "cr",
+    "value": 175
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s004": {
+   "subjects": [
+    "?Hindustan Unilever",
+    "?Nestle India"
+   ],
+   "event": [
+    "earnings",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": "comparison feature"
+  },
+  "s005": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s006": {
+   "subjects": [
+    "Shoppers Stop"
+   ],
+   "event": [
+    "expansion",
+    "product",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s007": {
+   "subjects": [
+    "?Walmart"
+   ],
+   "event": [
+    "stake-change",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "per-option price, not a size"
+  },
+  "s008": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s009": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s010": {
+   "subjects": [],
+   "event": [
+    "expansion",
+    "product",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s011": {
+   "subjects": [
+    "?Airpro Technology India"
+   ],
+   "event": [
+    "fundraise",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s012": {
+   "subjects": [
+    "Ola Electric Mobility"
+   ],
+   "event": [
+    "enforcement",
+    "legal"
+   ],
+   "amount": {
+    "unit": "cr",
+    "value": 0.11
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s013": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s014": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s015": {
+   "subjects": [
+    "?Veritas Finance"
+   ],
+   "event": "fundraise",
+   "amount": null,
+   "roundup": false,
+   "note": "price band, not issue size"
+  },
+  "s016": {
+   "subjects": [
+    "Arvind Fashions"
+   ],
+   "event": "expansion",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s017": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s018": {
+   "subjects": [
+    "Vikram Solar"
+   ],
+   "event": [
+    "earnings",
+    null,
+    "other"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s019": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s020": {
+   "subjects": [
+    "Advanced Micro Devices"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s021": {
+   "subjects": [
+    "Indoco Remedies"
+   ],
+   "event": "approval",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s022": {
+   "subjects": [
+    "Zetwerk"
+   ],
+   "event": "m&a",
+   "amount": {
+    "unit": "cr",
+    "value": 8
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s023": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s024": {
+   "subjects": [
+    "Puravankara"
+   ],
+   "event": [
+    "expansion",
+    "product",
+    "guidance"
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": "projected revenue"
+  },
+  "s025": {
+   "subjects": [],
+   "event": [
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "bond market report"
+  },
+  "s026": {
+   "subjects": [
+    "RITES"
+   ],
+   "event": [
+    "guidance",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": "order-book target"
+  },
+  "s027": {
+   "subjects": [
+    "Shukra Medtech"
+   ],
+   "event": "fundraise",
+   "amount": {
+    "unit": "cr",
+    "value": 526.5
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s028": {
+   "subjects": [
+    "Taiwan Semiconductor"
+   ],
+   "event": [
+    "expansion",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s029": {
+   "subjects": [
+    "?Matangi Rubber"
+   ],
+   "event": [
+    "fundraise",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s030": {
+   "subjects": [
+    "Nvidia",
+    "?Alphabet"
+   ],
+   "event": [
+    "other",
+    "legal",
+    "enforcement",
+    "management",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s031": {
+   "subjects": [
+    "Advanced Micro Devices"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "opinion"
+  },
+  "s032": {
+   "subjects": [
+    "Infosys"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s033": {
+   "subjects": [
+    "Om Infra"
+   ],
+   "event": "stake-change",
+   "amount": {
+    "unit": "cr",
+    "value": 12.52
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s034": {
+   "subjects": [
+    "JSW Steel"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s035": {
+   "subjects": [
+    "?Rheinmetall"
+   ],
+   "event": [
+    "order-win",
+    "policy",
+    "legal",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s036": {
+   "subjects": [
+    "Tesla"
+   ],
+   "event": "m&a",
+   "amount": null,
+   "roundup": false,
+   "note": "explainer"
+  },
+  "s037": {
+   "subjects": [
+    "Nvidia"
+   ],
+   "event": [
+    "other",
+    "legal",
+    "enforcement",
+    "management",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s038": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s039": {
+   "subjects": [
+    "?Apple"
+   ],
+   "event": [
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": "opinion"
+  },
+  "s040": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s041": {
+   "subjects": [
+    "Shree Cement"
+   ],
+   "event": [
+    "approval",
+    "expansion",
+    "policy"
+   ],
+   "amount": {
+    "unit": "cr",
+    "value": 7110
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s042": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s043": {
+   "subjects": [
+    "?Walmart"
+   ],
+   "event": [
+    "management",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s044": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s045": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s046": {
+   "subjects": [
+    "Walmart"
+   ],
+   "event": [
+    "stake-change",
+    "m&a",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s047": {
+   "subjects": [
+    "?InCred Holdings"
+   ],
+   "event": "fundraise",
+   "amount": null,
+   "roundup": false,
+   "note": "valuation, not size"
+  },
+  "s048": {
+   "subjects": [
+    "Bajaj Finance"
+   ],
+   "event": "fundraise",
+   "amount": {
+    "unit": "cr",
+    "value": 11700
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s049": {
+   "subjects": [
+    "Karnataka Bank"
+   ],
+   "event": "management",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s050": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s051": {
+   "subjects": [
+    "Uniparts India"
+   ],
+   "event": [
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s052": {
+   "subjects": [
+    "Oracle"
+   ],
+   "event": [
+    "debt",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s053": {
+   "subjects": [
+    "Jio Platforms",
+    "?Reliance Industries"
+   ],
+   "event": [
+    "other",
+    "fundraise",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s054": {
+   "subjects": [
+    "NBCC (India)"
+   ],
+   "event": "order-win",
+   "amount": {
+    "unit": "cr",
+    "value": 3400
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s055": {
+   "subjects": [
+    "SpiceJet"
+   ],
+   "event": [
+    "enforcement",
+    "policy",
+    "legal"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s056": {
+   "subjects": [],
+   "event": [
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "bond market report"
+  },
+  "s057": {
+   "subjects": [
+    "UPL"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s058": {
+   "subjects": [
+    "GE Vernova"
+   ],
+   "event": [
+    "other",
+    null,
+    "guidance"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "analyst target cut"
+  },
+  "s059": {
+   "subjects": [
+    "?Airpro Technology India"
+   ],
+   "event": [
+    "fundraise",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s060": {
+   "subjects": [],
+   "event": [
+    "policy",
+    "expansion",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s061": {
+   "subjects": [
+    "Hindustan Construction Company",
+    "?Hindalco Industries"
+   ],
+   "event": "order-win",
+   "amount": {
+    "unit": "cr",
+    "value": 204
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s062": {
+   "subjects": [
+    "Aditya Birla Capital"
+   ],
+   "event": [
+    "earnings",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s063": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s064": {
+   "subjects": [],
+   "event": "debt",
+   "amount": {
+    "unit": "usd_m",
+    "value": 1100
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s065": {
+   "subjects": [
+    "Axis Bank"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s066": {
+   "subjects": [
+    "?Aeron Composite"
+   ],
+   "event": "earnings",
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s067": {
+   "subjects": [],
+   "event": [
+    "fundraise",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s068": {
+   "subjects": [],
+   "event": "fundraise",
+   "amount": {
+    "unit": "usd_m",
+    "value": 3000
+   },
+   "roundup": false,
+   "note": "raised $3bn at $78bn valuation"
+  },
+  "s069": {
+   "subjects": [],
+   "event": [
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s070": {
+   "subjects": [
+    "Oswal Pumps"
+   ],
+   "event": "order-win",
+   "amount": {
+    "unit": "cr",
+    "value": 234
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s071": {
+   "subjects": [
+    "ITC"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s072": {
+   "subjects": [
+    "?Panasonic"
+   ],
+   "event": "expansion",
+   "amount": {
+    "unit": "cr",
+    "value": 470
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s073": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s074": {
+   "subjects": [
+    "Hindustan Unilever"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s075": {
+   "subjects": [
+    "?Oval Projects Engineering"
+   ],
+   "event": "order-win",
+   "amount": {
+    "unit": "cr",
+    "value": 31.1
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s076": {
+   "subjects": [
+    "?Anthropic"
+   ],
+   "event": [
+    "other",
+    "policy",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s077": {
+   "subjects": [
+    "Tata Steel"
+   ],
+   "event": "debt",
+   "amount": {
+    "unit": "cr",
+    "value": 120000
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s078": {
+   "subjects": [
+    "Power Grid Corporation of India"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s079": {
+   "subjects": [
+    "Palantir Technologies"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "chart note"
+  },
+  "s080": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s081": {
+   "subjects": [
+    "Dr. Reddy's Laboratories"
+   ],
+   "event": "approval",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s082": {
+   "subjects": [
+    "?Nvidia",
+    "?Tesla"
+   ],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s083": {
+   "subjects": [
+    "?Anthropic"
+   ],
+   "event": [
+    "other",
+    "fundraise",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s084": {
+   "subjects": [],
+   "event": "order-win",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s085": {
+   "subjects": [
+    "Hyundai Motor India"
+   ],
+   "event": [
+    "other",
+    "earnings",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "1 crore units sold, not rupees"
+  },
+  "s086": {
+   "subjects": [],
+   "event": "expansion",
+   "amount": {
+    "unit": "cr",
+    "value": 2500
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s087": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s088": {
+   "subjects": [],
+   "event": [
+    "management",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s089": {
+   "subjects": [
+    "?Integris Medtech"
+   ],
+   "event": [
+    "fundraise",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "opinion"
+  },
+  "s090": {
+   "subjects": [],
+   "event": "policy",
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s091": {
+   "subjects": [
+    "?B.R. Goyal Infrastructure"
+   ],
+   "event": "order-win",
+   "amount": {
+    "unit": "cr",
+    "value": 9.25
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s092": {
+   "subjects": [
+    "?Paras Defence and Space Technologies"
+   ],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s093": {
+   "subjects": [
+    "Larsen & Toubro"
+   ],
+   "event": "order-win",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s094": {
+   "subjects": [
+    "BLS Polymers"
+   ],
+   "event": "fundraise",
+   "amount": {
+    "unit": "usd_m",
+    "value": 27
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s095": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s096": {
+   "subjects": [
+    "Maruti Suzuki India"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s097": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s098": {
+   "subjects": [
+    "Steel Exchange India"
+   ],
+   "event": "stake-change",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s099": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s100": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s101": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s102": {
+   "subjects": [],
+   "event": [
+    "policy",
+    "expansion",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s103": {
+   "subjects": [
+    "?Razorpay"
+   ],
+   "event": "fundraise",
+   "amount": {
+    "unit": "cr",
+    "value": 2700
+   },
+   "roundup": false,
+   "note": "explainer"
+  },
+  "s104": {
+   "subjects": [
+    "?BASF India",
+    "Aether Industries"
+   ],
+   "event": "expansion",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s105": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s106": {
+   "subjects": [
+    "Nvidia"
+   ],
+   "event": [
+    "management",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s107": {
+   "subjects": [
+    "Hindustan Construction Company",
+    "?Hindalco Industries"
+   ],
+   "event": "order-win",
+   "amount": {
+    "unit": "cr",
+    "value": 204
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s108": {
+   "subjects": [
+    "Zetwerk"
+   ],
+   "event": "m&a",
+   "amount": {
+    "unit": "cr",
+    "value": 8
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s109": {
+   "subjects": [
+    "UiPath"
+   ],
+   "event": [
+    "guidance",
+    "earnings"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s110": {
+   "subjects": [
+    "?Tata Consultancy Services",
+    "?Wipro",
+    "?HCL Technologies",
+    "?Tech Mahindra"
+   ],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s111": {
+   "subjects": [
+    "Inox India"
+   ],
+   "event": "stake-change",
+   "amount": {
+    "unit": "cr",
+    "value": 0.093
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s112": {
+   "subjects": [
+    "State Bank of India"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s113": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s114": {
+   "subjects": [
+    "?Tata Motors"
+   ],
+   "event": [
+    "earnings",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "industry sales data"
+  },
+  "s115": {
+   "subjects": [
+    "Nvidia"
+   ],
+   "event": [
+    "legal",
+    "enforcement",
+    "policy",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s116": {
+   "subjects": [],
+   "event": [
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "currency report"
+  },
+  "s117": {
+   "subjects": [
+    "SpiceJet"
+   ],
+   "event": [
+    "other",
+    "approval",
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s118": {
+   "subjects": [
+    "Fusion CX"
+   ],
+   "event": [
+    "other",
+    "order-win",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s119": {
+   "subjects": [
+    "?Alvotech"
+   ],
+   "event": "approval",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s120": {
+   "subjects": [
+    "?Pradhin"
+   ],
+   "event": [
+    "earnings",
+    "legal",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s121": {
+   "subjects": [
+    "JK Tyre & Industries",
+    "?Hindustan Petroleum"
+   ],
+   "event": [
+    "product",
+    "expansion",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s122": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "FII flows report"
+  },
+  "s123": {
+   "subjects": [
+    "Jio Platforms",
+    "?Reliance Industries"
+   ],
+   "event": [
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "broker views"
+  },
+  "s124": {
+   "subjects": [
+    "Waaree Renewable Technologies"
+   ],
+   "event": [
+    "debt",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s125": {
+   "subjects": [
+    "Tata Motors Passenger Vehicles"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s126": {
+   "subjects": [
+    "?Canadian Solar"
+   ],
+   "event": "earnings",
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s127": {
+   "subjects": [],
+   "event": "m&a",
+   "amount": {
+    "unit": "usd_m",
+    "value": 3140
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s128": {
+   "subjects": [],
+   "event": [
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "currency report"
+  },
+  "s129": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s130": {
+   "subjects": [
+    "?Sterling Port"
+   ],
+   "event": [
+    "order-cancel",
+    "policy",
+    "legal"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s131": {
+   "subjects": [
+    "Hindustan Aeronautics"
+   ],
+   "event": [
+    "product",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s132": {
+   "subjects": [
+    "Nvidia"
+   ],
+   "event": [
+    "legal",
+    "other",
+    "management",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s133": {
+   "subjects": [
+    "Bajaj Auto"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s134": {
+   "subjects": [
+    "?Varun Beverages",
+    "?Devyani International"
+   ],
+   "event": [
+    "management",
+    "expansion",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s135": {
+   "subjects": [
+    "Hindalco Industries"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s136": {
+   "subjects": [],
+   "event": [
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "bond market report"
+  },
+  "s137": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s138": {
+   "subjects": [
+    "?InCred Holdings"
+   ],
+   "event": "fundraise",
+   "amount": {
+    "unit": "cr",
+    "value": 1494
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s139": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s140": {
+   "subjects": [
+    "?A J Packaging"
+   ],
+   "event": [
+    "fundraise",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s141": {
+   "subjects": [
+    "Anuh Pharma"
+   ],
+   "event": [
+    "enforcement",
+    "legal"
+   ],
+   "amount": {
+    "unit": "cr",
+    "value": 1.87
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s142": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s143": {
+   "subjects": [
+    "?East India Drums"
+   ],
+   "event": "stake-change",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s144": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s145": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s146": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s147": {
+   "subjects": [],
+   "event": [
+    "policy",
+    "expansion",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s148": {
+   "subjects": [
+    "SG Finserve"
+   ],
+   "event": [
+    "debt",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s149": {
+   "subjects": [
+    "Micron Technology"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "opinion"
+  },
+  "s150": {
+   "subjects": [
+    "?Halliburton"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "Halliburton (US), not HAL India"
+  },
+  "s151": {
+   "subjects": [
+    "?Integris Medtech"
+   ],
+   "event": "fundraise",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s152": {
+   "subjects": [
+    "?Wealthfront"
+   ],
+   "event": "earnings",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s153": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s154": {
+   "subjects": [
+    "Nvidia"
+   ],
+   "event": [
+    "legal",
+    "other",
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s155": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s156": {
+   "subjects": [],
+   "event": [
+    "stake-change",
+    "m&a",
+    "fundraise"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s157": {
+   "subjects": [
+    "City Union Bank"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s158": {
+   "subjects": [],
+   "event": [
+    "management",
+    "fundraise"
+   ],
+   "amount": {
+    "unit": "usd_m",
+    "value": 5
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s159": {
+   "subjects": [
+    "?Tata Sons"
+   ],
+   "event": [
+    "policy",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s160": {
+   "subjects": [
+    "Transformers and Rectifiers (India)"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s161": {
+   "subjects": [
+    "Constellation Brands"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "opinion"
+  },
+  "s162": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s163": {
+   "subjects": [
+    "Saatvik Green Energy"
+   ],
+   "event": "order-win",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s165": {
+   "subjects": [
+    "Hindustan Aeronautics"
+   ],
+   "event": [
+    "product",
+    "order-win",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s166": {
+   "subjects": [
+    "?Sealmatic India"
+   ],
+   "event": "fundraise",
+   "amount": {
+    "unit": "cr",
+    "value": 15
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s167": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s168": {
+   "subjects": [
+    "RateGain Travel Technologies",
+    "?HDFC Bank"
+   ],
+   "event": "debt",
+   "amount": {
+    "unit": "cr",
+    "value": 340
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s169": {
+   "subjects": [
+    "Grasim Industries"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s170": {
+   "subjects": [
+    "Zydus Lifesciences"
+   ],
+   "event": "approval",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s171": {
+   "subjects": [],
+   "event": "policy",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s172": {
+   "subjects": [
+    "?Monomark Engineering"
+   ],
+   "event": "fundraise",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s173": {
+   "subjects": [
+    "?Travelstack Tech"
+   ],
+   "event": "fundraise",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s174": {
+   "subjects": [],
+   "event": [
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "market commentary"
+  },
+  "s175": {
+   "subjects": [
+    "iValue Infosolutions"
+   ],
+   "event": [
+    null,
+    "other"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s176": {
+   "subjects": [
+    "Exelixis"
+   ],
+   "event": [
+    "stake-change",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s177": {
+   "subjects": [
+    "RITES"
+   ],
+   "event": [
+    "expansion",
+    "guidance"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s178": {
+   "subjects": [
+    "Tata Motors Passenger Vehicles"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s179": {
+   "subjects": [
+    "BEML"
+   ],
+   "event": [
+    "order-win",
+    "guidance",
+    null
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": "order book"
+  },
+  "s180": {
+   "subjects": [
+    "Mahindra & Mahindra"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s181": {
+   "subjects": [
+    "?Razorpay"
+   ],
+   "event": [
+    "legal",
+    "other",
+    "enforcement"
+   ],
+   "amount": "*",
+   "roundup": false,
+   "note": ""
+  },
+  "s182": {
+   "subjects": [
+    "Akme Fintrade (India)"
+   ],
+   "event": [
+    "fundraise",
+    "debt"
+   ],
+   "amount": {
+    "unit": "cr",
+    "value": 25
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s183": {
+   "subjects": [
+    "Walmart"
+   ],
+   "event": [
+    "stake-change",
+    "m&a",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s184": {
+   "subjects": [
+    "ICICI Bank"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s185": {
+   "subjects": [
+    "GE Vernova T&D India"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s186": {
+   "subjects": [
+    "Micron Technology"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s187": {
+   "subjects": [
+    "Infosys"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s188": {
+   "subjects": [
+    "Hero MotoCorp"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s189": {
+   "subjects": [],
+   "event": [
+    null,
+    "other"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "commodity price"
+  },
+  "s190": {
+   "subjects": [],
+   "event": [
+    "policy",
+    "approval"
+   ],
+   "amount": {
+    "unit": "cr",
+    "value": 694
+   },
+   "roundup": false,
+   "note": ""
+  },
+  "s191": {
+   "subjects": [
+    "Adani Ports and Special Economic Zone"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s192": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s193": {
+   "subjects": [
+    "Tata Consultancy Services"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s194": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s195": {
+   "subjects": [
+    "Adani Ports and Special Economic Zone"
+   ],
+   "event": [
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": "price page"
+  },
+  "s196": {
+   "subjects": [],
+   "event": [
+    "approval",
+    "legal",
+    "policy"
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s197": {
+   "subjects": [
+    "Tesla"
+   ],
+   "event": [
+    "product",
+    "other",
+    null
+   ],
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  },
+  "s198": {
+   "subjects": [],
+   "event": "*",
+   "amount": "*",
+   "roundup": true,
+   "note": "market wrap"
+  },
+  "s199": {
+   "subjects": [
+    "?Vestas"
+   ],
+   "event": "order-win",
+   "amount": null,
+   "roundup": false,
+   "note": ""
+  }
+ },
+ "sym": {
+  "A J Packaging": null,
+  "Adani Ports and Special Economic Zone": [
+   "ADANIPORTS.NS"
+  ],
+  "Aditya Birla Capital": [
+   "ABCAPITAL.NS"
+  ],
+  "Advanced Micro Devices": [
+   "AMD"
+  ],
+  "Aeron Composite": null,
+  "Aether Industries": [
+   "AETHER.NS"
+  ],
+  "Airpro Technology India": null,
+  "Akme Fintrade (India)": [
+   "AFIL.NS"
+  ],
+  "Alphabet": [
+   "GOOGL"
+  ],
+  "Alvotech": null,
+  "Anthropic": null,
+  "Anuh Pharma": [
+   "ANUHPHR.NS"
+  ],
+  "Apple": [
+   "AAPL"
+  ],
+  "Arvind Fashions": [
+   "ARVINDFASN.NS"
+  ],
+  "Axis Bank": [
+   "AXISBANK.NS"
+  ],
+  "B.R. Goyal Infrastructure": null,
+  "BASF India": [
+   "BASF.NS"
+  ],
+  "BEML": [
+   "BEML.NS"
+  ],
+  "BLS Polymers": [
+   "BLSPOLY.NS"
+  ],
+  "Bajaj Auto": [
+   "BAJAJ-AUTO.NS"
+  ],
+  "Bajaj Finance": [
+   "BAJFINANCE.NS"
+  ],
+  "Canadian Solar": null,
+  "City Union Bank": [
+   "CUB.NS"
+  ],
+  "Constellation Brands": null,
+  "Devyani International": [
+   "DEVYANI.NS"
+  ],
+  "Dr. Reddy's Laboratories": [
+   "DRREDDY.NS"
+  ],
+  "East India Drums": null,
+  "Exelixis": null,
+  "Fincantieri": null,
+  "Fusion CX": [
+   "FUSIONCX.NS"
+  ],
+  "GE Vernova": [
+   "GEV"
+  ],
+  "GE Vernova T&D India": [
+   "GVT&D.NS"
+  ],
+  "Grasim Industries": [
+   "GRASIM.NS"
+  ],
+  "HCL Technologies": [
+   "HCLTECH.NS"
+  ],
+  "HDFC Bank": [
+   "HDFCBANK.NS"
+  ],
+  "Halliburton": null,
+  "Hero MotoCorp": [
+   "HEROMOTOCO.NS"
+  ],
+  "Hindalco Industries": [
+   "HINDALCO.NS"
+  ],
+  "Hindustan Aeronautics": [
+   "HAL.NS"
+  ],
+  "Hindustan Construction Company": [
+   "HCC.NS"
+  ],
+  "Hindustan Petroleum": null,
+  "Hindustan Unilever": [
+   "HINDUNILVR.NS"
+  ],
+  "Hyundai Motor India": [
+   "HYUNDAI.NS"
+  ],
+  "ICICI Bank": [
+   "ICICIBANK.NS"
+  ],
+  "ITC": [
+   "ITC.NS"
+  ],
+  "InCred Holdings": null,
+  "Indoco Remedies": [
+   "INDOCO.NS"
+  ],
+  "Infosys": [
+   "INFY.NS"
+  ],
+  "Inox India": [
+   "INOXINDIA.NS"
+  ],
+  "Integris Medtech": null,
+  "Interarch Building Solutions": [
+   "INTERARCH.NS"
+  ],
+  "JK Tyre & Industries": [
+   "JKTYRE.NS"
+  ],
+  "JSW Steel": [
+   "JSWSTEEL.NS"
+  ],
+  "Jio Platforms": [
+   "JPL.NS"
+  ],
+  "Karnataka Bank": [
+   "KTKBANK.NS"
+  ],
+  "Larsen & Toubro": [
+   "LT.NS"
+  ],
+  "Mahindra & Mahindra": [
+   "M&M.NS"
+  ],
+  "Maruti Suzuki India": [
+   "MARUTI.NS"
+  ],
+  "Matangi Rubber": null,
+  "Micron Technology": null,
+  "Monomark Engineering": null,
+  "NBCC (India)": [
+   "NBCC.NS"
+  ],
+  "Nestle India": [
+   "NESTLEIND.NS"
+  ],
+  "Nvidia": [
+   "NVDA"
+  ],
+  "Ola Electric Mobility": [
+   "OLAELEC.NS"
+  ],
+  "Om Infra": [
+   "OMINFRAL.NS"
+  ],
+  "Oracle": [
+   "ORCL"
+  ],
+  "Oswal Pumps": [
+   "OSWALPUMPS.NS"
+  ],
+  "Oval Projects Engineering": null,
+  "Palantir Technologies": null,
+  "Panasonic": null,
+  "Paras Defence and Space Technologies": [
+   "PARAS.NS"
+  ],
+  "Power Grid Corporation of India": [
+   "POWERGRID.NS"
+  ],
+  "Pradhin": null,
+  "Puravankara": [
+   "PURVA.NS"
+  ],
+  "RITES": [
+   "RITES.NS"
+  ],
+  "RateGain Travel Technologies": [
+   "RATEGAIN.NS"
+  ],
+  "Razorpay": null,
+  "Reliance Industries": [
+   "RELIANCE.NS"
+  ],
+  "Rheinmetall": null,
+  "SG Finserve": [
+   "SGFIN.NS"
+  ],
+  "SPAR": null,
+  "Saatvik Green Energy": [
+   "SAATVIKGL.NS"
+  ],
+  "Sealmatic India": null,
+  "Shoppers Stop": [
+   "SHOPERSTOP.NS"
+  ],
+  "Shree Cement": [
+   "SHREECEM.NS"
+  ],
+  "Shukra Medtech": [
+   "SHUKRAMED.NS"
+  ],
+  "SpiceJet": null,
+  "State Bank of India": [
+   "SBIN.NS"
+  ],
+  "Steel Exchange India": [
+   "STEELXIND.NS"
+  ],
+  "Sterling Port": null,
+  "Taiwan Semiconductor": [
+   "TSM"
+  ],
+  "Tata Consultancy Services": [
+   "TCS.NS"
+  ],
+  "Tata Motors": [
+   "TMCV.NS"
+  ],
+  "Tata Motors Passenger Vehicles": [
+   "TMPV.NS"
+  ],
+  "Tata Sons": null,
+  "Tata Steel": [
+   "TATASTEEL.NS"
+  ],
+  "Tech Mahindra": [
+   "TECHM.NS"
+  ],
+  "Tesla": [
+   "TSLA"
+  ],
+  "Transformers and Rectifiers (India)": [
+   "TARIL.NS"
+  ],
+  "Travelstack Tech": null,
+  "UPL": [
+   "UPL.NS"
+  ],
+  "UiPath": null,
+  "Uniparts India": [
+   "UNIPARTS.NS"
+  ],
+  "Varun Beverages": [
+   "VBL.NS"
+  ],
+  "Veritas Finance": null,
+  "Vestas": null,
+  "Vikram Solar": [
+   "VIKRAMSOLR.NS"
+  ],
+  "Waaree Renewable Technologies": [
+   "WAAREERTL.NS"
+  ],
+  "Walmart": [
+   "WMT"
+  ],
+  "Wealthfront": null,
+  "Wipro": [
+   "WIPRO.NS"
+  ],
+  "Zetwerk": null,
+  "Zydus Lifesciences": [
+   "ZYDUSLIFE.NS"
+  ],
+  "iValue Infosolutions": [
+   "IVALUE.NS"
+  ]
+ },
+ "meta": {
+  "drawn": "2026-12-05",
+  "seed": 20261205,
+  "pool": "data-branch archive, published 2026-12-03T18:30Z..2026-12-05T03:40Z, duplicate titles and headlines quoted in tests removed",
+  "excluded": {
+   "s164": "IREDA $100m ECB: the same story was tuned on (T27), so not blind"
+  },
+  "labelled": "by hand from title+body, before running the engine on any of it"
+ }
+}
