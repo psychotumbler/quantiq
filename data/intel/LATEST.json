@@ -1,22 +1,22 @@
 {
- "at": "2026-12-06T12:31:56.296Z",
+ "at": "2026-12-06T12:32:52.548Z",
  "engineVersion": "46c3388",
- "relevant": 1055,
- "new": 12,
+ "relevant": 1134,
+ "new": 1,
  "sweep": {
   "feedsTried": 85,
   "feedsOk": 85,
   "feedsFailed": 0,
-  "rawHeadlines": 2989,
-  "uniqueHeadlines": 2662,
-  "understood": 2662,
-  "storiesMerged": 476,
-  "withEvent": 713,
-  "withCompany": 581,
-  "highMateriality": 33,
+  "rawHeadlines": 3199,
+  "uniqueHeadlines": 2858,
+  "understood": 2858,
+  "storiesMerged": 526,
+  "withEvent": 757,
+  "withCompany": 634,
+  "highMateriality": 39,
   "staleDropped": 70,
   "rescoredWithMarketCap": 3,
-  "elapsedMs": 21399,
+  "elapsedMs": 18453,
   "failures": []
  }
 }
