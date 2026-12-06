@@ -7,9 +7,7 @@ name: nse-fundamentals
 on:
   schedule:
     - cron: "23 22 * * 6"     # Sunday 03:53 IST
-    # Backup: GitHub dropped the first scheduled run (6 Dec). A second run is
-    # cheap: only filings not seen before are downloaded.
-    - cron: "47 9 * * 0"      # Sunday 15:17 IST
+    # GitHub can start this late: on 6 Dec the 03:53 IST run began at 08:49 IST.
   workflow_dispatch: {}
 
 permissions:
