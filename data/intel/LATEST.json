@@ -1,8 +1,8 @@
 {
- "at": "2026-12-06T22:52:27.964Z",
+ "at": "2026-12-06T22:53:28.832Z",
  "engineVersion": "46c3388",
  "relevant": 1140,
- "new": 6,
+ "new": 0,
  "sweep": {
   "feedsTried": 85,
   "feedsOk": 85,
@@ -16,7 +16,7 @@
   "highMateriality": 45,
   "staleDropped": 36,
   "rescoredWithMarketCap": 2,
-  "elapsedMs": 26607,
+  "elapsedMs": 21466,
   "failures": []
  }
 }
