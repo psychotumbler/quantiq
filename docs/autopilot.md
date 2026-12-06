@@ -85,9 +85,7 @@ Also run `backfill part=timing`: /api/intel's first call should no longer take a
   broad sector. Check it doesn't flood the feed.
 - [x] **T6. Show NSE industry and basic industry on the stock page** (factor card
   "compared with" line and the header).
-- [ ] **T7. Weekly NSE fundamentals job.** Check its first scheduled run (Sun
-  6 Dec 22:23 UTC, i.e. Mon about 04:00 IST): run green, fundamentals.json
-  updated, counts sane. Fix it if broken.
+- [x] **T7. Weekly NSE fundamentals job.** DONE 6 Dec. The first scheduled run (Sun 03:53 IST) never fired, so it was dispatched by hand (run 47593468168, 01:31-03:22 UTC, all steps green) and a backup Sunday 15:17 IST schedule added. SME list: 583 listings. New filings: 8 across 2,635 symbols (a weekend; only unseen filings are fetched). Yahoo history: 2,586 saved, 6 empty. Reconcile: 2,636 companies, 19,266 filings; NSE net income for 2,011; Yahoo won 50 disagreements, NSE 26, 7 unresolved; equity disagreed for 12. Published data/portfolio/fundamentals.json (2,278 companies, 03:22 UTC). Stock pages checked after: RELIANCE, HDFCBANK, TMPV, KTKBANK, VENUSREM, AAPL all load with P/E, score, factors, beta; no flags.
 - [x] **T8. Score backtest on official NSE filings.** Pre-register first. Real
   filing (broadcast) dates instead of the 90-day lag, history back as far as
   the NSE data goes (target 2019). Does value-within-sector still hold?
