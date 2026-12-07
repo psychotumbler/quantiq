@@ -397,3 +397,22 @@ Also run `backfill part=timing`: /api/intel's first call should no longer take a
 - Fix for intel: an expired cache serves the last good sweep (up to 1 h old) and refreshes after the response (`after()`), plus CDN `s-maxage=300, stale-while-revalidate=900`. Core and full sweeps no longer share a cache slot.
 - A brand-new instance still pays about 8 s once; that is unavoidable without a pre-warmed store.
 
+
+## Z. Return summary (7 Dec 2026, 22:30 IST)
+
+Aryaveer returned at 22:27 IST, before the 23:05 stop tick; the summary was sent then and the
+23:05 scheduled task was turned off. Autopilot ended; nothing further scheduled.
+
+- **Shipped (T1-T50, all done):** Intel page precomputed (17 s → ~0.1-1 s); news engine
+  accuracy work across heldout3, heldout4, heldout5 with blind labels committed before scoring;
+  duplicate-story merging (9,134 → 3,797 stories); amounts, names, round-ups; stock-page beta,
+  P/E guard, DCF fixes, relevant-only company news; News Nexus rings and phone tooltip; second
+  live bot (₹2 cr floor, first buys 7 Dec close); weekly NSE fundamentals job; VALIDATION.md;
+  CI, speed test, route tests (447 tests).
+- **Latest honest accuracy (heldout5, untouched):** companies 96.2% precise / 87.5% found,
+  events 80.7%, amounts 92.3%.
+- **Incident:** 5 Dec 09:48-11:01 IST Intel sweeps failed (an engine pattern froze on an ALL-CAPS
+  headline). Fixed, tested, hardened (T44-T45).
+- **Parked for Aryaveer:** app name; pitch material; 30-label spot-check; T9 factor-card wording;
+  security actions (2FA, branch protection, rate limits, headers, Dependabot, data-branch
+  protection).
