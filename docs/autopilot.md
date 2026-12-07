@@ -55,7 +55,7 @@ Once a day after 17:00 IST, before the queued task, run the ops check:
 - The latest Vercel deploy succeeded.
 - No failed-workflow storms.
 
-Append one dated line under "Ops log". Done for: 3 Dec, 4 Dec, 5 Dec, 6 Dec.
+Append one dated line under "Ops log". Done for: 3 Dec, 4 Dec, 5 Dec, 6 Dec, 7 Dec.
 Also run `backfill part=timing`: /api/intel's first call should no longer take about 8 s unless it lands on a brand-new instance.
 
 ## Queue
@@ -248,6 +248,7 @@ Also run `backfill part=timing`: /api/intel's first call should no longer take a
 - **5 Dec 17:05 IST:** apicheck OK; Saturday, so no new bot trades (bot 1: 20 trades, curve from 2 Dec; bot 2: 20 picks published, buys at the 7 Dec close, no warning). /api/intel 0.27 s cold (precomputed, CDN HIT); stock pages 1.5 s cold; market 0.45 s; nexus 4.3 s cold, 0.2 s warm. intel-collect running; intel-live published 11:12 UTC. CI green on main. Outage of the morning (T44) has not recurred.
 - **6 Dec 07:00 IST:** apicheck OK; Sunday, no trades (bot 1 20 trades, bot 2 buys at the 7 Dec close). /api/intel 0.7 s cold (precomputed, CDN HIT); stock pages 0.6-1.1 s; nexus 3.8 s cold. intel-live 01:09 UTC; collector running. **nse-fundamentals never ran:** its first scheduled run (Sat 22:23 UTC = Sun 03:53 IST) did not fire (0 runs ever). Dispatched by hand (run 47593468168) and added a backup Sunday 15:17 IST schedule (1053d72). T7 = check that run.
 - **6 Dec 15:35 IST:** correction to the 07:00 entry: the scheduled nse-fundamentals run was not dropped, only late. GitHub created it at 03:19 UTC (5 h after 22:23 UTC); it ran after the hand-dispatched one and found nothing new (0 filings, "nothing new"). The backup schedule was therefore unnecessary and has been removed. intel-live 09:57 UTC; collector running; timing normal.
+- **7 Dec 17:15 IST:** apicheck OK. Bot 2 (₹2 cr) made its first 20 buys at today's close (trades from 2026-12-07, no warning, 1,132 eligible); bot 1 has 20 trades, curve 4 points from 2 Dec. Prices against NSE closes to be checked on the next run (today's close only just in). /api/intel 0.24 s cold (memory, CDN HIT); stock pages 0.3-1.6 s; nexus 4.3 s cold. intel-live 11:16 UTC; collector running. CI green (e032a67).
 - **3 Dec:**
   - All workflows green (7 backfill, 3 intel-collect, 1 monthly-factors).
   - The monthly gate skipped correctly (December already published).
