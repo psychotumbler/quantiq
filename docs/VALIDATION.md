@@ -64,9 +64,10 @@ weak or failed, it says so. Each line names its method and where it is recorded.
   | heldout2 | 97.6% | 96.0% | 94.4% | 95.8% | 90.0% / 81.8% |
   | heldout3 | 98.7% | 96.9% | 95.4% | 98.6% | 84.6% / 91.7% |
   | heldout4 | 98.1% | 98.9% | 92.5% | 99.3% | 66.7% / 40.0% (n=6) |
+  | heldout5 (companies and round-ups only, 7 Dec) | 100% | 100% | 80.7% | 92.3% | 100% / 100% (n=9) |
 
   The gap between these and the untouched rows above is roughly how much tuning flatters
-  a set. heldout5 (above) is the newest untouched set; after it is tuned on, the next honest number will be heldout6.
+  a set. heldout5 has now been tuned on for companies and round-ups (its event and amount scores are still untouched), so the next honest company score will be heldout6.
 - **Regression floors:** every change must keep all four sets above fixed floors
   (`src/nlp/eval/regression.test.ts`).
 - **Archive check:** every engine change is also diffed against about 5,000 real archived

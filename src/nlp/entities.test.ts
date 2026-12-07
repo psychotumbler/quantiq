@@ -114,3 +114,19 @@ describe("ALL-CAPS text stays fast", () => {
     expect(primary("Tiger Global and Goldman Sachs-backed startup raises funds")).not.toContain("GS");
   });
 });
+
+// heldout5 (7 Dec 2026) misses, now fixed.
+describe("heldout5 fixes", () => {
+  it("'Self-Reliance' is not Reliance Industries", () => {
+    expect(primary("India's Defence Strength Powering National Security through Self-Reliance")).not.toContain("RELIANCE.NS");
+  });
+  it("a company after a colon is the subject when a verb follows it", () => {
+    expect(primary("Nagpur Metro gears up for 55km expansion: RITES awarded DPR contract")).toContain("RITES.NS");
+  });
+  it("a bank pushing up its lending rates is not an analyst view", () => {
+    expect(primary("RBI's 50 bps hike: Bank of India, IOB push repo-linked lending rates to 8.85%")).toContain("IOB.NS");
+  });
+  it("a rating agency flagging something is the source", () => {
+    expect(primary("SpiceJet Faces Fund Utilisation Delays, CARE Ratings Flags ₹101.56 Crore In Unused Proceeds")).not.toContain("CARERATING.NS");
+  });
+});

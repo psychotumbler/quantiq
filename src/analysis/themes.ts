@@ -214,7 +214,7 @@ const ALIASES: Record<string, string[]> = {
   "ONGC.NS": ["ONGC"], "RVNL.NS": ["RVNL", "Rail Vikas Nigam"], "IRCTC.NS": ["IRCTC"],
   "IRFC.NS": ["IRFC"], "BHARTIARTL.NS": ["Airtel", "Bharti Airtel"], "M&M.NS": ["M&M", "Mahindra & Mahindra"],
   "MARUTI.NS": ["Maruti Suzuki", "Maruti"], "RELIANCE.NS": ["Reliance Industries", "RIL", "Reliance Jio", "Jio Platforms",
-    "re:Reliance|(?<![\\w])Reliance(?![\\w])(?!\\s+(Power|Infra\\w*|Capital|Home|Communications|General|Nippon|Securities|Consumer Finance|Mutual|MF|Big|Entertainment|Naval))",
+    "re:Reliance|(?<![\\w-])Reliance(?![\\w])(?!\\s+(Power|Infra\\w*|Capital|Home|Communications|General|Nippon|Securities|Consumer Finance|Mutual|MF|Big|Entertainment|Naval))",
     "re:Jio|(?<![\\w])Jio(?![\\w])(?!\\s+Financial)"],
   "EICHERMOT.NS": ["Royal Enfield"],
   // Coined one-word names (short forms keep two words by default).
@@ -228,11 +228,11 @@ const ALIASES: Record<string, string[]> = {
   "HCLTECH.NS": ["HCLTech", "HCL Tech", "HCL Technologies"], "WIPRO.NS": ["Wipro"],
   "SUNPHARMA.NS": ["Sun Pharma"], "DRREDDY.NS": ["Dr Reddy's", "Dr. Reddy's", "Dr Reddy"],
   "ETERNAL.NS": ["Zomato", "Eternal Ltd", "Blinkit"], "PAYTM.NS": ["Paytm"], "NYKAA.NS": ["Nykaa"],
-  "ADANIENT.NS": ["Adani Enterprises"], "ADANIPORTS.NS": ["Adani Ports"], "ADANIGREEN.NS": ["Adani Green"],
+  "ADANIENT.NS": ["Adani Enterprises"], "ADANIPORTS.NS": ["Adani Ports", "APSEZ"], "ADANIGREEN.NS": ["Adani Green"],
   "ADANIPOWER.NS": ["Adani Power"], "TATAMOTORS.NS": ["Tata Motors"], "TATASTEEL.NS": ["Tata Steel"],
   "TATAPOWER.NS": ["Tata Power"], "JSWSTEEL.NS": ["JSW Steel"], "COALINDIA.NS": ["Coal India"],
   "POWERGRID.NS": ["Power Grid"], "BAJFINANCE.NS": ["Bajaj Finance"], "ITC.NS": ["ITC"],
-  "HINDUNILVR.NS": ["HUL", "Hindustan Unilever"], "LICI.NS": ["LIC"], "IOC.NS": ["Indian Oil", "IOCL"],
+  "HINDUNILVR.NS": ["HUL", "Hindustan Unilever"], "LICI.NS": ["LIC"], "IOC.NS": ["Indian Oil", "IOCL", "IndianOil", "re:IOC|\\bIOC\\b(?!\\s+(?:President|chief|member|session|executive board))"],
   "BPCL.NS": ["BPCL"], "HINDPETRO.NS": ["HPCL"], "GAIL.NS": ["GAIL"], "MAZDOCK.NS": ["Mazagon Dock"],
   "COCHINSHIP.NS": ["Cochin Shipyard"], "BDL.NS": ["Bharat Dynamics"], "SUZLON.NS": ["Suzlon"],
   "INDIGO.NS": ["IndiGo", "InterGlobe Aviation"], "DMART.NS": ["DMart", "Avenue Supermarts"],
@@ -240,6 +240,10 @@ const ALIASES: Record<string, string[]> = {
   "TECHM.NS": ["Tech Mahindra"], "TITAN.NS": ["Titan Company", "Tanishq"], "VEDL.NS": ["Vedanta"],
   GOOGL: ["Google", "Alphabet"], META: ["Meta", "Facebook"], AMZN: ["Amazon", "AWS"],
   TSM: ["TSMC", "Taiwan Semiconductor"], JPM: ["JPMorgan", "JP Morgan"], AMD: ["AMD"],
+  // Short forms from heldout5 (7 Dec) misses.
+  "DREDGECORP.NS": ["Dredging Corp", "Dredging Corpn"], "JKCEMENT.NS": ["JK Cement"],
+  "JKIL.NS": ["J Kumar Infraprojects", "J Kumar Infra"], "INDORAMA.NS": ["Indo Rama"],
+  "HEIDELBERG.NS": ["HeidelbergCement", "Heidelberg Cement"], "IOB.NS": ["IOB", "Indian Overseas Bank"],
   NVDA: ["Nvidia"], MSFT: ["Microsoft"], AAPL: ["Apple"], TSLA: ["Tesla"],
 };
 

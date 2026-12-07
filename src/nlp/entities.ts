@@ -301,7 +301,7 @@ export type DemotionReason = "customer" | "source" | "group" | "sub-brand" | "co
 /** "Jefferies, CLSA, Nuvama see up to 50% rise": brokers giving a view. */
 const BROKER = /^(Goldman Sachs|Goldman|Morgan Stanley|JPMorgan|JP Morgan|J\.P\. Morgan|Jefferies|CLSA|Nomura|Citi|Citigroup|UBS|BofA|Bank of America|Macquarie|Bernstein|HSBC|Barclays|Deutsche Bank|Motilal Oswal|Kotak Institutional Equities|Nuvama|ICICI Securities|Emkay|Elara|Ambit|Axis Capital)$/i;
 const BROKER_VIEW = /^[^.;:|?]{0,30}?\b(flags?|warns?|expects?|predicts?|forecasts?|sees?|estimates?|projects?|rates?|upgrades?|downgrades?|maintains?|bullish|bearish|cuts?|raises?)\b(?![^.;:|?]{0,30}\b(stake|shares in|profit|results|Q[1-4])\b)/i;
-const ANALYST_AFTER = /^[^.;:|?]{0,60}?\b(see|sees|says?|rates?|raise[sd]? (its |their |the )?(price )?targets?|cuts? (its |their |the )?(price )?targets?|upgrades?|downgrades?|maintains?|initiates? coverage|recommends?|bullish|bearish|turn (cautious|bullish|bearish)|target price)\b/i;
+const ANALYST_AFTER = /^[^.;:|?]{0,60}?\b(see|sees|says?|rates?\s+(?:it\s+|the stock\s+|\w+\s+)?(?:a\s+)?(?:buy|sell|hold|outperform|underperform|neutral|overweight|underweight|add|reduce|accumulate)\b|raise[sd]? (its |their |the )?(price )?targets?|cuts? (its |their |the )?(price )?targets?|upgrades?|downgrades?|maintains?|initiates? coverage|recommends?|bullish|bearish|turn (cautious|bullish|bearish)|target price)\b/i;
 
 /**
  * The audit's largest error class: in "Astra Microwave secures Rs 2,205 crore
@@ -352,7 +352,14 @@ function demotionFor(title: string, span: [number, number], company: NamedCompan
   if (BROKER.test(matched) && BROKER_VIEW.test(after)) return "analyst";
   // "...profitability under pressure: Crisil" - the report's source.
   const lastDelim = Math.max(title.lastIndexOf(":"), title.lastIndexOf(" | "), title.lastIndexOf(" - "));
-  if (lastDelim >= 0 && span[0] > lastDelim && title.slice(lastDelim + 1).trim().split(/\s+/).length <= 4) return "source";
+  // Only when the name ends the title or nearly so: "RITES awarded DPR contract" after a
+  // colon is the subject (heldout5 s047), "...: Crisil report" is the source.
+  if (lastDelim >= 0 && span[0] > lastDelim && title.slice(lastDelim + 1).trim().split(/\s+/).length <= 4
+      && (after.trim().split(/\s+/).filter(Boolean).length <= 1
+        || /^\s*([\w-]+\s+)?(report|study|survey|research|analysis|data)\b/i.test(after))) return "source";
+  // "SpiceJet faces delays, CARE Ratings flags ₹101 crore unused": a rating agency's view.
+  if (/^(CARE|CARE Ratings|ICRA|CRISIL|Crisil|India Ratings|Brickwork)\b/i.test(matched.trim())
+      && /^\s+(flags?|assigns?|rates?|upgrades?|downgrades?|reaffirms?|revises?|places?|withdraws?|cuts?|raises?|says|sees)\b/i.test(after)) return "source";
   if (/\b(says|said|according to|report by|reports?|survey by|data from|study by)\s+$/i.test(before)) return "source";
 
   // "Aditya Birla Group", "Tata Group" - a conglomerate, not a listed company.
