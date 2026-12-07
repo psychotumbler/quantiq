@@ -26,11 +26,23 @@ weak or failed, it says so. Each line names its method and where it is recorded.
 | heldout1 (27 Nov, 194) | 87.7% | 87.4% | 83% | 93.9% | n/a |
 | heldout2 (30 Nov, 196) | 89.7% | 92.0% | 76.5% | 93.1% | 90.0% / 81.8% |
 | heldout3 (3 Dec, 197) | 92.1% | 87.7% | 81.7% | 97.2% | 84.6% / 91.7% |
-| heldout4 (5 Dec, 199) | **89.4%** | **94.3%** | **83.9%** | **96.1%** | 50% / 33% (n=6) |
+| heldout4 (5 Dec, 199) | 89.4% | 94.3% | 83.9% | 96.1% | 50% / 33% (n=6) |
+| heldout5 (7 Dec, 192) | **96.2%** | **87.5%** | **80.7%** | **92.3%** | 66.7% / 100% (n=9) |
 
-- **Headline figures:** event correct **~84%**, amount correct **~96%**, from the most
-  recent untouched set (heldout4: news published 3-5 Dec, after all of the 3-4 Dec tuning;
-  headlines already used in tests were excluded before drawing).
+- **Headline figures:** event correct **~81%**, amount correct **~92%**, company precision
+  **~96%**, company recall **~88%**, from the most recent untouched set (heldout5: news
+  published 5-7 Dec, after the last engine tuning on 5 Dec; headlines already used in tests and
+  8 drawn stories that repeat stories in earlier sets were excluded before labelling).
+- **heldout5 label correction, disclosed:** the first score was 96.2 / 87.5 / 80.7 / 89.9 /
+  66.7 / 100. Reading the misses showed nine amount labels of mine that broke the convention of
+  the earlier sets: six results stories carried the profit or revenue figure as the amount
+  (results figures are not deal amounts), and three government projects carried an amount
+  (policy amounts are not scored). Only amounts changed (89.9 → 92.3); no company or event
+  label was touched. Details in fixtures/heldout5.json, `meta.corrections`.
+- **Compared with heldout4:** company precision 89.4 → 96.2 (better: fewer extra companies),
+  company recall 94.3 → 87.5 (worse: mostly companies written in short forms the engine does
+  not know, such as "APSEZ", "IndianOil", "Dredging Corpn", "HeidelbergCement"), events
+  83.9 → 80.7 (similar; misses are mostly headlines with no clear trigger word).
 - **heldout4 label correction, disclosed:** the first score was 79.6 / 96.3 / 85.4 / 96.1 /
   26.7 / 88.9. Two labelling errors of mine were then found and fixed, both mechanical:
   24 plain index/market wraps had been labelled "round-up", against the convention used in
@@ -54,7 +66,7 @@ weak or failed, it says so. Each line names its method and where it is recorded.
   | heldout4 | 98.1% | 98.9% | 92.5% | 99.3% | 66.7% / 40.0% (n=6) |
 
   The gap between these and the untouched rows above is roughly how much tuning flatters
-  a set. The next honest number will be **heldout5**, a fresh blind sample drawn later.
+  a set. heldout5 (above) is the newest untouched set; after it is tuned on, the next honest number will be heldout6.
 - **Regression floors:** every change must keep all four sets above fixed floors
   (`src/nlp/eval/regression.test.ts`).
 - **Archive check:** every engine change is also diffed against about 5,000 real archived

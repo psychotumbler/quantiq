@@ -107,11 +107,14 @@ const FLOORS: Record<string, Record<string, number>> = {
   // 4 ticker maps; meta.corrections): 89.4 / 94.3 / 83.9 / 96.1 / 50.0 / 33.3. No floors until tuned.
   // tuned 5 Dec (T42): 98.1 / 98.9 / 92.5 / 99.3 / 66.7 / 40.0 (round-ups: only 6 true, too few for a floor)
   heldout4: { subjectPrecision: 0.97, subjectRecall: 0.97, eventAccuracy: 0.91, amountAccuracy: 0.98 },
+  // heldout5: drawn 7 Dec (seed 20261207), labels committed blind in ad4a04a, measured untouched once:
+  // 96.2 / 87.5 / 80.7 / 89.9 / 66.7 / 100 (%); after fixing 9 amount labels to the convention (meta.corrections):
+  // 96.2 / 87.5 / 80.7 / 92.3 / 66.7 / 100. No floors until tuned.
   heldout2: { subjectPrecision: 0.96, subjectRecall: 0.95, eventAccuracy: 0.93, amountAccuracy: 0.94, roundupRecall: 0.85, roundupPrecision: 0.8 },
 };
 
 describe("NLP accuracy floors", () => {
-  for (const name of ["dev", "heldout1", "heldout2", "heldout3", "heldout4"]) {
+  for (const name of ["dev", "heldout1", "heldout2", "heldout3", "heldout4", "heldout5"]) {
     it(`${name} set stays above floor`, () => {
       const f: Fixture = JSON.parse(readFileSync(join(DIR, `${name}.json`), "utf8"));
       const m = score(f);

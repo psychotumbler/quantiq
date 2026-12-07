@@ -1864,13 +1864,7 @@
     "SpiceJet"
    ],
    "event": "earnings",
-   "amount": {
-    "unit": "cr",
-    "value": [
-     704,
-     705
-    ]
-   },
+   "amount": null,
    "roundup": false,
    "note": ""
   },
@@ -1965,13 +1959,7 @@
     "SpiceJet"
    ],
    "event": "earnings",
-   "amount": {
-    "unit": "cr",
-    "value": [
-     704,
-     705
-    ]
-   },
+   "amount": null,
    "roundup": false,
    "note": ""
   },
@@ -2279,10 +2267,7 @@
     "expansion",
     null
    ],
-   "amount": {
-    "unit": "cr",
-    "value": 10000
-   },
+   "amount": "*",
    "roundup": false,
    "note": ""
   },
@@ -2291,13 +2276,7 @@
     "SpiceJet"
    ],
    "event": "earnings",
-   "amount": {
-    "unit": "cr",
-    "value": [
-     1842,
-     1843
-    ]
-   },
+   "amount": null,
    "roundup": false,
    "note": ""
   },
@@ -2639,10 +2618,7 @@
     "expansion",
     "other"
    ],
-   "amount": {
-    "unit": "cr",
-    "value": 91000
-   },
+   "amount": "*",
    "roundup": false,
    "note": ""
   },
@@ -3804,10 +3780,7 @@
     "Bharat Electronics"
    ],
    "event": "earnings",
-   "amount": {
-    "unit": "cr",
-    "value": 5533
-   },
+   "amount": null,
    "roundup": false,
    "note": ""
   },
@@ -3816,10 +3789,7 @@
     "K&R Rail Engineering"
    ],
    "event": "earnings",
-   "amount": {
-    "unit": "cr",
-    "value": 1.5
-   },
+   "amount": null,
    "roundup": false,
    "note": ""
   },
@@ -3913,10 +3883,7 @@
   "s195": {
    "subjects": [],
    "event": "policy",
-   "amount": {
-    "unit": "cr",
-    "value": 62500
-   },
+   "amount": "*",
    "roundup": false,
    "note": ""
   },
@@ -3957,10 +3924,7 @@
     "HeidelbergCement India"
    ],
    "event": "earnings",
-   "amount": {
-    "unit": "cr",
-    "value": 134
-   },
+   "amount": null,
    "roundup": false,
    "note": ""
   }
@@ -4234,6 +4198,10 @@
    "s109": "same event as heldout4 (Zydus USFDA inspection with zero observations)",
    "s139": "likely the same story as heldout2 (KEC International orders ~₹1,400 cr)"
   },
-  "labelled": "by hand from title+body, before running the engine on any of it; conventions as heldout4 (index/market wraps roundup=false; roundup=true only for multi-stock lists; '?' = optional subject; event lists = any of these is acceptable; '*' = not scored)"
+  "labelled": "by hand from title+body, before running the engine on any of it; conventions as heldout4 (index/market wraps roundup=false; roundup=true only for multi-stock lists; '?' = optional subject; event lists = any of these is acceptable; '*' = not scored)",
+  "corrections": {
+   "first_score": "96.2 / 87.5 / 80.7 / 89.9 / 66.7 / 100.0 (subject precision / recall / events / amounts / round-up recall / precision, %)",
+   "after_first_score": "Amount labels brought to the convention of heldout2-4, found while reading the misses: (1) reported results figures are not deal amounts, so earnings rows have amount null: s011, s019, s050, s186, s187, s199 (they had the loss/revenue/PAT figure); (2) government and policy amounts are not scored ('*'), as in heldout2 s081/s082: s049, s082, s195. No subject or event label was changed."
+  }
  }
 }
